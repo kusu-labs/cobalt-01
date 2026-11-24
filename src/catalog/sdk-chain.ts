@@ -1,7 +1,7 @@
-// Written by scripts/sdk-chain.mjs from @ui-sdk/core 0.0.0-20261111125312.ga16c1d57; rerun it
+// Written by scripts/sdk-chain.mjs from @ui-sdk/core 0.1.0-beta.13; rerun it
 // rather than editing. For each module: its core APIs and the foundation
 // behaviors they're built from.
-const sdkVersion = "0.0.0-20261111125312.ga16c1d57"
+const sdkVersion = "0.1.0-beta.13"
 
 const sdkChain: Record<string, { core: string[]; foundation: string[] }> = {
   "core/date": {
@@ -140,6 +140,7 @@ const sdkChain: Record<string, { core: string[]; foundation: string[] }> = {
       "core|createFocusRecovery",
       "core|createPopup",
       "core|createRovingFocus",
+      "core|pageLocale",
       "core|popupState"
     ]
   },
@@ -264,8 +265,10 @@ const sdkChain: Record<string, { core: string[]; foundation: string[] }> = {
       "core/number|maxOnGrid",
       "core/number|numberFormatter",
       "core/number|parseNumber",
+      "core/number|roundTo",
       "core/number|stepFromKey",
-      "core/number|stepValue"
+      "core/number|stepValue",
+      "core|pageLocale"
     ]
   },
   "react/otp-input": {

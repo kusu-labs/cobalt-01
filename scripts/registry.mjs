@@ -20,8 +20,9 @@
 import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
+import { fileURLToPath } from "node:url"
 
-const root = new URL("..", import.meta.url).pathname
+const root = fileURLToPath(new URL("..", import.meta.url))
 const base = (process.env.REGISTRY_URL || "https://spec-01.vercel.app").replace(/\/$/, "")
 const reg = "registry/hardware"
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
