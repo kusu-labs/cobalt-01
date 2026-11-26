@@ -55,7 +55,7 @@ export default function Panel() {
               <line x1="607.1" y1="28" x2="607.1" y2="44" stroke="#F1F1F6" strokeWidth="5" />
               <line x1="622.0" y1="28" x2="622.0" y2="44" stroke="#F1F1F6" strokeWidth="5" />
             </svg>
-            <div style={{ backgroundColor: '#06172A', borderColor: '#3D9BEA', borderRadius: '50%', borderStyle: 'solid', borderWidth: '2.5px', boxShadow: '#BFE0FA4D 0px 1px 0px inset, #030B12 0px 0px 0px 1.5px inset, #A9D4F899 1px 1.25px 1px 2.3px inset, #030B12D9 -1px -1.25px 1.25px 2.3px inset, #3D9BEA26 0px 0px 6px inset, #3D9BEA59 0px 0px 5px, #030B12 1.5px 2px 3px, #030B12B3 3px 4px 7px', boxSizing: 'border-box', height: '42px', left: '406.4px', position: 'absolute', top: '15px', width: '42px' }} />
+            <div style={{ backgroundColor: '#06172A', borderColor: '#3D9BEA', borderRadius: '50%', borderStyle: 'solid', borderWidth: '2.5px', boxShadow: '#BFE0FA4D 0px 1px 0px inset, #030B12 0px 0px 0px 1.5px inset, #A9D4F899 1px 1.25px 1px 2.3px inset, #030B12D9 -1px -1.25px 1.25px 2.3px inset, #3D9BEA26 0px 0px 6px inset, #3D9BEA59 0px 0px 5px, #030B12 1.5px 2px 3px, #030B12B3 3px 4px 7px', boxSizing: 'border-box', height: '42px', left: '406.36px', position: 'absolute', top: '15px', width: '42px' }} />
           </div>
         </div>
         <div style={{ boxSizing: 'border-box', display: 'flex', justifyContent: 'space-between', width: '100%' }}>

@@ -17,6 +17,7 @@
   --p-ink-1000: #030B12;
   --p-ink-1000-f2: #030B12F2;
   --p-ink-950: #02111D;
+  --p-ink-900: #06172A;
   --p-ink-850: #081929;
   --p-slate-800: #1D2C38;
   --p-slate-500: #8C8C8C;
@@ -39,6 +40,7 @@
   --p-cobalt-500-99: #3D9BEA99;
   --p-cobalt-500-bf: #3D9BEABF;
   --p-cobalt-500-cc: #3D9BEACC;
+  --p-cobalt-900: #10324F;
   --p-clear: #00000000;
 
   /* Materials. Interpolation space, stop order and positions are Paper's. */
@@ -74,6 +76,8 @@
   --p-px-1: 1px;
   --p-px-1p25: 1.25px;
   --p-px-1p5: 1.5px;
+  --p-px-2: 2px;
+  --p-px-2p5: 2.5px;
   --p-px-5: 5px;
   --p-px-7: 7px;
   --p-opacity-0p4: 0.4;
@@ -107,6 +111,11 @@
   --c01-idle-mark: var(--p-slate-500);
   --c01-lit-mark: var(--p-chalk-100);
   --c01-unlit-arc: var(--p-slate-500);
+  --c01-well: var(--p-ink-950);
+  --c01-thumb-face: var(--p-chalk-100);
+  --c01-accent: var(--p-cobalt-500);
+  --c01-rim: var(--p-chalk-100);
+  --c01-press-lip: var(--p-clear);
   --c01-rim-outer: var(--p-slate-500);
   --c01-notch: var(--p-cobalt-500);
   --c01-notch-light: var(--p-clear);
@@ -136,6 +145,7 @@
   --c01-line-hair: var(--p-px-1);
   --c01-line-bezel: var(--p-px-1);
   --c01-line-key: var(--p-px-1);
+  --c01-line-slider-thumb: var(--p-px-2);
   --c01-fade-disabled: var(--p-opacity-0p4);
 }
 
@@ -181,6 +191,11 @@
   --c01-idle-mark: var(--p-cobalt-500);
   --c01-lit-mark: var(--p-chalk-150);
   --c01-unlit-arc: var(--p-cobalt-500-80);
+  --c01-well: var(--p-ink-900);
+  --c01-thumb-face: var(--p-ink-900);
+  --c01-accent: var(--p-cobalt-500);
+  --c01-rim: var(--p-cobalt-500);
+  --c01-press-lip: var(--p-cobalt-900);
   --c01-rim-outer: var(--p-cobalt-500-bf);
   --c01-notch: var(--p-ink-1000-f2);
   --c01-notch-light: var(--p-ice-300-8c);
@@ -210,6 +225,7 @@
   --c01-line-hair: var(--p-px-1);
   --c01-line-bezel: var(--p-px-1p5);
   --c01-line-key: var(--p-px-1p25);
+  --c01-line-slider-thumb: var(--p-px-2p5);
   --c01-fade-disabled: var(--p-opacity-0p45);
 }
 

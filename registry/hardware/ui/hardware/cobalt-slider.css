@@ -1,0 +1,112 @@
+/* B-02 slider: a disc thumb on a recessed rail of dashes. slider.tsx draws
+   the dashes for the value; UI SDK places the thumb along the track in
+   percent. Values are Paper's (`Core · Holo pilot · v5 · 3D`, panel B-02,
+   and the drag state on `Core · States · v1`). Hover, keyboard focus and
+   disabled change nothing, as on the states sheet. */
+
+[data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="slider"]) {
+  display: block;
+  flex-shrink: 0;
+  width: 648px;
+
+  /* Named for assistive technology; the panel shows the name. */
+  & > [data-kit="label"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="slider"] {
+  position: relative;
+  width: 648px;
+  height: 72px;
+}
+
+[data-skin="cobalt-01"] [data-kit="slider-control"] {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: pointer;
+
+  & > [data-kit="slider-recess"] {
+    position: absolute;
+    left: 20px;
+    top: 28px;
+    width: 608px;
+    height: 16px;
+    border-radius: var(--c01-radius-key);
+    background-color: var(--c01-well);
+    box-shadow:
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 204 / 255)) 1px 1.5px 2.5px inset,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 46 / 255)) 0px -1px 0px inset;
+  }
+
+  & > [data-kit="slider-scale"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-block;
+    filter: drop-shadow(rgb(from var(--c01-relief-light) r g b / calc(alpha * 102 / 255)) 0px 0px 2px);
+    pointer-events: none;
+
+    & line {
+      stroke: var(--c01-lit-mark);
+      stroke-width: 5;
+    }
+    & line[data-lit] {
+      stroke: var(--c01-accent);
+    }
+    & line[data-end] {
+      stroke: var(--c01-lit-mark);
+      stroke-width: 2;
+    }
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="slider-track"] {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 608px;
+  height: 72px;
+}
+
+/* UI SDK centres the thumb on its place with inline styles (top 50%, a
+   -50% translate, auto inline margins), which puts it at Paper's 15 px. */
+[data-skin="cobalt-01"] [data-kit="slider-thumb"] {
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: var(--c01-line-slider-thumb) solid var(--c01-rim);
+  border-radius: 50%;
+  background-color: var(--c01-thumb-face);
+  box-shadow:
+    var(--c01-fx-bevel-raised),
+    rgb(from var(--c01-relief-light) r g b / calc(alpha * 38 / 255)) 0px 0px 6px inset,
+    rgb(from var(--c01-relief-light) r g b / calc(alpha * 89 / 255)) 0px 0px 5px,
+    var(--c01-fx-cast-small);
+  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+
+  & input {
+    outline: none;
+  }
+
+  /* Held, it sinks 1.5 px onto a lip. */
+  &[data-dragging] {
+    margin-top: 1.5px;
+    box-shadow:
+      rgb(from var(--c01-edge-glint) r g b / calc(alpha * 77 / 255)) 0px 1px 0px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 20 / 255)) 0px -1px 1px inset,
+      var(--c01-relief-shadow) 0px 0px 0px 1.5px inset,
+      rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 153 / 255)) 1px 1.25px 1px 2.3px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 217 / 255)) -1px -1.25px 1.25px 2.3px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 41 / 255)) 0px 0px 0px 0.5px,
+      var(--c01-press-lip) 0px 1px 0px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 23 / 255)) 0px 1px 0px 0.5px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 32 / 255)) 0px 1.5px 1.5px;
+  }
+}

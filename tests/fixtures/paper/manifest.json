@@ -52,7 +52,7 @@
         "nodeId": "44U-0",
         "width": 720
       },
-      "jsxBodySha256": "b1a4a6c66d8857df926e00842532bfe38d21bcc9fce03de57d22fb35fed517b4"
+      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
     },
     {
       "file": "v5/button.jsx",
@@ -173,7 +173,7 @@
       "height": 199,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "eb0393c38e8616d3d31ed5d5f5f6089a900b5797b37a9e97713e7d9199d07e29"
+      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
     },
     {
       "file": "states/slider-keyboard-focus.jsx",
@@ -184,7 +184,7 @@
       "height": 199,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "aca458faaee44022f8e63a0d50ddf133d8beb401963892ee02d24619394e26b0"
+      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
     },
     {
       "file": "states/slider-drag.jsx",
@@ -206,7 +206,7 @@
       "height": 199,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "47e081f3cb7ae7167c21122a5f3e6f715970e25f3c6ec7769bc4ddc8530bc58d"
+      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
     },
     {
       "file": "states/pagination-hover-next.jsx",
