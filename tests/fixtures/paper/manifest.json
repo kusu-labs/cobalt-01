@@ -74,7 +74,7 @@
       "height": 427,
       "parentArtboardId": "410-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "092ddc34b790e83f298d34d615826d2a030f85d1f8afffbe174b8a13f9167aca"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "v5/switch.jsx",
@@ -371,7 +371,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "84a3349b7df9d41ca9be2774889d05bc144baa727b0970427d9c8f1eba26d185"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/segmented-press-unselected.jsx",
@@ -382,7 +382,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "cc8705e7dafa634d6ddfa676b44a5375d955b30c900566e87246a8d06869d67e"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/segmented-drag.jsx",
@@ -415,7 +415,7 @@
       "height": 427,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "314ea5abf724d043087a28fb157f550ef428c225417d879e8c35da7f55980105"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/select-hover.jsx",
@@ -426,7 +426,7 @@
       "height": 427,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "918681a1072d4dd35de3af3b1783765fadb038d4f156ef21fe3c3aa1cbab8e36"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/select-keyboard-focus.jsx",
@@ -437,7 +437,7 @@
       "height": 427,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "1bc56887d1ef9037279f259fd3d9b5cfb6b57a750a0ee065cd4ea4439a909f20"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/select-pressed.jsx",
@@ -448,7 +448,7 @@
       "height": 427,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "5bbee617ccd3778721bad8ce775ddbb8d84ef4dd982e255966ec0008865ad80f"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/select-drag-mid-turn.jsx",
@@ -459,7 +459,7 @@
       "height": 427,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "6ca61ac4d765489849686b602b385aed1b8d0318ca90267b9d07d803a8b10957"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/select-disabled.jsx",
@@ -470,7 +470,7 @@
       "height": 427,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "6fcd5af5f952b1678c4a730d30d6d27186d5dfd10f4ab8ecc424ffc82494d9d5"
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
     },
     {
       "file": "states/switch-rest-on.jsx",

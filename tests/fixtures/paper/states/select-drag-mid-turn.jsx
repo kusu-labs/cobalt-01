@@ -24,25 +24,25 @@ export default function Panel() {
             </svg>
             <div style={{ backgroundColor: '#F1F1F6', boxShadow: '#3D9BEA80 0px 0px 4px', boxSizing: 'border-box', height: '2px', left: '140.8px', position: 'absolute', top: '237.5px', width: '39.6px' }} />
             <div style={{ backgroundColor: '#F1F1F6', boxShadow: '#3D9BEA80 0px 0px 4px', boxSizing: 'border-box', height: '2px', left: '459.6px', position: 'absolute', top: '237.5px', width: '39.6px' }} />
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '15px', left: '4.7px', letterSpacing: '0.326em', lineHeight: '20px', opacity: '0', position: 'absolute', textAlign: 'center', top: '81.5px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '15px', left: '2.445px', letterSpacing: '0.326em', lineHeight: '20px', opacity: '0', position: 'absolute', textAlign: 'center', top: '81.5px', whiteSpace: 'pre', width: '640px' }}>
               44.1 kHz
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '16.995px', left: '3.5px', letterSpacing: '0.322em', lineHeight: '22.28px', opacity: '0.4624', position: 'absolute', textAlign: 'center', top: '109.481px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '16.995px', left: '2.736px', letterSpacing: '0.322em', lineHeight: '22.28px', opacity: '0.4624', position: 'absolute', textAlign: 'center', top: '109.481px', whiteSpace: 'pre', width: '640px' }}>
               47.25 kHz
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '21.92px', fontWeight: 500, left: '4.2px', letterSpacing: '0.236em', lineHeight: '28.56px', opacity: '0.828', position: 'absolute', textAlign: 'center', top: '148.025px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '21.92px', fontWeight: 500, left: '2.587px', letterSpacing: '0.236em', lineHeight: '28.56px', opacity: '0.828', position: 'absolute', textAlign: 'center', top: '148.025px', whiteSpace: 'pre', width: '640px' }}>
               48 kHz
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '30.77px', fontWeight: 600, left: '2.2px', letterSpacing: '0.079em', lineHeight: '38.84px', position: 'absolute', textAlign: 'center', textShadow: '#3D9BEA99 0px 0px 8px', top: '193.945px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '30.77px', fontWeight: 600, left: '1.215px', letterSpacing: '0.079em', lineHeight: '38.84px', position: 'absolute', textAlign: 'center', textShadow: '#3D9BEA99 0px 0px 8px', top: '193.945px', whiteSpace: 'pre', width: '640px' }}>
               50 kHz
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '28.945px', fontWeight: 500, left: '3.7px', letterSpacing: '0.087em', lineHeight: '37.16px', position: 'absolute', textAlign: 'center', top: '248.715px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '28.945px', fontWeight: 500, left: '1.259px', letterSpacing: '0.087em', lineHeight: '37.16px', position: 'absolute', textAlign: 'center', top: '248.715px', whiteSpace: 'pre', width: '640px' }}>
               50.4 kHz
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '22.29px', left: '3.5px', letterSpacing: '0.199em', lineHeight: '28.58px', opacity: '0.772', position: 'absolute', textAlign: 'center', top: '301.945px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '22.29px', left: '2.218px', letterSpacing: '0.199em', lineHeight: '28.58px', opacity: '0.772', position: 'absolute', textAlign: 'center', top: '301.945px', whiteSpace: 'pre', width: '640px' }}>
               64 kHz
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '17.295px', left: '4.5px', letterSpacing: '0.381em', lineHeight: '22.58px', opacity: '0.4176', position: 'absolute', textAlign: 'center', top: '346.113px', whiteSpace: 'pre', width: '640px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '17.295px', left: '3.295px', letterSpacing: '0.381em', lineHeight: '22.58px', opacity: '0.4176', position: 'absolute', textAlign: 'center', top: '346.113px', whiteSpace: 'pre', width: '640px' }}>
               88.2 kHz
             </div>
           </div>
