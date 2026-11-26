@@ -235,6 +235,11 @@
           "target": "@ui/hardware/cobalt-button.css"
         },
         {
+          "path": "registry/hardware/ui/hardware/cobalt-select.css",
+          "type": "registry:file",
+          "target": "@ui/hardware/cobalt-select.css"
+        },
+        {
           "path": "registry/hardware/ui/hardware/cobalt.css",
           "type": "registry:file",
           "target": "@ui/hardware/cobalt.css"
@@ -1202,7 +1207,7 @@
         "@ui-sdk/react@0.1.0-beta.13"
       ],
       "registryDependencies": [
-        "https://spec-01.vercel.app/r/hardware.json"
+        "https://spec-01.vercel.app/r/cobalt.json"
       ],
       "files": [
         {

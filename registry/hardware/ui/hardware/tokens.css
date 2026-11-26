@@ -45,6 +45,7 @@
   --p-image-04: linear-gradient(in oklab 180deg, #1A4A78 0%, #143C62 60%, #0E2E4C 100%);
   --p-image-05: linear-gradient(#6DB4F02E);
   --p-image-06: linear-gradient(#030B12B8);
+  --p-image-07: linear-gradient(in oklab 90deg, #030B12 0%, #030B1200 20%, #030B1200 80%, #030B12 100%), linear-gradient(in oklab 180deg, #030B12 0%, #06172A 23%, #0A2239 51%, #06172A 79%, #030B12 100%);
 
   /* Type. */
   --p-family-plex: "IBM Plex Mono", system-ui, sans-serif;
@@ -94,6 +95,8 @@
   --c01-relief-light: var(--p-clear);
   --c01-bevel-highlight: var(--p-clear);
   --c01-edge-glint: var(--p-clear);
+  --c01-idle-mark: var(--p-slate-500);
+  --c01-lit-mark: var(--p-chalk-100);
 
   --c01-face-sheen: var(--p-image-none);
   --c01-wall-depth: var(--p-image-none);
@@ -101,6 +104,7 @@
   --c01-wall-depth-hover: var(--p-image-none);
   --c01-face-film-hover: var(--p-image-none);
   --c01-face-film-pressed: var(--p-image-none);
+  --c01-drum-depth: var(--p-image-none);
 
   --c01-font-ui: var(--p-family-kode);
   --c01-type-panel-title: var(--p-font-run-02);
@@ -118,6 +122,14 @@
   --c01-line-bezel: var(--p-px-1);
   --c01-line-key: var(--p-px-1);
   --c01-fade-disabled: var(--p-opacity-0p4);
+}
+
+/* Shadow fragments that several controls share layer for layer
+   (docs/references/effects-method.md in the project). Written with roles,
+   so the flat theme's clear relief roles turn them off. */
+[data-skin="cobalt-01"] {
+  --c01-fx-well-deep: var(--c01-relief-shadow) 4px 7px 12px inset,
+    rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255)) 6px 9px 26px inset;
 }
 
 [data-skin="cobalt-01"][data-theme="holo"] {
@@ -144,6 +156,8 @@
   --c01-relief-light: var(--p-cobalt-500);
   --c01-bevel-highlight: var(--p-ice-300);
   --c01-edge-glint: var(--p-ice-150);
+  --c01-idle-mark: var(--p-cobalt-500);
+  --c01-lit-mark: var(--p-chalk-150);
 
   --c01-face-sheen: var(--p-image-01);
   --c01-wall-depth: var(--p-image-02);
@@ -151,6 +165,7 @@
   --c01-wall-depth-hover: var(--p-image-04);
   --c01-face-film-hover: var(--p-image-05);
   --c01-face-film-pressed: var(--p-image-06);
+  --c01-drum-depth: var(--p-image-07);
 
   --c01-font-ui: var(--p-family-plex);
   --c01-type-panel-title: var(--p-font-run-04);

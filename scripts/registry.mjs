@@ -106,6 +106,10 @@ const blocks = {
   timer: ["TM-1 Timer", "A countdown timer on an LCD, with a mode switch and start and reset keys."],
 }
 
+// The controls already moved to the COBALT-01 skin. Their shared files
+// (lib/, the skin) come from the cobalt root item, not SPEC-01's hardware.
+const cobaltControls = new Set(["button", "select"])
+
 // npm packages and registry items a set of files imports.
 function dependenciesOf(files, self) {
   const npm = new Set()
@@ -123,7 +127,8 @@ function dependenciesOf(files, self) {
         if (!name) throw new Error(`${file}: unexpected import ${spec}`)
         // The COBALT-01 root ships its own copy of the behaviors, so it
         // never pulls in SPEC-01's skin.
-        if (name !== self && !(self === "cobalt" && name === "hardware")) items.add(name)
+        const owner = name === "hardware" && cobaltControls.has(self) ? "cobalt" : name
+        if (owner !== self && !(self === "cobalt" && owner === "hardware")) items.add(owner)
       } else if (!spec.startsWith(".") && !spec.startsWith("@/")) {
         const name = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]
         if (name === "react" || name === "react-dom") continue
@@ -207,7 +212,6 @@ items.push(
 )
 
 // Components.
-const cobaltControls = new Set(["button"])
 for (const f of list(`${reg}/ui`, (f) => f.endsWith(".tsx") && f !== "hardware.tsx" && f !== "cobalt.tsx")) {
   const name = f.replace(/\.tsx$/, "")
   const meta = components[name]

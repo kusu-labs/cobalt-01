@@ -1,0 +1,143 @@
+/* B-08 select: a picker drum in a recessed well.
+
+   The listbox scrolls invisible rows of one pitch on top; the painted rows,
+   the side scales and the two marks sit underneath. select.tsx positions
+   the painted rows and the scales from the scroll position. Values are
+   Paper's (`Core · Holo pilot · v5 · 3D`, panel B-08). Hover, press,
+   keyboard focus and disabled change nothing, as in SPEC-01 and on the
+   states sheet. */
+
+[data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="wheel-frame"]) {
+  /* Paper sets the label at 63.2 px and the well at 90.5 px. Layout floors
+     63.2 to 63.1875 (1/64 px steps), so the well sits 27.3125 px below the
+     label's top, not 27.3, to land exactly on 90.5. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 27.3125px;
+  width: 393.53px;
+
+  & > [data-kit="label"] {
+    position: absolute;
+    top: 0;
+    /* Paper's label starts 0.67 px right of the well, on a whole pixel.
+       Layout floors 0.67 to 0.65625, so 0.672 (0.671875) lands it there. */
+    left: 0.672px;
+    color: var(--c01-content);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    white-space: pre;
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="wheel-frame"] {
+  position: relative;
+  box-sizing: border-box;
+  width: 393.53px;
+  height: 293.2px;
+  background-image: var(--c01-drum-depth);
+  box-shadow: var(--c01-fx-well-deep);
+
+  & > [data-kit="wheel-rail"] {
+    position: absolute;
+    top: 9.5px;
+    width: 10px;
+    height: 280px;
+    display: inline-block;
+    fill: none;
+    stroke: var(--c01-idle-mark);
+    stroke-width: 1.25;
+    filter: drop-shadow(rgb(from var(--c01-relief-light) r g b / calc(alpha * 102 / 255)) 0px 0px 2px);
+    pointer-events: none;
+
+    &[data-side="left"] {
+      left: 0;
+    }
+    &[data-side="right"] {
+      left: 383.53px;
+    }
+  }
+
+  & > [data-kit="wheel-mark"] {
+    position: absolute;
+    top: 147px;
+    width: 39.6px;
+    height: 2px;
+    background-color: var(--c01-lit-mark);
+    box-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 128 / 255)) 0px 0px 4px;
+    pointer-events: none;
+
+    &[data-side="left"] {
+      left: 17.47px;
+    }
+    &[data-side="right"] {
+      left: 336.27px;
+    }
+  }
+
+  /* Paper draws the rows in a 640 px box that starts 123.33 px left of the
+     well; offsets inside it stay positive, which layout rounds the same way
+     as Paper's. */
+  & > [data-kit="wheel-faces"] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -123.33px;
+    width: 640px;
+    pointer-events: none;
+  }
+
+  & [data-kit="wheel-face"] {
+    position: absolute;
+    box-sizing: border-box;
+    color: var(--c01-idle-mark);
+    font-family: var(--c01-font-ui);
+    text-align: center;
+    white-space: pre;
+
+    &[data-chosen] {
+      color: var(--c01-content);
+      text-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 153 / 255)) 0px 0px 8px;
+    }
+  }
+
+  & > [data-kit="wheel"] {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    padding-block: calc((293.2px - var(--wheel-row)) / 2);
+    scroll-padding-block: calc((293.2px - var(--wheel-row)) / 2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    cursor: grab;
+    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &[data-dragging] {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      cursor: grabbing;
+    }
+
+    &[data-disabled] {
+      cursor: default;
+    }
+  }
+
+  & [data-kit="wheel-item"] {
+    display: block;
+    height: var(--wheel-row);
+    scroll-snap-align: center;
+    color: transparent;
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    line-height: var(--wheel-row);
+    outline: none;
+  }
+}

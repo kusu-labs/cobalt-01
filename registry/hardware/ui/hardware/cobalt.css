@@ -3,3 +3,4 @@
    with --c01-* roles (pnpm check). */
 @import "./tokens.css";
 @import "./cobalt-button.css";
+@import "./cobalt-select.css";
