@@ -1,0 +1,182 @@
+/* B-06 slide switch: a recessed slot, a ribbed lever and labeled detents.
+   Everything sits where Paper draws it, measured from the top left of the
+   switch's name (`Core · Holo pilot · v5 · 3D`, panel B-06: OUTPUT is
+   vertical with labels at the start, INPUT vertical with labels at the
+   end, QUALITY horizontal). slide-switch.tsx places the lever, the
+   detent marks and the labels along the slot. Hovering an option lights
+   its label; keyboard focus and disabled change nothing. */
+
+[data-skin="cobalt-01"] [data-kit="slide-switch-frame"] {
+  position: relative;
+  flex-shrink: 0;
+
+  &[data-orientation="vertical"] {
+    width: 108px;
+    height: 175.8px;
+  }
+  &[data-orientation="horizontal"] {
+    width: 286.1px;
+    height: 102px;
+  }
+
+  & > [data-kit="label"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--c01-content);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    white-space: pre;
+  }
+
+  & > [data-kit="slide-switch-slot"] {
+    position: absolute;
+    box-sizing: border-box;
+    border: var(--c01-line-hair) solid var(--c01-rim-strong);
+    border-radius: var(--c01-radius-key);
+    background-color: var(--c01-well);
+    box-shadow: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 204 / 255)) 1px 1.5px 2.5px inset;
+  }
+  &[data-orientation="vertical"] > [data-kit="slide-switch-slot"] {
+    top: 47.8px;
+    width: 9.6px;
+    height: 128px;
+  }
+  &[data-orientation="vertical"][data-side="start"] > [data-kit="slide-switch-slot"] {
+    left: 81.6px;
+  }
+  &[data-orientation="vertical"][data-side="end"] > [data-kit="slide-switch-slot"] {
+    left: 16.8px;
+  }
+  &[data-orientation="horizontal"] > [data-kit="slide-switch-slot"] {
+    left: 40.8px;
+    top: 43.4px;
+    width: 224px;
+    height: 9.6px;
+  }
+
+  & > [data-kit="slide-switch-mark"] {
+    position: absolute;
+    background-color: var(--c01-idle-mark);
+
+    &[data-lit] {
+      background-color: var(--c01-lit-mark);
+    }
+  }
+  &[data-orientation="vertical"] > [data-kit="slide-switch-mark"] {
+    width: 11.2px;
+    height: 1.6px;
+  }
+  &[data-orientation="vertical"][data-side="start"] > [data-kit="slide-switch-mark"] {
+    left: 49.6px;
+  }
+  &[data-orientation="vertical"][data-side="end"] > [data-kit="slide-switch-mark"] {
+    left: 47.2px;
+  }
+  &[data-orientation="horizontal"] > [data-kit="slide-switch-mark"] {
+    top: 72.2px;
+    width: 1.6px;
+    height: 9.6px;
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="slide-switch"] {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: pointer;
+
+  & > [data-kit="slide-switch-lever"] {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--c01-line-hair) solid var(--c01-rim);
+    border-radius: var(--c01-radius-slide-key);
+    background-color: var(--c01-disc-base);
+    background-image: var(--c01-face-sheen);
+    background-origin: border-box;
+    box-shadow:
+      var(--c01-fx-bevel-raised),
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 89 / 255)) 0px 0px 4px 1.5px inset,
+      var(--c01-fx-cast-small),
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255)) 0px 0px 4px;
+    pointer-events: none;
+
+    & > i {
+      flex-shrink: 0;
+      background-color: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255));
+    }
+  }
+
+  & > [data-kit="slide-switch-stop"] {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+    color: var(--c01-idle-mark);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    white-space: pre;
+    cursor: pointer;
+
+    &[data-checked] {
+      color: var(--c01-content);
+      font: var(--c01-type-caption-selected) var(--c01-font-ui);
+    }
+    &:hover:not([data-checked], [data-disabled]) {
+      color: var(--c01-content);
+    }
+  }
+
+  &[data-orientation="vertical"] {
+    & > [data-kit="slide-switch-lever"] {
+      flex-direction: column;
+      gap: 3.6px;
+      width: 43.2px;
+      height: 28px;
+
+      & > i {
+        width: 20px;
+        height: 1.5px;
+        box-shadow: rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 89 / 255)) 0px 1px 0px;
+      }
+    }
+  }
+  [data-side="start"] > & > [data-kit="slide-switch-lever"] {
+    left: 64.8px;
+  }
+  [data-side="end"][data-orientation="vertical"] > & > [data-kit="slide-switch-lever"] {
+    left: 0;
+  }
+  [data-side="start"] > & > [data-kit="slide-switch-stop"] {
+    right: 70.9px;
+  }
+  [data-side="end"][data-orientation="vertical"] > & > [data-kit="slide-switch-stop"] {
+    left: 70.4px;
+  }
+
+  &[data-orientation="horizontal"] {
+    & > [data-kit="slide-switch-lever"] {
+      top: 25px;
+      gap: 4px;
+      width: 27.2px;
+      height: 44px;
+
+      & > i {
+        width: 1.5px;
+        height: 24px;
+        box-shadow: rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 89 / 255)) 1px 0px 0px;
+      }
+    }
+
+    & > [data-kit="slide-switch-stop"] {
+      top: 86px;
+      width: 60px;
+      text-align: center;
+    }
+  }
+}

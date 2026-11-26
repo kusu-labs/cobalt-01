@@ -86,6 +86,7 @@
   --p-px-5: 5px;
   --p-px-7: 7px;
   --p-px-35: 35px;
+  --p-px-6p5: 6.5px;
   --p-px-1p75: 1.75px;
   --p-opacity-0p4: 0.4;
   --p-opacity-0p45: 0.45;
@@ -161,6 +162,7 @@
   --c01-line-slider-thumb: var(--p-px-2);
   --c01-line-switch: var(--p-px-1);
   --c01-radius-capsule: var(--p-px-0);
+  --c01-radius-slide-key: var(--p-px-0);
   --c01-fade-disabled: var(--p-opacity-0p4);
 }
 
@@ -249,6 +251,7 @@
   --c01-line-slider-thumb: var(--p-px-2p5);
   --c01-line-switch: var(--p-px-1p75);
   --c01-radius-capsule: var(--p-px-35);
+  --c01-radius-slide-key: var(--p-px-6p5);
   --c01-fade-disabled: var(--p-opacity-0p45);
 }
 

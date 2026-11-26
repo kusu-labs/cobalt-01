@@ -16,6 +16,9 @@ Element.prototype.scrollTo = function (this: Element, options?: ScrollToOptions 
 } as Element["scrollTo"]
 Element.prototype.checkVisibility = () => true
 Element.prototype.getClientRects = () => [] as unknown as DOMRectList
+Element.prototype.setPointerCapture = function () {}
+Element.prototype.releasePointerCapture = function () {}
+Element.prototype.hasPointerCapture = () => false
 document.elementFromPoint = () => null
 document.elementsFromPoint = () => []
 globalThis.ResizeObserver ??= class {

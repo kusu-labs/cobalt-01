@@ -30,16 +30,16 @@ export default function Panel() {
             <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '180.4px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', top: '177.2px', whiteSpace: 'pre' }}>
               QUALITY
             </div>
-            <div style={{ backgroundColor: '#3D9BEA', boxSizing: 'border-box', height: '9.6px', left: '229.6px', position: 'absolute', top: '249.4px', width: '1.6px' }} />
+            <div style={{ backgroundColor: '#3D9BEA', boxSizing: 'border-box', height: '9.6px', left: '230px', position: 'absolute', top: '249.4px', width: '1.6px' }} />
             <div style={{ backgroundColor: '#F1F1F6', boxSizing: 'border-box', height: '9.6px', left: '332.4px', position: 'absolute', top: '249.4px', width: '1.6px' }} />
-            <div style={{ backgroundColor: '#3D9BEA', boxSizing: 'border-box', height: '9.6px', left: '434.4px', position: 'absolute', top: '249.4px', width: '1.6px' }} />
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '201.3px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '263.2px', whiteSpace: 'pre', width: '60px' }}>
+            <div style={{ backgroundColor: '#3D9BEA', boxSizing: 'border-box', height: '9.6px', left: '434.8px', position: 'absolute', top: '249.4px', width: '1.6px' }} />
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '201.7px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '263.2px', whiteSpace: 'pre', width: '60px' }}>
               LO
             </div>
             <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', fontWeight: 600, left: '304.1px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '263.2px', whiteSpace: 'pre', width: '60px' }}>
               MID
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '406.1px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '263.2px', whiteSpace: 'pre', width: '60px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '406.5px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '263.2px', whiteSpace: 'pre', width: '60px' }}>
               HI
             </div>
             <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '491.2px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', top: '134.4px', whiteSpace: 'pre' }}>

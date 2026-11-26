@@ -107,7 +107,7 @@
       "height": 276,
       "parentArtboardId": "410-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "ee7525151a0ade15c665f53302b0086e35169628b4af1886e9ce7c139079a2ec"
+      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
     },
     {
       "file": "v5/segmented.jsx",
@@ -305,7 +305,7 @@
       "height": 276,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "1cc7b4bfa90a251f9ea155d8fa920bdec2a890a829d405e947db29b45962dcf7"
+      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
     },
     {
       "file": "states/slide-switch-keyboard-focus.jsx",
@@ -316,7 +316,7 @@
       "height": 276,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "1c2fe063b8218ac6cabc5ce569724fc06532dfb7bb45d2967d8f2d169976f001"
+      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
     },
     {
       "file": "states/slide-switch-drag.jsx",
@@ -327,7 +327,7 @@
       "height": 276,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "48e7c526f41d01ceadd85a3166f2cc5385f1d6e4a0fa9a48714e259da043153b"
+      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
     },
     {
       "file": "states/slide-switch-disabled.jsx",
@@ -338,7 +338,7 @@
       "height": 276,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "cb2d30210da12c0f1a7e1375a916ec8a39702bd2647bc70406e56f997e4430eb"
+      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
     },
     {
       "file": "states/segmented-hover.jsx",
