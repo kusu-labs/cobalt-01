@@ -1,0 +1,263 @@
+/* The catalogue page: Paper's `Core · Holo pilot · v5 · 3D`, a 1440 px
+   bento of eight panels, with the approved mute key in the header. */
+
+html {
+  background: var(--c01-surface);
+}
+body {
+  margin: 0;
+}
+
+[data-catalog] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 1440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 32px 40px 40px;
+  background: var(--c01-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+[data-site-head] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+  font-size: 12px;
+  line-height: 16px;
+
+  & h1 {
+    margin: 0;
+    color: var(--c01-content);
+    font: var(--c01-type-section-title) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-section-title);
+  }
+
+  & [data-site-head-end] {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--c01-content-muted);
+    font: var(--c01-type-section-meta) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-section-meta);
+  }
+}
+
+[data-bank] {
+  display: flex;
+  width: 100%;
+  border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+}
+[data-column] {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+[data-column="720"] {
+  width: 720px;
+}
+[data-column="760"] {
+  width: 760px;
+}
+[data-column="600"] {
+  width: 600px;
+}
+[data-row] {
+  display: flex;
+  width: 100%;
+}
+
+[data-panel] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 20px 24px;
+  font-size: 12px;
+  line-height: 16px;
+
+  & [data-panel-head] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  & [data-panel-title] {
+    margin: 0;
+    color: var(--c01-content);
+    font: var(--c01-type-panel-title) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-panel-title);
+    white-space: pre;
+  }
+  & [data-panel-meta],
+  & [data-panel-foot] > span {
+    color: var(--c01-content-muted);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    white-space: pre;
+  }
+  & [data-panel-foot] {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  & [data-panel-field] {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  & [data-panel-box] {
+    position: absolute;
+    display: flex;
+  }
+  & [data-at] {
+    position: absolute;
+  }
+}
+
+/* Panels whose control sits in a field: fixed head and foot rows. */
+[data-panel]:has([data-panel-field]) {
+  overflow: clip;
+
+  & [data-panel-head] {
+    flex-shrink: 0;
+    height: 20px;
+  }
+  & [data-panel-foot] {
+    align-items: center;
+    flex-shrink: 0;
+    height: 16px;
+  }
+}
+
+[data-panel="knob"] {
+  justify-content: space-between;
+  width: 640px;
+  min-height: 599px;
+  border-right: var(--c01-line-hair) solid var(--c01-divider);
+
+  & [data-knobs] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-around;
+    row-gap: 36px;
+    width: 100%;
+  }
+}
+[data-panel="slider"] {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 199px;
+  border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+
+  & [data-slider-body] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+}
+[data-panel="button"] {
+  width: 720px;
+
+  & [data-key-state] {
+    position: absolute;
+    top: 370.75px;
+    width: 104.2px;
+    color: var(--c01-content-muted);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    text-align: center;
+    white-space: pre;
+  }
+}
+[data-panel="select"] {
+  width: 440px;
+  border-right: var(--c01-line-hair) solid var(--c01-divider);
+  border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+}
+[data-panel="switch"] {
+  width: 320px;
+  border-right: var(--c01-line-hair) solid var(--c01-divider);
+  border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+}
+[data-panel="pagination"] {
+  width: 760px;
+  border-right: var(--c01-line-hair) solid var(--c01-divider);
+}
+[data-panel="slide-switch"] {
+  width: 600px;
+  border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+}
+[data-panel="segmented"] {
+  width: 600px;
+}
+
+/* The mute key: a small key with SPEC-01's 3 px wall and a speaker. */
+[data-kit="sound-key"] {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 31px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    box-sizing: border-box;
+    width: 36px;
+    height: 28px;
+    border: var(--c01-line-hair) solid var(--c01-wall-edge);
+    border-radius: var(--c01-radius-key);
+    background-image: var(--c01-wall-depth);
+    background-origin: border-box;
+    box-shadow: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255)) 0px 3px 8px;
+  }
+
+  & > [data-kit="sound-key-face"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 28px;
+    border: var(--c01-line-key) solid var(--c01-rim-soft);
+    border-radius: var(--c01-radius-key);
+    background-color: var(--c01-key-face);
+    background-image: var(--c01-face-film), var(--c01-face-sheen);
+    background-origin: border-box;
+    box-shadow:
+      rgb(from var(--c01-edge-glint) r g b / calc(alpha * 38 / 255)) 0px 1px 0px inset,
+      var(--c01-relief-shadow) 0px 0px 0px 1.5px inset,
+      rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 64 / 255)) 0.75px 1px 1px 2px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 128 / 255)) -0.75px -1px 1.25px 2px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 89 / 255)) 0px 0px 5px 2px inset,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255)) 0px 0px 4px;
+
+    & svg {
+      display: inline-block;
+      flex-shrink: 0;
+      fill: none;
+      stroke: var(--c01-key-label);
+      stroke-width: 1.4;
+    }
+  }
+}

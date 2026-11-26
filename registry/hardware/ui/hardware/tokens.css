@@ -67,7 +67,9 @@
   /* Type. */
   --p-family-plex: "IBM Plex Mono", system-ui, sans-serif;
   --p-family-kode: "Kode Mono", system-ui, sans-serif;
+  --p-font-run-01: 400 15px/20px;
   --p-font-run-02: 400 12px/16px;
+  --p-font-run-03: 400 11.5px/16px;
   --p-font-run-04: 400 15.5px/20px;
   --p-font-run-05: 400 11px/16px;
   --p-font-run-06: 400 26.5px/32px;
@@ -80,6 +82,7 @@
   --p-track-0p04: 0.04em;
   --p-track-0p12: 0.12em;
   --p-track-0p14: 0.14em;
+  --p-track-0p16: 0.16em;
   --p-track-0p168: 0.168em;
   --p-track-0p2: 0.2em;
   --p-track-0p29: 0.29em;
@@ -160,6 +163,8 @@
   --c01-switch-depth-off: var(--p-image-none);
 
   --c01-font-ui: var(--p-family-kode);
+  --c01-type-section-title: var(--p-font-run-02);
+  --c01-type-section-meta: var(--p-font-run-02);
   --c01-type-panel-title: var(--p-font-run-02);
   --c01-type-caption: var(--p-font-run-02);
   --c01-type-hero-legend: var(--p-font-run-02);
@@ -167,6 +172,8 @@
   --c01-type-caption-medium: var(--p-font-run-02);
   --c01-type-caption-selected: var(--p-font-run-02);
   --c01-type-knob-value: var(--p-font-run-07);
+  --c01-track-section-title: var(--p-track-0p12);
+  --c01-track-section-meta: var(--p-track-0p12);
   --c01-track-panel-title: var(--p-track-0p12);
   --c01-track-caption: var(--p-track-0p12);
   --c01-track-hero-legend: var(--p-track-0p12);
@@ -260,6 +267,8 @@
   --c01-switch-depth-off: var(--p-image-14);
 
   --c01-font-ui: var(--p-family-plex);
+  --c01-type-section-title: var(--p-font-run-01);
+  --c01-type-section-meta: var(--p-font-run-03);
   --c01-type-panel-title: var(--p-font-run-04);
   --c01-type-caption: var(--p-font-run-05);
   --c01-type-hero-legend: var(--p-font-run-08);
@@ -267,6 +276,8 @@
   --c01-type-caption-medium: var(--p-font-run-16);
   --c01-type-caption-selected: var(--p-font-run-17);
   --c01-type-knob-value: var(--p-font-run-06);
+  --c01-track-section-title: var(--p-track-0p16);
+  --c01-track-section-meta: var(--p-track-0p12);
   --c01-track-panel-title: var(--p-track-0p168);
   --c01-track-caption: var(--p-track-0p14);
   --c01-track-hero-legend: var(--p-track-0p29);

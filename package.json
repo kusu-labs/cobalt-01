@@ -8,7 +8,8 @@
     "registry:build": "node scripts/registry.mjs",
     "check": "node scripts/check-tokens.mjs --self-test && node scripts/check-tokens.mjs",
     "test": "vitest run",
-    "check:paper": "node tests/paper-check/check.mjs"
+    "check:paper": "node tests/paper-check/check.mjs",
+    "check:page": "node tests/paper-check/page.mjs"
   },
   "dependencies": {
     "@carbon/icons-react": "^11.92.0",

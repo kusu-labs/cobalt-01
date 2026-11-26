@@ -113,7 +113,8 @@
     transition: box-shadow 60ms;
   }
 
-  &:hover:not(:active, [data-disabled], [data-pending]) {
+  /* data-preview shows a state still, for a specimen such as the catalogue. */
+  &:is(:hover, [data-preview="hover"]):not(:active, [data-preview="pressed"], [data-disabled], [data-pending]) {
     color: var(--c01-key-label-hover);
     text-shadow: var(--legend-engraving-hover);
 
@@ -130,7 +131,7 @@
     }
   }
 
-  &:active:not([data-disabled], [data-pending]) {
+  &:is(:active, [data-preview="pressed"]):not([data-disabled], [data-pending]) {
     color: var(--c01-key-label-pressed);
     text-shadow: var(--legend-engraving-pressed);
 
@@ -206,7 +207,7 @@
     padding: 0 16px 2.5px 21.7px;
   }
 
-  &:active:not([data-disabled], [data-pending]) > [data-kit="button-face"] {
+  &:is(:active, [data-preview="pressed"]):not([data-disabled], [data-pending]) > [data-kit="button-face"] {
     border-width: var(--c01-line-key);
   }
 }
