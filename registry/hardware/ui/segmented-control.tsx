@@ -3,89 +3,124 @@ import { haptic } from "@/registry/hardware/lib/haptics"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control"
 
-// Drag the pill across the segments: it follows the pointer, the segment
-// under it is chosen as it passes, and it snaps into place on release. A
-// press without movement is left to the segment's own click.
-function useSegmentDrag(select: (value: string) => void) {
-  const drag = React.useRef<{ x: number; id: number; moved: boolean } | null>(null)
-  const segments = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>('[data-kit="segment"]')]
+// A row of positions in a recessed track, with a ribbed key that slides to
+// the chosen one and a lamp and number under each. Drag the key across:
+// it follows the pointer, the position under it is chosen as it passes,
+// and it snaps into place on release. A press without movement is left to
+// the position's own click (SPEC-01's segmented control).
+//
+// Geometry is Paper's (COBALT-01's B-07): positions 130 px apart; the key
+// rests 0.4 px into each. cobalt-segmented.css places the still parts.
+const pitch = 130
+const keyInset = 0.4
+const keyHalf = 118.5 / 2
 
-  const follow = (root: HTMLElement, clientX: number) => {
-    const all = segments(root)
-    if (!all.length) return
-    const x = clientX - root.getBoundingClientRect().left
-    const under = all.find((segment) => x < segment.offsetLeft + segment.offsetWidth) ?? all[all.length - 1]
-    const first = all[0].offsetLeft
-    const last = all[all.length - 1].offsetLeft
-    const left = Math.min(last, Math.max(first, x - under.offsetWidth / 2))
-    root.style.setProperty("--drag-left", `${left}px`)
-    if (under.dataset.value) select(under.dataset.value)
-  }
-
-  return {
-    onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
-      if (event.button !== 0) return
-      drag.current = { x: event.clientX, id: event.pointerId, moved: false }
-    },
-    onPointerMove: (event: React.PointerEvent<HTMLElement>) => {
-      const current = drag.current
-      if (!current || current.id !== event.pointerId) return
-      const root = event.currentTarget
-      if (!current.moved) {
-        if (Math.abs(event.clientX - current.x) < 4) return
-        current.moved = true
-        root.setPointerCapture(event.pointerId)
-        root.dataset.dragging = ""
-      }
-      follow(root, event.clientX)
-    },
-    onPointerUp: (event: React.PointerEvent<HTMLElement>) => {
-      const root = event.currentTarget
-      if (drag.current?.moved) root.releasePointerCapture(event.pointerId)
-      drag.current = null
-      delete root.dataset.dragging
-      root.style.removeProperty("--drag-left")
-    },
-    onPointerCancel: (event: React.PointerEvent<HTMLElement>) => {
-      drag.current = null
-      delete event.currentTarget.dataset.dragging
-    },
-  }
-}
+const px = (n: number) => `${Number(n.toFixed(3))}px`
 
 function Segmented({
   label,
   options,
+  value: controlled,
   defaultValue,
   onValueChange,
+  disabled,
 }: {
   label: string
   options: string[]
+  value?: string
   defaultValue: string
   onValueChange?: (value: string) => void
+  disabled?: boolean
 }) {
-  const [value, setValue] = React.useState(defaultValue)
+  const [stored, setStored] = React.useState(defaultValue)
+  const value = controlled ?? stored
+  const index = Math.max(0, options.indexOf(value))
+  const [drag, setDrag] = React.useState<number | null>(null)
+  // The position being pressed. UI SDK takes the press, so :active never
+  // matches; the slot sinks from this instead.
+  const [pressed, setPressed] = React.useState<number | null>(null)
+  const pointer = React.useRef<{ x: number; id: number; moved: boolean } | null>(null)
   const select = (next: string) => {
-    setValue(next)
+    setStored(next)
     if (next === value) return
     haptic("selection")
     onValueChange?.(next)
   }
-  const drag = useSegmentDrag(select)
+
+  // The key's centre follows the pointer; the position under the pointer
+  // is chosen.
+  const follow = (root: HTMLElement, clientX: number) => {
+    const x = clientX - root.getBoundingClientRect().left
+    const last = options.length - 1
+    setDrag(Math.min(last, Math.max(0, (x - keyInset - keyHalf) / pitch)))
+    select(options[Math.min(last, Math.max(0, Math.floor(x / pitch)))])
+  }
+
   return (
-    <Field data-kit="field">
+    <Field data-kit="field" disabled={disabled}>
       <FieldLabel data-kit="label">{label}</FieldLabel>
       <SegmentedControl
         data-kit="segmented"
+        data-dragging={drag !== null || undefined}
         value={value}
+        disabled={disabled}
         onValueChange={(next) => next && select(next)}
-        {...drag}
+        onPointerDown={(event) => {
+          if (event.button !== 0 || disabled) return
+          pointer.current = { x: event.clientX, id: event.pointerId, moved: false }
+        }}
+        onPointerMove={(event) => {
+          const current = pointer.current
+          if (!current || current.id !== event.pointerId) return
+          const root = event.currentTarget
+          if (!current.moved) {
+            if (Math.abs(event.clientX - current.x) < 4) return
+            current.moved = true
+            root.setPointerCapture(event.pointerId)
+          }
+          follow(root, event.clientX)
+        }}
+        onPointerUp={(event) => {
+          if (pointer.current?.moved) event.currentTarget.releasePointerCapture(event.pointerId)
+          pointer.current = null
+          setDrag(null)
+          setPressed(null)
+        }}
+        onPointerCancel={() => {
+          pointer.current = null
+          setDrag(null)
+          setPressed(null)
+        }}
       >
-        <SegmentedControlIndicator data-kit="segmented-indicator" />
-        {options.map((option) => (
-          <SegmentedControlItem key={option} value={option} data-kit="segment" data-value={option}>
+        <span data-kit="segmented-track" aria-hidden />
+        {options.map((option, i) => (
+          <i
+            key={option}
+            data-kit="segmented-slot"
+            data-pressed={(pressed === i && drag === null && i !== index) || undefined}
+            aria-hidden
+            style={{ left: px(keyInset + i * pitch) }}
+          />
+        ))}
+        {options.slice(1).map((option, i) => (
+          <i key={option} data-kit="segmented-divider" aria-hidden style={{ left: px(125 + i * pitch) }} />
+        ))}
+        <SegmentedControlIndicator data-kit="segmented-indicator" style={{ left: px(keyInset + (drag ?? index) * pitch) }}>
+          <i />
+          <i />
+          <i />
+        </SegmentedControlIndicator>
+        {options.map((option, i) => (
+          <SegmentedControlItem
+            key={option}
+            value={option}
+            data-kit="segment"
+            style={{ left: px(i * pitch) }}
+            onPointerDown={(event) => event.button === 0 && !disabled && setPressed(i)}
+            onPointerLeave={() => setPressed(null)}
+          >
             <span data-kit="led" aria-hidden />
-            {option}
+            <span data-kit="segment-label">{option}</span>
           </SegmentedControlItem>
         ))}
       </SegmentedControl>

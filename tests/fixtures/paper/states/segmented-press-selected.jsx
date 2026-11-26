@@ -22,19 +22,19 @@ export default function Panel() {
               <div style={{ backgroundColor: '#030B12B3', boxShadow: '#A9D4F859 0px 1px 0px', boxSizing: 'border-box', flexShrink: '0', height: '1.5px', width: '36px' }} />
             </div>
             <div style={{ backgroundColor: '#F1F1F6', borderRadius: '50%', boxShadow: '#3D9BEA80 0px 0px 4px', boxSizing: 'border-box', height: '12.6px', left: '99px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
-            <div style={{ backgroundColor: '#3D9BEA', borderRadius: '50%', boxSizing: 'border-box', height: '12.6px', left: '228.8px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
-            <div style={{ backgroundColor: '#3D9BEA', borderRadius: '50%', boxSizing: 'border-box', height: '12.6px', left: '358.6px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
-            <div style={{ backgroundColor: '#3D9BEA', borderRadius: '50%', boxSizing: 'border-box', height: '12.6px', left: '488.5px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
+            <div style={{ backgroundColor: '#3D9BEA', borderRadius: '50%', boxSizing: 'border-box', height: '12.6px', left: '229px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
+            <div style={{ backgroundColor: '#3D9BEA', borderRadius: '50%', boxSizing: 'border-box', height: '12.6px', left: '359px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
+            <div style={{ backgroundColor: '#3D9BEA', borderRadius: '50%', boxSizing: 'border-box', height: '12.6px', left: '489px', position: 'absolute', top: '324.6px', width: '12.6px' }} />
             <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', fontWeight: 600, left: '75.3px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
               1
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '205.1px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '205.3px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
               2
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '334.9px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '335.3px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
               3
             </div>
-            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '464.8px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
+            <div style={{ boxSizing: 'border-box', color: '#3D9BEA', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '465.3px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', textAlign: 'center', top: '353.8px', whiteSpace: 'pre', width: '60px' }}>
               4
             </div>
           </div>

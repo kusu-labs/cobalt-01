@@ -118,7 +118,7 @@
       "height": 344,
       "parentArtboardId": "410-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "62e236d30a461302142d88df4452e67a41edc8e16c092f90f8d58be349bff3d0"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/knob-hover.jsx",
@@ -349,7 +349,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "9f5a2db5104b15233140993d5fbf924bf5af618f38a0c3dbc1dca933f12b53a2"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/segmented-keyboard-focus.jsx",
@@ -360,7 +360,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "b24d1e4c381ffb3a8c1a42b85f298292278100f68e09a8401090b26445dae952"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/segmented-press-selected.jsx",
@@ -371,7 +371,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "84a3349b7df9d41ca9be2774889d05bc144baa727b0970427d9c8f1eba26d185"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/segmented-press-unselected.jsx",
@@ -382,7 +382,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "cc8705e7dafa634d6ddfa676b44a5375d955b30c900566e87246a8d06869d67e"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/segmented-drag.jsx",
@@ -393,7 +393,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "3e7e82df63aa220d84a64c7f60915f012351816883f0020bf01d98d4597acb3e"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/segmented-disabled.jsx",
@@ -404,7 +404,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "0534e54ccd86e8d9c6035b45e99d6dbe279b99bfbb467cf78f08125527b88dde"
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
     },
     {
       "file": "states/select-rest.jsx",

@@ -240,6 +240,11 @@
           "target": "@ui/hardware/cobalt-knob.css"
         },
         {
+          "path": "registry/hardware/ui/hardware/cobalt-segmented.css",
+          "type": "registry:file",
+          "target": "@ui/hardware/cobalt-segmented.css"
+        },
+        {
           "path": "registry/hardware/ui/hardware/cobalt-select.css",
           "type": "registry:file",
           "target": "@ui/hardware/cobalt-select.css"
@@ -1207,7 +1212,7 @@
         "@ui-sdk/react@0.1.0-beta.13"
       ],
       "registryDependencies": [
-        "https://spec-01.vercel.app/r/hardware.json"
+        "https://spec-01.vercel.app/r/cobalt.json"
       ],
       "files": [
         {

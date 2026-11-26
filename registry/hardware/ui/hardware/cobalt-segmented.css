@@ -1,0 +1,153 @@
+/* B-07 segmented control: positions in a recessed track, a ribbed key that
+   slides to the chosen one, a lamp and number under each. Everything sits
+   where Paper draws it, measured from a whole-pixel origin 1.6 px left of
+   the name (`Core · Holo pilot · v5 · 3D`, panel B-07; press and drag on
+   `Core · States · v1`). segmented-control.tsx places the key and the
+   positions. Pressing an unchosen position sinks its slot; hover, keyboard
+   focus and disabled change nothing. */
+
+[data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="segmented"]) {
+  position: relative;
+  flex-shrink: 0;
+  width: 510px;
+  height: 228.8px;
+
+  & > [data-kit="label"] {
+    position: absolute;
+    left: 1.6px;
+    top: 0.6px;
+    color: var(--c01-content);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    white-space: pre;
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="segmented"] {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+
+  & > [data-kit="segmented-track"] {
+    position: absolute;
+    left: 0.4px;
+    top: 45.6px;
+    box-sizing: border-box;
+    width: 509.2px;
+    height: 121.6px;
+    border: var(--c01-line-hair) solid var(--c01-rim-strong);
+    border-radius: var(--c01-radius-track);
+    background-color: var(--c01-well);
+    background-image: var(--c01-track-depth);
+    background-origin: border-box;
+    box-shadow:
+      var(--c01-fx-well-deep),
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 46 / 255)) 0px -1px 0px inset;
+  }
+
+  /* A pressed position that isn't chosen sinks its slot, under the key. */
+  & > [data-kit="segmented-slot"] {
+    position: absolute;
+    top: 45.6px;
+    width: 118.5px;
+    height: 121.6px;
+    border-radius: var(--c01-radius-segment-key);
+    pointer-events: none;
+
+    &[data-pressed]:not([data-disabled]) {
+      background-color: var(--c01-slot-pressed);
+      box-shadow: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 20 / 255)) 0px 1px 2px inset;
+    }
+  }
+
+  & > [data-kit="segmented-divider"] {
+    position: absolute;
+    top: 83.4px;
+    width: 1.5px;
+    height: 44px;
+    background-color: var(--c01-track-divider);
+    box-shadow:
+      var(--c01-relief-shadow) -1.25px 0px 0px,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 31 / 255)) 1.25px 0px 0px;
+  }
+
+  & > [data-kit="segmented-indicator"] {
+    position: absolute;
+    top: 45.6px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 118.5px;
+    height: 121.6px;
+    border: var(--c01-line-key) solid var(--c01-rim);
+    border-radius: var(--c01-radius-segment-key);
+    background-color: var(--c01-key-face);
+    background-image: var(--c01-key-reflection), var(--c01-face-film), var(--c01-face-sheen);
+    background-origin: border-box;
+    box-shadow:
+      rgb(from var(--c01-edge-glint) r g b / calc(alpha * 77 / 255)) 0px 1.25px 0px inset,
+      var(--c01-relief-shadow) 0px 0px 0px 6.5px inset,
+      rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 153 / 255)) 2px 2.5px 2px 7.5px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 217 / 255)) -2px -2.5px 2.5px 7.5px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 89 / 255)) 0px 0px 10px 7px inset,
+      var(--c01-relief-shadow) 3px 4px 5px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 204 / 255)) 7px 10px 18px,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255)) 0px 0px 4px;
+    pointer-events: none;
+
+    & > i {
+      flex-shrink: 0;
+      width: 36px;
+      height: 1.5px;
+      background-color: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255));
+      box-shadow: rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 89 / 255)) 0px 1px 0px;
+    }
+  }
+
+  & > [data-kit="segment"] {
+    position: absolute;
+    top: 45px;
+    width: 130px;
+    height: 183.8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+    cursor: pointer;
+
+    & > [data-kit="led"] {
+      position: absolute;
+      left: 54px;
+      top: 138.6px;
+      width: 12.6px;
+      height: 12.6px;
+      border-radius: 50%;
+      background-color: var(--c01-idle-mark);
+    }
+
+    & > [data-kit="segment-label"] {
+      position: absolute;
+      left: 30.3px;
+      top: 167.8px;
+      width: 60px;
+      color: var(--c01-idle-mark);
+      font: var(--c01-type-caption) var(--c01-font-ui);
+      letter-spacing: var(--c01-track-caption);
+      text-align: center;
+      white-space: pre;
+    }
+
+    &[data-checked] > [data-kit="led"] {
+      background-color: var(--c01-lit-mark);
+      box-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 128 / 255)) 0px 0px 4px;
+    }
+    &[data-checked] > [data-kit="segment-label"] {
+      color: var(--c01-content);
+      font: var(--c01-type-caption-selected) var(--c01-font-ui);
+    }
+  }
+}

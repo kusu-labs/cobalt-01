@@ -16,6 +16,7 @@
   /* Paint. An alpha suffix is the exact hex alpha byte. */
   --p-ink-1000: #030B12;
   --p-ink-1000-f2: #030B12F2;
+  --p-ink-1000-0d: #030B120D;
   --p-ink-950: #02111D;
   --p-ink-900: #06172A;
   --p-ink-850: #081929;
@@ -38,6 +39,7 @@
   --p-cobalt-500-59: #3D9BEA59;
   --p-cobalt-500-80: #3D9BEA80;
   --p-cobalt-500-99: #3D9BEA99;
+  --p-cobalt-500-b3: #3D9BEAB3;
   --p-cobalt-500-bf: #3D9BEABF;
   --p-cobalt-500-cc: #3D9BEACC;
   --p-cobalt-700: #155EA2;
@@ -54,6 +56,8 @@
   --p-image-06: linear-gradient(#030B12B8);
   --p-image-08: linear-gradient(in oklab 180deg, #030B1200 0%, #030B1200 52%, #030B120A 71%, #030B121F 80%, #030B1230 88%, #030B1252 93%, #030B1266 96%, #030B1275 100%), linear-gradient(in oklab 90deg, #030B1200 0%, #030B1200 44%, #030B120D 48%, #030B121F 52%, #030B1238 55.5%, #030B1257 59%, #030B1257 100%);
   --p-image-14: linear-gradient(in oklab 180deg, #030B1200 0%, #030B1200 52%, #030B120A 71%, #030B121F 80%, #030B1230 88%, #030B1252 93%, #030B1266 96%, #030B1275 100%), linear-gradient(in oklab 270deg, #030B1200 0%, #030B1200 44%, #030B120D 48%, #030B121F 52%, #030B1238 55.5%, #030B1257 59%, #030B1257 100%);
+  --p-image-11: linear-gradient(in oklab 180deg, #040E18 0%, #06172A 38%, #0A2239 100%);
+  --p-image-12: radial-gradient(circle farthest-corner at 34% 28.000000000000004% in oklab, #6DB4F033 0%, #6DB4F000 58%), radial-gradient(circle farthest-corner at 68% 76% in oklab, #030B1200 35%, #030B1247 100%);
   --p-image-07: linear-gradient(in oklab 90deg, #030B12 0%, #030B1200 20%, #030B1200 80%, #030B12 100%), linear-gradient(in oklab 180deg, #030B12 0%, #06172A 23%, #0A2239 51%, #06172A 79%, #030B12 100%);
 
   /* Type. */
@@ -87,6 +91,8 @@
   --p-px-7: 7px;
   --p-px-35: 35px;
   --p-px-6p5: 6.5px;
+  --p-px-25: 25px;
+  --p-px-28: 28px;
   --p-px-1p75: 1.75px;
   --p-opacity-0p4: 0.4;
   --p-opacity-0p45: 0.45;
@@ -125,6 +131,8 @@
   --c01-rim: var(--p-chalk-100);
   --c01-press-lip: var(--p-clear);
   --c01-switch-on-fill: var(--p-cobalt-500);
+  --c01-track-divider: var(--p-slate-500-66);
+  --c01-slot-pressed: var(--p-slate-500-66);
   --c01-switch-off-fill: var(--p-ink-950);
   --c01-rim-outer: var(--p-slate-500);
   --c01-notch: var(--p-cobalt-500);
@@ -138,6 +146,8 @@
   --c01-face-film-pressed: var(--p-image-none);
   --c01-drum-depth: var(--p-image-none);
   --c01-switch-depth: var(--p-image-none);
+  --c01-track-depth: var(--p-image-none);
+  --c01-key-reflection: var(--p-image-none);
   --c01-switch-depth-off: var(--p-image-none);
 
   --c01-font-ui: var(--p-family-kode);
@@ -163,6 +173,8 @@
   --c01-line-switch: var(--p-px-1);
   --c01-radius-capsule: var(--p-px-0);
   --c01-radius-slide-key: var(--p-px-0);
+  --c01-radius-track: var(--p-px-0);
+  --c01-radius-segment-key: var(--p-px-0);
   --c01-fade-disabled: var(--p-opacity-0p4);
 }
 
@@ -214,6 +226,8 @@
   --c01-rim: var(--p-cobalt-500);
   --c01-press-lip: var(--p-cobalt-900);
   --c01-switch-on-fill: var(--p-cobalt-700);
+  --c01-track-divider: var(--p-cobalt-500-b3);
+  --c01-slot-pressed: var(--p-ink-1000-0d);
   --c01-switch-off-fill: var(--p-ink-900);
   --c01-rim-outer: var(--p-cobalt-500-bf);
   --c01-notch: var(--p-ink-1000-f2);
@@ -227,6 +241,8 @@
   --c01-face-film-pressed: var(--p-image-06);
   --c01-drum-depth: var(--p-image-07);
   --c01-switch-depth: var(--p-image-08);
+  --c01-track-depth: var(--p-image-11);
+  --c01-key-reflection: var(--p-image-12);
   --c01-switch-depth-off: var(--p-image-14);
 
   --c01-font-ui: var(--p-family-plex);
@@ -252,6 +268,8 @@
   --c01-line-switch: var(--p-px-1p75);
   --c01-radius-capsule: var(--p-px-35);
   --c01-radius-slide-key: var(--p-px-6p5);
+  --c01-radius-track: var(--p-px-25);
+  --c01-radius-segment-key: var(--p-px-28);
   --c01-fade-disabled: var(--p-opacity-0p45);
 }
 
