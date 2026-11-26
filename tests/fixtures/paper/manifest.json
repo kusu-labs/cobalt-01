@@ -1,0 +1,542 @@
+{
+  "fileName": "HUD Kit · Core",
+  "fileId": "01M7ER6M19ZD0DSQ3YSXZD1CQR",
+  "pageId": "p-1-0",
+  "contentHash": {
+    "tokens": "b491fea8"
+  },
+  "jsxOptions": {
+    "format": "inline-styles",
+    "includeNodeIds": false
+  },
+  "stateComparison": {
+    "appliesTo": "states/*.jsx",
+    "captionSelector": ":scope > :first-child > :first-child > :first-child",
+    "captionVisibility": "hidden",
+    "frameBoxShadow": "none",
+    "usage": "For pixel comparisons only: hide the left heading on both renders without reflow. Suppress only the sheet frame's inset on the reference. Keep panel borders, right-hand readouts and footers. Raw exports retain embedded annotations."
+  },
+  "tokenExports": [
+    {
+      "file": "tokens.css",
+      "sha256": "1d566cce053b0b2a12aefbbb341acb9e6613130315d9d34b8d26c84abb887aed"
+    },
+    {
+      "file": "tokens.json",
+      "sha256": "282ca8ac0583c2310cd5c28ebbc069ab260b0a6a8313211e9682bbcb8f332334"
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "v5/knob.jsx",
+      "layerName": "Panel · Knob",
+      "nodeId": "47C-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 640,
+      "height": 599,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "0395637833ee9d263e9991cb524f1b0fea42d3482a6fe76586e319973d3bcb1f"
+    },
+    {
+      "file": "v5/slider.jsx",
+      "layerName": "Panel · Slider",
+      "nodeId": "45X-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 720,
+      "height": 199,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "containingBlock": {
+        "layerName": "Slider and button",
+        "nodeId": "44U-0",
+        "width": 720
+      },
+      "jsxBodySha256": "b1a4a6c66d8857df926e00842532bfe38d21bcc9fce03de57d22fb35fed517b4"
+    },
+    {
+      "file": "v5/button.jsx",
+      "layerName": "Panel · Button",
+      "nodeId": "44V-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 720,
+      "height": 400,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "d48652a88102b51ba34cd051ad6e0f06709464828631541b95eed8a5f035678a"
+    },
+    {
+      "file": "v5/select.jsx",
+      "layerName": "Panel · Select",
+      "nodeId": "446-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "092ddc34b790e83f298d34d615826d2a030f85d1f8afffbe174b8a13f9167aca"
+    },
+    {
+      "file": "v5/switch.jsx",
+      "layerName": "Panel · Switch",
+      "nodeId": "43Q-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "8fb0706f1a048fb3f5c2c62290c822300a3d49d3e5b4939078cbd8b059467ee5"
+    },
+    {
+      "file": "v5/pagination.jsx",
+      "layerName": "Panel · Pagination",
+      "nodeId": "42V-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "7580b6b1baeec9d5b2f286e62006ffe7650778711b39be895b5516304e45e06b"
+    },
+    {
+      "file": "v5/slide-switch.jsx",
+      "layerName": "Panel · Slide switch",
+      "nodeId": "41P-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 600,
+      "height": 276,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "ee7525151a0ade15c665f53302b0086e35169628b4af1886e9ce7c139079a2ec"
+    },
+    {
+      "file": "v5/segmented.jsx",
+      "layerName": "Panel · Segmented",
+      "nodeId": "413-0",
+      "parentArtboard": "Core · Holo pilot · v5 · 3D",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "410-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "62e236d30a461302142d88df4452e67a41edc8e16c092f90f8d58be349bff3d0"
+    },
+    {
+      "file": "states/knob-hover.jsx",
+      "layerName": "HOVER / SPEED",
+      "nodeId": "4BQ-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 640,
+      "height": 599,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "d0caafe82da431a1092619846cbb992b2fb0389ff9d11a08640025c8e5323ebd"
+    },
+    {
+      "file": "states/knob-keyboard-focus.jsx",
+      "layerName": "KEYBOARD FOCUS / SPEED",
+      "nodeId": "4BR-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 640,
+      "height": 599,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "94e61988251e6d5ef565c63659f5f9496533f610cd8d7806037285074449bfee"
+    },
+    {
+      "file": "states/knob-drag.jsx",
+      "layerName": "DRAG / SPEED",
+      "nodeId": "4F6-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 640,
+      "height": 599,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "372ec200c966965a9be8a3a6b92afcb9273e8b64e7d91ec5ef069b8650b442e8"
+    },
+    {
+      "file": "states/knob-disabled.jsx",
+      "layerName": "DISABLED / SPEED",
+      "nodeId": "4F7-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 640,
+      "height": 599,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "04ce110413e72ebe660295f97cbee09a525789d4b53d545f19934e979966492a"
+    },
+    {
+      "file": "states/slider-hover.jsx",
+      "layerName": "HOVER",
+      "nodeId": "4IY-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 199,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "eb0393c38e8616d3d31ed5d5f5f6089a900b5797b37a9e97713e7d9199d07e29"
+    },
+    {
+      "file": "states/slider-keyboard-focus.jsx",
+      "layerName": "KEYBOARD FOCUS",
+      "nodeId": "4IZ-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 199,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "aca458faaee44022f8e63a0d50ddf133d8beb401963892ee02d24619394e26b0"
+    },
+    {
+      "file": "states/slider-drag.jsx",
+      "layerName": "DRAG",
+      "nodeId": "4LY-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 199,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "64d48e51da1834c6bde85d4f3c65b6501ebd6fbd2c5548f9d539e931ef9aa26f"
+    },
+    {
+      "file": "states/slider-disabled.jsx",
+      "layerName": "DISABLED",
+      "nodeId": "4LZ-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 199,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "47e081f3cb7ae7167c21122a5f3e6f715970e25f3c6ec7769bc4ddc8530bc58d"
+    },
+    {
+      "file": "states/pagination-hover-next.jsx",
+      "layerName": "HOVER / NEXT",
+      "nodeId": "4P1-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "75a9658e654abca56db5dd309e5ff12388940745d4d64f267ed52cec318cb66e"
+    },
+    {
+      "file": "states/pagination-keyboard-focus-next.jsx",
+      "layerName": "KEYBOARD FOCUS / NEXT",
+      "nodeId": "4P2-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "8d305b2fde1461b73517b9911078404aed3bccb556fb1654a2acc60b3c0ab014"
+    },
+    {
+      "file": "states/pagination-press-next.jsx",
+      "layerName": "PRESS / NEXT",
+      "nodeId": "4RB-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "23dc4d59855938702e6d08406b125b76c6efa0e5e4f667b4f03fb14f27152be9"
+    },
+    {
+      "file": "states/pagination-drag-wheel.jsx",
+      "layerName": "DRAG / WHEEL",
+      "nodeId": "4RC-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "cd0ea4d3cb9a765b285bbdea6dc7ed31d24858e0d03b6e0f901cbc61bf3fb355"
+    },
+    {
+      "file": "states/pagination-keyboard-focus-wheel.jsx",
+      "layerName": "KEYBOARD FOCUS / WHEEL",
+      "nodeId": "4TL-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "da370cf2013c7f72498967e69f32ffd9bef8e3947805c63b365a956be4391646"
+    },
+    {
+      "file": "states/pagination-disabled.jsx",
+      "layerName": "DISABLED",
+      "nodeId": "4TM-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "3a69baf2308d42db3fa9c93693a0a661927e079cc0de989c104f818b4adedf1f"
+    },
+    {
+      "file": "states/pagination-first-page.jsx",
+      "layerName": "FIRST PAGE",
+      "nodeId": "4VV-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "ea6d030ebdf6854a937076b894d3a4ebac6934277080509f7e7e5b0fc910db49"
+    },
+    {
+      "file": "states/pagination-last-page.jsx",
+      "layerName": "LAST PAGE",
+      "nodeId": "4VW-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 760,
+      "height": 193,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "88a180dec2fe7603d45ed06d5c00d1bb5bb988c6804b33be99f7bc7d84f50ad9"
+    },
+    {
+      "file": "states/slide-switch-hover.jsx",
+      "layerName": "HOVER / QUALITY",
+      "nodeId": "4Y8-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 276,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "1cc7b4bfa90a251f9ea155d8fa920bdec2a890a829d405e947db29b45962dcf7"
+    },
+    {
+      "file": "states/slide-switch-keyboard-focus.jsx",
+      "layerName": "KEYBOARD FOCUS / QUALITY",
+      "nodeId": "4Y9-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 276,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "1c2fe063b8218ac6cabc5ce569724fc06532dfb7bb45d2967d8f2d169976f001"
+    },
+    {
+      "file": "states/slide-switch-drag.jsx",
+      "layerName": "DRAG / QUALITY",
+      "nodeId": "50M-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 276,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "48e7c526f41d01ceadd85a3166f2cc5385f1d6e4a0fa9a48714e259da043153b"
+    },
+    {
+      "file": "states/slide-switch-disabled.jsx",
+      "layerName": "DISABLED / QUALITY",
+      "nodeId": "50N-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 276,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "cb2d30210da12c0f1a7e1375a916ec8a39702bd2647bc70406e56f997e4430eb"
+    },
+    {
+      "file": "states/segmented-hover.jsx",
+      "layerName": "HOVER",
+      "nodeId": "533-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "9f5a2db5104b15233140993d5fbf924bf5af618f38a0c3dbc1dca933f12b53a2"
+    },
+    {
+      "file": "states/segmented-keyboard-focus.jsx",
+      "layerName": "KEYBOARD FOCUS",
+      "nodeId": "534-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "b24d1e4c381ffb3a8c1a42b85f298292278100f68e09a8401090b26445dae952"
+    },
+    {
+      "file": "states/segmented-press-selected.jsx",
+      "layerName": "PRESS / SELECTED",
+      "nodeId": "54F-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "84a3349b7df9d41ca9be2774889d05bc144baa727b0970427d9c8f1eba26d185"
+    },
+    {
+      "file": "states/segmented-press-unselected.jsx",
+      "layerName": "PRESS / UNSELECTED",
+      "nodeId": "54G-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "cc8705e7dafa634d6ddfa676b44a5375d955b30c900566e87246a8d06869d67e"
+    },
+    {
+      "file": "states/segmented-drag.jsx",
+      "layerName": "DRAG",
+      "nodeId": "55R-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "3e7e82df63aa220d84a64c7f60915f012351816883f0020bf01d98d4597acb3e"
+    },
+    {
+      "file": "states/segmented-disabled.jsx",
+      "layerName": "DISABLED",
+      "nodeId": "55S-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 600,
+      "height": 344,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "0534e54ccd86e8d9c6035b45e99d6dbe279b99bfbb467cf78f08125527b88dde"
+    },
+    {
+      "file": "states/select-rest.jsx",
+      "layerName": "REST",
+      "nodeId": "578-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "314ea5abf724d043087a28fb157f550ef428c225417d879e8c35da7f55980105"
+    },
+    {
+      "file": "states/select-hover.jsx",
+      "layerName": "HOVER",
+      "nodeId": "579-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "918681a1072d4dd35de3af3b1783765fadb038d4f156ef21fe3c3aa1cbab8e36"
+    },
+    {
+      "file": "states/select-keyboard-focus.jsx",
+      "layerName": "KEYBOARD FOCUS",
+      "nodeId": "58O-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "1bc56887d1ef9037279f259fd3d9b5cfb6b57a750a0ee065cd4ea4439a909f20"
+    },
+    {
+      "file": "states/select-pressed.jsx",
+      "layerName": "PRESSED",
+      "nodeId": "58P-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "5bbee617ccd3778721bad8ce775ddbb8d84ef4dd982e255966ec0008865ad80f"
+    },
+    {
+      "file": "states/select-drag-mid-turn.jsx",
+      "layerName": "DRAG / MID-TURN",
+      "nodeId": "5A4-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "6ca61ac4d765489849686b602b385aed1b8d0318ca90267b9d07d803a8b10957"
+    },
+    {
+      "file": "states/select-disabled.jsx",
+      "layerName": "DISABLED",
+      "nodeId": "5A5-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 440,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "6fcd5af5f952b1678c4a730d30d6d27186d5dfd10f4ab8ecc424ffc82494d9d5"
+    },
+    {
+      "file": "states/switch-rest-on.jsx",
+      "layerName": "REST / ON",
+      "nodeId": "5BN-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "4d1684b4ee298f1956c9f1c646f0df5a24902e9000b7b0b61b5116269953eb2a"
+    },
+    {
+      "file": "states/switch-rest-off.jsx",
+      "layerName": "REST / OFF",
+      "nodeId": "5BO-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "c50909deb91ad1f49e0f50bfcce6dd48ed359cba0240d64b99af668259ea666a"
+    },
+    {
+      "file": "states/switch-hover.jsx",
+      "layerName": "HOVER",
+      "nodeId": "5CN-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "9b224d164b4ae908f41e84995f1a793dbba0052c7f3d42476aec1ac5a785a570"
+    },
+    {
+      "file": "states/switch-keyboard-focus.jsx",
+      "layerName": "KEYBOARD FOCUS",
+      "nodeId": "5CO-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "1fa5e6e3e8a5b025b55aa41e3894386daf3c6bd383d91ff913afd868cc0ef982"
+    },
+    {
+      "file": "states/switch-drag.jsx",
+      "layerName": "DRAG",
+      "nodeId": "5DN-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "96fd5c265574788af3b47becfc6eef1484c994d6c639a364450dbb47536a0acb"
+    },
+    {
+      "file": "states/switch-disabled.jsx",
+      "layerName": "DISABLED",
+      "nodeId": "5DO-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 320,
+      "height": 427,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "9226d4949c42228bde73ee3b9fede61515e44608e39622b1776a9f3d9500388d"
+    }
+  ]
+}
