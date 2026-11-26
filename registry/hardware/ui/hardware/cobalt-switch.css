@@ -1,0 +1,134 @@
+/* B-10 switch: a disc thumb in a lit capsule between OFF and ON, under its
+   name. The whole drawing is the switch button, so every part sits where
+   Paper draws it, measured from the left of OFF and the top of the name
+   (`Core · Holo pilot · v5 · 3D`, panel B-10; OFF and drag on `Core ·
+   States · v1`). Hover, keyboard focus and disabled change nothing. */
+
+[data-skin="cobalt-01"] [data-kit="switch-row"] {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 283.5px;
+  height: 130.2px;
+
+  & > [data-kit="label"] {
+    position: absolute;
+    left: -176px;
+    top: 0;
+    width: 640px;
+    color: var(--c01-content);
+    font: var(--c01-type-caption-medium) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    text-align: center;
+    white-space: pre;
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="switch"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  cursor: pointer;
+  touch-action: none;
+
+  &[data-disabled] {
+    cursor: default;
+  }
+
+  & > [data-kit="switch-caption"] {
+    position: absolute;
+    top: 84px;
+    color: var(--c01-idle-mark);
+    font: var(--c01-type-caption-medium) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+    text-align: center;
+    white-space: pre;
+
+    &[data-side="off"] {
+      left: 0;
+      width: 44px;
+    }
+    &[data-side="on"] {
+      left: 243.5px;
+      width: 40px;
+    }
+  }
+
+  & > [data-kit="switch-mark"] {
+    position: absolute;
+    top: 115px;
+    width: 20px;
+    height: 5px;
+    background-color: var(--c01-idle-mark);
+
+    &[data-side="off"] {
+      left: 11.5px;
+    }
+    &[data-side="on"] {
+      left: 253.6px;
+    }
+  }
+
+  /* The chosen side's caption and mark are lit. */
+  &[data-checked] > [data-side="on"],
+  &:not([data-checked]) > [data-side="off"] {
+    color: var(--c01-content);
+    font: var(--c01-type-caption-selected) var(--c01-font-ui);
+    background-color: var(--c01-lit-mark);
+  }
+  &[data-checked] > [data-kit="switch-caption"][data-side="on"],
+  &:not([data-checked]) > [data-kit="switch-caption"][data-side="off"] {
+    background-color: transparent;
+  }
+
+  & > [data-kit="switch-capsule"] {
+    position: absolute;
+    left: 68.2px;
+    top: 60.2px;
+    box-sizing: border-box;
+    width: 150.8px;
+    height: 70px;
+    border: var(--c01-line-switch) solid var(--c01-rim-strong);
+    border-radius: var(--c01-radius-capsule);
+    background-color: var(--c01-switch-off-fill);
+    background-image: var(--c01-switch-depth-off);
+    background-origin: border-box;
+    box-shadow:
+      var(--c01-relief-shadow) 3.5px 6.5px 9px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255)) 5px 7px 20px inset,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255)) 0px 0px 4px;
+  }
+
+  &[data-checked] > [data-kit="switch-capsule"] {
+    border-color: var(--c01-rim);
+    background-color: var(--c01-switch-on-fill);
+    background-image: var(--c01-switch-depth);
+  }
+
+  & > [data-kit="switch-thumb"] {
+    position: absolute;
+    left: 73px;
+    top: 65.2px;
+    box-sizing: border-box;
+    width: 60.4px;
+    height: 60.4px;
+    border: var(--c01-line-switch) solid var(--c01-rim);
+    border-radius: 50%;
+    background-color: var(--c01-disc-base);
+    background-image: var(--c01-face-sheen);
+    background-origin: border-box;
+    box-shadow:
+      var(--c01-fx-bevel-raised),
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 153 / 255)) 0px 0px 8px inset,
+      var(--c01-relief-shadow) 0px 0px 0px 2.2px,
+      var(--c01-fx-cast-small);
+  }
+
+  &[data-checked] > [data-kit="switch-thumb"] {
+    left: 153.8px;
+  }
+}
