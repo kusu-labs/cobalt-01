@@ -1,0 +1,120 @@
+/* B-01 knob: a dashed arc, a bezel, a brushed cap and a notch, with the
+   value and name below. flat-knob.tsx draws the arc and notch for the
+   value; everything here is still. Values are Paper's (`Core · Holo pilot ·
+   v5 · 3D`, panel B-01). Hover, keyboard focus and disabled change nothing,
+   as in SPEC-01 and on the states sheet. */
+
+[data-skin="cobalt-01"] [data-kit="knob"] {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  width: 260px;
+}
+
+[data-skin="cobalt-01"] [data-kit="knob-dial"] {
+  position: relative;
+  flex-shrink: 0;
+  width: 168px;
+  height: 168px;
+  cursor: ns-resize;
+  touch-action: none;
+
+  & > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-block;
+    width: 168px;
+    height: 168px;
+    fill: none;
+    pointer-events: none;
+  }
+
+  & > [data-kit="knob-ticks"] {
+    filter: drop-shadow(rgb(from var(--c01-relief-light) r g b / calc(alpha * 102 / 255)) 0px 0px 2px);
+    stroke: var(--c01-unlit-arc);
+    stroke-width: 5.5;
+
+    & > [data-lit] {
+      stroke: var(--c01-lit-mark);
+    }
+  }
+
+  & > [data-kit="knob-bezel"] {
+    position: absolute;
+    left: 26.1px;
+    top: 26.1px;
+    box-sizing: border-box;
+    width: 115.7px;
+    height: 115.7px;
+    border: var(--c01-line-bezel) solid var(--c01-rim-outer);
+    border-radius: 50%;
+    box-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 77 / 255)) 0px 0px 4px;
+  }
+
+  & > [data-kit="knob-cap"] {
+    position: absolute;
+    left: 30.8px;
+    top: 30.8px;
+    box-sizing: border-box;
+    width: 106.4px;
+    height: 106.4px;
+    border: var(--c01-line-hair) solid var(--c01-rim-soft);
+    border-radius: 50%;
+    background-color: var(--c01-disc-base);
+    background-image: var(--c01-face-sheen);
+    background-origin: border-box;
+    box-shadow:
+      var(--c01-fx-bevel-raised),
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 230 / 255)) 0px 0px 22px inset,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 64 / 255)) 0px 0px 4px,
+      var(--c01-relief-shadow) 3px 4px 5px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255)) 0px 5px 12px;
+  }
+
+  & > [data-kit="knob-notch"] path {
+    stroke: var(--c01-notch);
+    stroke-width: 4.6;
+    stroke-linecap: round;
+
+    &[data-light] {
+      stroke: var(--c01-notch-light);
+      stroke-width: 2.6;
+    }
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="knob-readout-row"] {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  & > [data-kit="knob-readout"] {
+    field-sizing: content;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+    background: none;
+    color: var(--c01-content);
+    font: var(--c01-type-knob-value) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-knob-value);
+
+    /* Tabbing into a text field selects it, so typing replaces the value.
+       Focus shows nothing in this kit (DECISIONS 0015), and the states
+       sheet draws keyboard focus as rest, so the selection is not painted. */
+    &::selection {
+      background: transparent;
+      color: inherit;
+    }
+  }
+
+  & > [data-kit="label"] {
+    color: var(--c01-content-muted);
+    font: var(--c01-type-caption) var(--c01-font-ui);
+    letter-spacing: var(--c01-track-caption);
+  }
+}

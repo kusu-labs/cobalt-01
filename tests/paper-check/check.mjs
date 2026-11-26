@@ -135,7 +135,11 @@ else {
   const name = process.argv[2]
   const spec = (await import(`./${name}.spec.mjs`)).default
   const rows = await run(spec)
-  for (const r of rows) console.log(`${String(r.pixels).padStart(7)}  ${r.state}${r.clicks !== undefined ? `  (clicks ${r.clicks})` : ""}${r.size ? `  size ${r.size}` : ""}`)
+  for (const r of rows) {
+    const { state, pixels, size, ...extra } = r
+    const notes = Object.entries(extra).map(([k, v]) => `${k} ${v}`).join(", ")
+    console.log(`${String(pixels).padStart(7)}  ${state}${notes ? `  (${notes})` : ""}${size ? `  size ${size}` : ""}`)
+  }
   const failed = rows.filter((r) => r.pixels !== 0)
   console.log(failed.length ? `${failed.length} of ${rows.length} states differ from Paper` : `all ${rows.length} states match Paper exactly`)
   process.exit(failed.length ? 1 : 0)

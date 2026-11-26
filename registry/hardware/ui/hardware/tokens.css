@@ -15,6 +15,7 @@
 [data-skin="cobalt-01"] {
   /* Paint. An alpha suffix is the exact hex alpha byte. */
   --p-ink-1000: #030B12;
+  --p-ink-1000-f2: #030B12F2;
   --p-ink-950: #02111D;
   --p-ink-850: #081929;
   --p-slate-800: #1D2C38;
@@ -28,12 +29,15 @@
   --p-ice-150: #BFE0FA;
   --p-ice-200-e6: #C4E0F8E6;
   --p-ice-300: #A9D4F8;
+  --p-ice-300-8c: #A9D4F88C;
   --p-cobalt-500: #3D9BEA;
   --p-cobalt-500-33: #3D9BEA33;
   --p-cobalt-500-40: #3D9BEA40;
   --p-cobalt-500-4d: #3D9BEA4D;
   --p-cobalt-500-59: #3D9BEA59;
+  --p-cobalt-500-80: #3D9BEA80;
   --p-cobalt-500-99: #3D9BEA99;
+  --p-cobalt-500-bf: #3D9BEABF;
   --p-cobalt-500-cc: #3D9BEACC;
   --p-clear: #00000000;
 
@@ -53,8 +57,12 @@
   --p-font-run-02: 400 12px/16px;
   --p-font-run-04: 400 15.5px/20px;
   --p-font-run-05: 400 11px/16px;
+  --p-font-run-06: 400 26.5px/32px;
+  --p-font-run-07: 400 24px/28px;
   --p-font-run-08: 600 21px/26px;
   --p-font-run-09: 600 12px/16px;
+  --p-track-normal: normal;
+  --p-track-0p04: 0.04em;
   --p-track-0p12: 0.12em;
   --p-track-0p14: 0.14em;
   --p-track-0p168: 0.168em;
@@ -74,6 +82,7 @@
   /* Roles, flat. */
   --c01-surface: var(--p-ink-950);
   --c01-key-face: var(--p-chalk-100);
+  --c01-disc-base: var(--p-chalk-100);
   --c01-key-face-hover: var(--p-ink-950);
   --c01-key-face-pressed: var(--p-slate-500);
   --c01-disabled-face: var(--p-ink-950);
@@ -97,6 +106,10 @@
   --c01-edge-glint: var(--p-clear);
   --c01-idle-mark: var(--p-slate-500);
   --c01-lit-mark: var(--p-chalk-100);
+  --c01-unlit-arc: var(--p-slate-500);
+  --c01-rim-outer: var(--p-slate-500);
+  --c01-notch: var(--p-cobalt-500);
+  --c01-notch-light: var(--p-clear);
 
   --c01-face-sheen: var(--p-image-none);
   --c01-wall-depth: var(--p-image-none);
@@ -111,10 +124,12 @@
   --c01-type-caption: var(--p-font-run-02);
   --c01-type-hero-legend: var(--p-font-run-02);
   --c01-type-key-legend: var(--p-font-run-02);
+  --c01-type-knob-value: var(--p-font-run-07);
   --c01-track-panel-title: var(--p-track-0p12);
   --c01-track-caption: var(--p-track-0p12);
   --c01-track-hero-legend: var(--p-track-0p12);
   --c01-track-key-legend: var(--p-track-0p12);
+  --c01-track-knob-value: var(--p-track-0p04);
 
   --c01-radius-key: var(--p-px-0);
   --c01-radius-hero: var(--p-px-0);
@@ -130,11 +145,18 @@
 [data-skin="cobalt-01"] {
   --c01-fx-well-deep: var(--c01-relief-shadow) 4px 7px 12px inset,
     rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255)) 6px 9px 26px inset;
+  --c01-fx-bevel-raised: rgb(from var(--c01-edge-glint) r g b / calc(alpha * 77 / 255)) 0px 1px 0px inset,
+    var(--c01-relief-shadow) 0px 0px 0px 1.5px inset,
+    rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 153 / 255)) 1px 1.25px 1px 2.3px inset,
+    rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 217 / 255)) -1px -1.25px 1.25px 2.3px inset;
+  --c01-fx-cast-small: var(--c01-relief-shadow) 1.5px 2px 3px,
+    rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255)) 3px 4px 7px;
 }
 
 [data-skin="cobalt-01"][data-theme="holo"] {
   --c01-surface: var(--p-ink-1000);
   --c01-key-face: var(--p-clear);
+  --c01-disc-base: var(--p-clear);
   --c01-key-face-hover: var(--p-clear);
   --c01-key-face-pressed: var(--p-clear);
   --c01-disabled-face: var(--p-ink-850);
@@ -158,6 +180,10 @@
   --c01-edge-glint: var(--p-ice-150);
   --c01-idle-mark: var(--p-cobalt-500);
   --c01-lit-mark: var(--p-chalk-150);
+  --c01-unlit-arc: var(--p-cobalt-500-80);
+  --c01-rim-outer: var(--p-cobalt-500-bf);
+  --c01-notch: var(--p-ink-1000-f2);
+  --c01-notch-light: var(--p-ice-300-8c);
 
   --c01-face-sheen: var(--p-image-01);
   --c01-wall-depth: var(--p-image-02);
@@ -172,10 +198,12 @@
   --c01-type-caption: var(--p-font-run-05);
   --c01-type-hero-legend: var(--p-font-run-08);
   --c01-type-key-legend: var(--p-font-run-09);
+  --c01-type-knob-value: var(--p-font-run-06);
   --c01-track-panel-title: var(--p-track-0p168);
   --c01-track-caption: var(--p-track-0p14);
   --c01-track-hero-legend: var(--p-track-0p29);
   --c01-track-key-legend: var(--p-track-0p2);
+  --c01-track-knob-value: var(--p-track-normal);
 
   --c01-radius-key: var(--p-px-5);
   --c01-radius-hero: var(--p-px-7);
