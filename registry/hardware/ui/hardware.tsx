@@ -1,5 +1,8 @@
 import * as React from "react"
 import { installHardware } from "@/registry/hardware/lib/install"
+import "@fontsource/ibm-plex-mono/400.css"
+import "@fontsource/ibm-plex-mono/500.css"
+import "@fontsource/ibm-plex-mono/600.css"
 import "@/registry/hardware/ui/hardware/skin.css"
 
 // The root of the hardware skin. Everything inside it is styled by the skin,

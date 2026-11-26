@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "vite --port ${PORT:-5610}",
     "build": "node scripts/registry.mjs && vite build",
-    "registry:build": "node scripts/registry.mjs"
+    "registry:build": "node scripts/registry.mjs",
+    "check": "node scripts/check-tokens.mjs --self-test && node scripts/check-tokens.mjs"
   },
   "dependencies": {
     "@carbon/icons-react": "^11.92.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "@vercel/analytics": "^2.0.1",

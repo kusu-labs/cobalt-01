@@ -134,10 +134,6 @@ function dependenciesOf(files, self) {
   return { npm: [...npm].sort(), items: [...items].sort() }
 }
 
-// The kit's type: IBM Plex Mono, the weights the skin uses, loaded before
-// anything is drawn (as the site's own font is), not swapped in.
-const fontImport = '@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;300;400;500&display=block")'
-
 function item(name, type, title, description, files, extra = {}) {
   const { npm, items } = dependenciesOf(files.map((f) => f.path), name)
   const deps = [...new Set([...(extra.after ?? []), ...items])].filter((n) => n !== name)
@@ -180,8 +176,7 @@ items.push(
       ...list(`${reg}/lib`, (f) => f.endsWith(".ts")).map((f) => file(`${reg}/lib/${f}`, "registry:lib")),
     ],
     {
-      css: { [fontImport]: {} },
-      docs: "Wrap your app (or any part of it) in <Hardware> from @/components/ui/hardware; everything inside is styled by the skin. Set keyColor={{ l: 0.64, c: 0.31, h: 48 }} for an orange-red key color. IBM Plex Mono is imported at the top of your CSS file.",
+      docs: "Wrap your app (or any part of it) in <Hardware> from @/components/ui/hardware; everything inside is styled by the skin. Set keyColor={{ l: 0.64, c: 0.31, h: 48 }} for an orange-red key color. IBM Plex Mono 400, 500 and 600 come from @fontsource/ibm-plex-mono, imported by the root, so nothing loads from Google.",
       categories: ["theme"],
     },
   ),

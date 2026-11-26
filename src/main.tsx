@@ -1,4 +1,8 @@
 import "./base.css"
+// The kit's type, as the <Hardware> root imports it for installed copies.
+import "@fontsource/ibm-plex-mono/400.css"
+import "@fontsource/ibm-plex-mono/500.css"
+import "@fontsource/ibm-plex-mono/600.css"
 import "@/registry/hardware/ui/hardware/skin.css"
 import "./site.css"
 import { StrictMode, useSyncExternalStore } from "react"
