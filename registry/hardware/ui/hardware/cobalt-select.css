@@ -87,6 +87,11 @@
     pointer-events: none;
   }
 
+  /* A long label is cut at the marks rather than run across them. */
+  &[data-long-labels] > [data-kit="wheel-faces"] {
+    clip-path: inset(-100px 180.4px -100px 180.4px);
+  }
+
   & [data-kit="wheel-face"] {
     position: absolute;
     box-sizing: border-box;

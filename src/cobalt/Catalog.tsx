@@ -123,6 +123,7 @@ function Catalog() {
         </div>
       </header>
 
+      <main data-banks="">
       <div data-bank="upper">
         <Panel kind="knob" title="B-01 FLAT KNOB" meta="4 CH · RNG 000–100" foot={["STEP 010", "TOL ±020"]}>
           <div data-knobs="">
@@ -200,6 +201,7 @@ function Catalog() {
           </Panel>
         </div>
       </div>
+      </main>
     </Cobalt>
   )
 }

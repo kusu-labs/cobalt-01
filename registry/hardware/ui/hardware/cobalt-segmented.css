@@ -9,7 +9,7 @@
 [data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="segmented"]) {
   position: relative;
   flex-shrink: 0;
-  width: 510px;
+  width: calc(510px + var(--extra, 0px));
   height: 228.8px;
 
   & > [data-kit="label"] {
@@ -33,7 +33,7 @@
     left: 0.4px;
     top: 45.6px;
     box-sizing: border-box;
-    width: 509.2px;
+    width: calc(509.2px + var(--extra, 0px));
     height: 121.6px;
     border: var(--c01-line-hair) solid var(--c01-rim-strong);
     border-radius: var(--c01-radius-track);

@@ -57,7 +57,12 @@ function Segmented({
   }
 
   return (
-    <Field data-kit="field" disabled={disabled}>
+    <Field
+      data-kit="field"
+      disabled={disabled}
+      // Paper draws four positions; each more or fewer changes the track by one pitch.
+      style={{ "--extra": px((options.length - 4) * pitch) } as React.CSSProperties}
+    >
       <FieldLabel data-kit="label">{label}</FieldLabel>
       <SegmentedControl
         data-kit="segmented"

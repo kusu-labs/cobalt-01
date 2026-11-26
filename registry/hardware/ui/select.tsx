@@ -228,7 +228,14 @@ function Select({
   return (
     <Field data-kit="field" disabled={disabled}>
       <FieldLabel data-kit="label">{label}</FieldLabel>
-      <div ref={frame} data-kit="wheel-frame" style={{ "--wheel-row": `${wheelRow}px` } as React.CSSProperties}>
+      <div
+        ref={frame}
+        data-kit="wheel-frame"
+        // Long labels are cut at the marks; the clip is only set when needed,
+        // since it changes how faded rows blend.
+        data-long-labels={options.some((o) => o.label.length > 12) || undefined}
+        style={{ "--wheel-row": `${wheelRow}px` } as React.CSSProperties}
+      >
         {["left", "right"].map((side) => (
           <svg key={side} data-kit="wheel-rail" data-side={side} width="10" height="280" viewBox="0 0 10 280" aria-hidden>
             <path d={scalePath(side, 0)} />

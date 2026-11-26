@@ -66,7 +66,14 @@ function SlideSwitch({
   const shown = Math.round(pos)
   return (
     <Field data-kit="field" disabled={disabled}>
-      <div ref={root} data-kit="slide-switch-frame" data-orientation={orientation} data-side={side}>
+      <div
+        ref={root}
+        data-kit="slide-switch-frame"
+        data-orientation={orientation}
+        data-side={side}
+        // Paper draws three positions; each more lengthens the slot by one pitch.
+        style={{ "--extra": px((options.length - 3) * g.pitch) } as React.CSSProperties}
+      >
         <FieldLabel data-kit="label">{label}</FieldLabel>
         <span data-kit="slide-switch-slot" aria-hidden />
         {options.map((option, i) => (
@@ -117,7 +124,7 @@ function SlideSwitch({
               key={option}
               value={option}
               data-kit="slide-switch-stop"
-              style={orientation === "vertical" ? { top: px(48 + i * g.pitch) } : { left: px(21.3 + i * g.pitch) }}
+              style={orientation === "vertical" ? { top: px(48 + i * g.pitch) } : { left: px(3.3 + i * g.pitch) }}
             >
               {option}
             </Radio>

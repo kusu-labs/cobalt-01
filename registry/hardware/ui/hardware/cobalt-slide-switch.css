@@ -12,10 +12,10 @@
 
   &[data-orientation="vertical"] {
     width: 108px;
-    height: 175.8px;
+    height: calc(175.8px + var(--extra, 0px));
   }
   &[data-orientation="horizontal"] {
-    width: 286.1px;
+    width: calc(286.1px + var(--extra, 0px));
     height: 102px;
   }
 
@@ -40,7 +40,7 @@
   &[data-orientation="vertical"] > [data-kit="slide-switch-slot"] {
     top: 47.8px;
     width: 9.6px;
-    height: 128px;
+    height: calc(128px + var(--extra, 0px));
   }
   &[data-orientation="vertical"][data-side="start"] > [data-kit="slide-switch-slot"] {
     left: 81.6px;
@@ -51,7 +51,7 @@
   &[data-orientation="horizontal"] > [data-kit="slide-switch-slot"] {
     left: 40.8px;
     top: 43.4px;
-    width: 224px;
+    width: calc(224px + var(--extra, 0px));
     height: 9.6px;
   }
 
@@ -173,10 +173,14 @@
       }
     }
 
+    /* A label gets nearly a pitch, centred on its detent, and ends in an
+       ellipsis past that. */
     & > [data-kit="slide-switch-stop"] {
       top: 86px;
-      width: 60px;
+      width: 96px;
+      overflow: hidden;
       text-align: center;
+      text-overflow: ellipsis;
     }
   }
 }
