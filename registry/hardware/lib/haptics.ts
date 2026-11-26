@@ -92,22 +92,13 @@ const crosses = (from: number, to: number, size: number) => Math.floor(from / si
 // part: the first selector the clicked element sits in decides the tap.
 // Parts that step through values tick from their own change handlers too;
 // the 30ms window keeps a click on one of them to a single tap.
-const latch = (el: Element) => {
-  const box = el.matches('[data-kit="checkbox"]') ? el : el.querySelector('[data-kit="checkbox"]')
-  // Read before the click lands: checked now means it's about to come up.
-  return box?.hasAttribute("data-checked") ? "soft" : "rigid"
-}
-
 // How far the pointer travelled between its press and the click, so a drag
 // that ends on a track isn't also counted as a tap on it.
 let pressed = { x: 0, y: 0 }
 let moved = false
 
 const presses: [string, Haptic | "none" | ((el: Element) => Haptic | "none")][] = [
-  ['[data-kit="check"], [data-kit="checkbox"]', latch],
   ['[data-kit="switch"]', "medium"],
-  ['[data-kit="dpad-zone"], [data-kit="rocker-part"]', "light"],
-  ['[data-kit="jog-center"]', "medium"],
   // A tap on a slider's track or the page wheel jumps the value. Their drags
   // tick from their own handlers, and a drag's closing click isn't a tap.
   // Where the jump already ticked on the press (Android; iOS won't play a
@@ -116,26 +107,13 @@ const presses: [string, Haptic | "none" | ((el: Element) => Haptic | "none")][] 
   [
     [
       '[data-kit="segment"]',
-      '[data-kit="tab"]',
-      '[data-kit="radio"]',
       '[data-kit="slide-switch-stop"]',
-      '[data-kit="mode-stop"]',
-      '[data-kit="toggle"]',
-      '[data-kit="page"]',
-      '[data-kit="key-swatch"]',
-      '[data-kit="item-list-row"]',
-      '[data-kit="accordion-trigger"]',
-      '[data-kit="menubar-trigger"]',
-      '[data-kit="carousel-indicator"]',
-      '[data-kit="navbar-link"]',
-      '[role="menuitem"]',
-      '[role="menuitemcheckbox"]',
+      '[data-kit="sound-key"]',
       '[role="option"]',
-      '[role="gridcell"]',
     ].join(", "),
     "selection",
   ],
-  ['[data-kit="button"], [data-kit="code-copy"]', (el) => (el.matches('[data-tone="primary"]') ? "medium" : "light")],
+  ['[data-kit="button"]', (el) => (el.matches('[data-tone="primary"]') ? "medium" : "light")],
 ]
 
 function installHaptics() {

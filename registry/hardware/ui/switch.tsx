@@ -9,8 +9,7 @@ import { Switch as SdkSwitch, SwitchThumb } from "@ui-sdk/react/switch"
 // the switch, so a press anywhere on it toggles; the name above labels it.
 //
 // Geometry is Paper's (COBALT-01's B-10): the thumb rests 73 px from the
-// left when off and travels 80.8 px to on.
-const thumbOff = 73
+// left when off and travels 80.8 px to on (cobalt-switch.css places it).
 const travel = 80.8
 
 function Switch({
@@ -64,8 +63,7 @@ function Switch({
             el.dataset.dragging = ""
           }
           current.at = Math.min(1, Math.max(0, (current.from ? 1 : 0) + dx / travel))
-          const thumb = el.querySelector<HTMLElement>('[data-kit="switch-thumb"]')!
-          thumb.style.left = `${Number((thumbOff + current.at * travel).toFixed(3))}px`
+          el.style.setProperty("--switch-drag-x", `${Number((current.at * travel).toFixed(3))}px`)
         }}
         onPointerUp={(event) => {
           const current = drag.current
@@ -73,12 +71,19 @@ function Switch({
           if (!current?.moved) return
           const el = event.currentTarget
           delete el.dataset.dragging
-          el.querySelector<HTMLElement>('[data-kit="switch-thumb"]')!.style.removeProperty("left")
+          el.style.removeProperty("--switch-drag-x")
           set(current.at > 0.5)
           ignoreClick.current = true
           setTimeout(() => {
             ignoreClick.current = false
           })
+        }}
+        onPointerCancel={(event) => {
+          // A cancelled drag puts the thumb back where it was.
+          drag.current = null
+          const el = event.currentTarget
+          delete el.dataset.dragging
+          el.style.removeProperty("--switch-drag-x")
         }}
       >
         <span data-kit="switch-caption" data-side="off" aria-hidden>

@@ -28,11 +28,11 @@ function Segmented({
   label: string
   options: string[]
   value?: string
-  defaultValue: string
+  defaultValue?: string
   onValueChange?: (value: string) => void
   disabled?: boolean
 }) {
-  const [stored, setStored] = React.useState(defaultValue)
+  const [stored, setStored] = React.useState(defaultValue ?? options[0] ?? "")
   const value = controlled ?? stored
   const index = Math.max(0, options.indexOf(value))
   const [drag, setDrag] = React.useState<number | null>(null)

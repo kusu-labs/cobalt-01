@@ -145,8 +145,12 @@ function Catalog() {
             </At>
             {states.map((state, i) => (
               <React.Fragment key={state}>
+                {/* Specimens of each state, for people to look at: named for
+                    their state, and hidden from agents, which use the hero. */}
                 <At left={[44, 160.45, 276.9, 393.35, 509.8][i]} top={287.9}>
                   <Button
+                    aria-label={`EXECUTE, ${state.toLowerCase()} state`}
+                    data-agent-hidden=""
                     data-preview={state === "HOVER" ? "hover" : state === "PRESSED" ? "pressed" : undefined}
                     disabled={state === "DISABLED"}
                   >
@@ -167,7 +171,7 @@ function Catalog() {
           <div data-row="">
             <Panel kind="select" title="B-08 SELECT" meta={`${rates.length} OPT`} foot={[`SEL ${rate} kHz`, "DRUM"]} field={{ height: 350, box: { left: -124, top: -49, width: 640, height: 480 } }}>
               <At left={123.33} top={63.2}>
-                <Select label="SAMPLE RATE" options={rates} defaultValue="50" value={rate} onValueChange={setRate} />
+                <Select label="SAMPLE RATE" options={rates} value={rate} onValueChange={setRate} />
               </At>
             </Panel>
             <Panel kind="switch" title="B-10 SWITCH" meta={power ? "ON" : "OFF"} foot={[`SEL ${power ? "ON" : "OFF"}`, "TOGGLE"]} field={{ height: 350, box: { left: -184, top: -42, width: 640, height: 480 } }}>

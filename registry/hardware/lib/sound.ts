@@ -259,14 +259,14 @@ function watchPopups() {
 
 // Where the interaction is happening: the pressed element, or the focused
 // one for the keyboard. Selections on a screen blip instead of ticking.
-const screen = '[data-kit="item-list"], [data-kit="lcd"], [data-kit="date-lcd"], [data-kit="hover-lcd"], [data-kit="display-screen"]'
+const screen = '[data-kit="lcd"]'
 let pointerTarget: Element | null = null
 let pointerAt = 0
 // The key whose down-stroke already sounded, so its click plays the
 // up-stroke rather than a second thock.
 let downKey: Element | null = null
 
-const keyLike = '[data-kit="button"], [data-kit="code-copy"], [data-kit="check"], [data-kit="checkbox"], [data-kit="dpad-zone"], [data-kit="rocker-part"], [data-kit="jog-center"]'
+const keyLike = '[data-kit="button"], [data-kit="sound-key"]'
 
 function context() {
   return performance.now() - pointerAt < 1500 ? pointerTarget : document.activeElement

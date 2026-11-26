@@ -131,4 +131,9 @@
   &[data-checked] > [data-kit="switch-thumb"] {
     left: 153.8px;
   }
+
+  /* Dragged, the thumb follows the pointer from the off position. */
+  &[data-dragging] > [data-kit="switch-thumb"] {
+    left: calc(73px + var(--switch-drag-x, 0px));
+  }
 }

@@ -95,12 +95,12 @@ function Select({
 }: {
   label: string
   options: { value: string; label: string }[]
-  defaultValue: string
+  defaultValue?: string
   value?: string
   onValueChange?: (value: string) => void
   disabled?: boolean
 }) {
-  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue ?? options[0]?.value ?? "")
   const value = controlled ?? uncontrolled
   const setValue = (next: string) => {
     if (controlled === undefined) setUncontrolled(next)
@@ -314,10 +314,14 @@ function Select({
             event.stopPropagation()
             setValue(options[i].value)
           }}
-          onPointerCancel={() => {
+          onPointerCancel={(event) => {
+            // A cancelled drag lets go: snapping comes back and the drum
+            // settles on the row nearest the marks.
             drag.current = null
             held.current = null
+            delete event.currentTarget.dataset.dragging
             paint()
+            chooseCentered()
           }}
         >
           {options.map((option) => (
