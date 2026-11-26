@@ -1,0 +1,212 @@
+/* B-04 button.
+
+   The button element never moves, so every pixel of it takes presses. Its
+   ::before draws the key's side wall and contact shadow; the face part on
+   top holds the label. Pressing hides the wall and swaps the face to Paper's
+   sunk shape in one step, with SPEC-01's 60 ms on the shadow only
+   (docs/references/effects-method.md in the project). The face sits in
+   flow, so a longer label widens the key past its minimum.
+
+   Values are Paper's (`Core · Holo pilot · v5 · 3D`, panel B-04; the hero's
+   hover and press from `Core · States · v1`, approved 2026-11-26). Paint
+   comes only from roles. A tint is the role with Paper's exact alpha byte
+   over 255, so the flat theme, whose relief roles are clear, drops it. */
+
+[data-skin="cobalt-01"] [data-kit="button"]:has(> [data-kit="button-face"]) {
+  /* Tinted roles, named by the alpha byte they carry. */
+  --shade-b3: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 179 / 255));
+  --shade-cc: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 204 / 255));
+  --shade-e6: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 230 / 255));
+  --shade-99: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 153 / 255));
+  --shade-80: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 128 / 255));
+  --shade-59: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 89 / 255));
+  --shade-40: rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 64 / 255));
+  --glow-33: rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255));
+  --glow-4d: rgb(from var(--c01-relief-light) r g b / calc(alpha * 77 / 255));
+  --glow-a6: rgb(from var(--c01-relief-light) r g b / calc(alpha * 166 / 255));
+  --bevel-40: rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 64 / 255));
+  --bevel-4d: rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 77 / 255));
+  --bevel-33: rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 51 / 255));
+  --glint-26: rgb(from var(--c01-edge-glint) r g b / calc(alpha * 38 / 255));
+  --glint-33: rgb(from var(--c01-edge-glint) r g b / calc(alpha * 51 / 255));
+
+  --legend-engraving: var(--shade-cc) -0.75px -1px 0px, var(--bevel-40) 0.75px 1px 0px;
+  --legend-engraving-hover: var(--shade-cc) -0.75px -1px 0px, var(--bevel-4d) 0.75px 1px 0px;
+  --legend-engraving-pressed: var(--shade-e6) -0.75px -1px 0px, var(--bevel-33) 0.75px 1px 0px;
+  --legend-engraving-disabled: var(--shade-99) -0.75px -1px 0px;
+
+  /* Small key geometry. */
+  --envelope: 64.1px;
+  --face-h: 58.3px;
+  --wall: 5.8px;
+  --sunk-top: -0.3px;
+  --sunk-h: 61.25px;
+  --off-top: 0.4px;
+  --off-h: 60px;
+  --radius: var(--c01-radius-key);
+  --rim: var(--c01-line-key);
+  --label: var(--c01-key-label);
+  --type: var(--c01-type-key-legend);
+  --track: var(--c01-track-key-legend);
+  --contact: var(--shade-b3) 0px 3px 8px;
+  --bevel: var(--glint-26) 0px 1px 0px inset, var(--c01-relief-shadow) 0px 0px 0px 1.5px inset,
+    var(--bevel-40) 0.75px 1px 1px 2px inset, var(--shade-80) -0.75px -1px 1.25px 2px inset,
+    var(--shade-59) 0px 0px 5px 2px inset, var(--glow-33) 0px 0px 4px;
+  --bevel-hover: var(--glint-33) 0px 1px 0px inset, var(--c01-relief-shadow) 0px 0px 0px 1.5px inset,
+    var(--bevel-4d) 0.75px 1px 1px 2px inset, var(--shade-80) -0.75px -1px 1.25px 2px inset,
+    var(--shade-40) 0px 0px 5px 2px inset, var(--glow-4d) 0px 0px 5px;
+  --sunk: var(--c01-relief-shadow) 0px 0px 0px 2.6px inset, var(--glow-a6) 0px 0px 0px 3.6px inset,
+    var(--shade-e6) 0px 4px 9px 5px inset;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-width: 104.2px;
+  height: var(--envelope);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  background: none;
+  color: var(--label);
+  font: var(--type) var(--c01-font-ui);
+  letter-spacing: var(--track);
+  text-shadow: var(--legend-engraving);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--wall);
+    height: var(--face-h);
+    box-sizing: border-box;
+    border: var(--c01-line-hair) solid var(--c01-wall-edge);
+    border-radius: var(--radius);
+    background-image: var(--c01-wall-depth);
+    background-origin: border-box;
+    box-shadow: var(--contact);
+    pointer-events: none;
+  }
+
+  & > [data-kit="button-face"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--face-h);
+    padding: 0 16px 0 18px;
+    border: var(--rim) solid var(--c01-rim-soft);
+    border-radius: var(--radius);
+    background-color: var(--c01-key-face);
+    background-image: var(--c01-face-film), var(--c01-face-sheen);
+    background-origin: border-box;
+    box-shadow: var(--bevel);
+    white-space: pre;
+    pointer-events: none;
+    transition: box-shadow 60ms;
+  }
+
+  &:hover:not(:active, [data-disabled], [data-pending]) {
+    color: var(--c01-key-label-hover);
+    text-shadow: var(--legend-engraving-hover);
+
+    &::before {
+      border-color: var(--c01-wall-edge-hover);
+      background-image: var(--c01-wall-depth-hover);
+    }
+
+    & > [data-kit="button-face"] {
+      border-color: var(--c01-rim-strong);
+      background-color: var(--c01-key-face-hover);
+      background-image: var(--c01-face-film-hover), var(--c01-face-sheen);
+      box-shadow: var(--bevel-hover);
+    }
+  }
+
+  &:active:not([data-disabled], [data-pending]) {
+    color: var(--c01-key-label-pressed);
+    text-shadow: var(--legend-engraving-pressed);
+
+    &::before {
+      visibility: hidden;
+    }
+
+    & > [data-kit="button-face"] {
+      top: var(--sunk-top);
+      height: var(--sunk-h);
+      border-width: var(--c01-line-hair);
+      border-color: var(--c01-rim-pressed);
+      background-color: var(--c01-key-face-pressed);
+      background-image: var(--c01-face-film-pressed), var(--c01-face-sheen);
+      box-shadow: var(--sunk);
+    }
+  }
+
+  /* Disabled: the wall becomes a flat shell; the face keeps only its faded
+     legend. */
+  &[data-disabled] {
+    color: var(--c01-disabled-label);
+    text-shadow: var(--legend-engraving-disabled);
+    cursor: default;
+
+    &::before {
+      top: var(--off-top);
+      height: var(--off-h);
+      border-color: var(--c01-rim-disabled);
+      background: var(--c01-disabled-face);
+      box-shadow: none;
+    }
+
+    & > [data-kit="button-face"] {
+      top: var(--off-top);
+      height: var(--off-h);
+      border-color: transparent;
+      background: none;
+      box-shadow: none;
+      opacity: var(--c01-fade-disabled);
+    }
+  }
+}
+
+/* The hero key: tone="primary". */
+[data-skin="cobalt-01"] [data-kit="button"][data-tone="primary"]:has(> [data-kit="button-face"]) {
+  --envelope: 97.5px;
+  --face-h: 88.3px;
+  --wall: 9.2px;
+  --sunk-top: -0.48px;
+  --sunk-h: 92.98px;
+  --off-top: 0.63px;
+  --off-h: 91px;
+  --radius: var(--c01-radius-hero);
+  --rim: var(--c01-line-bezel);
+  --contact: var(--shade-b3) 0px 5px 12px;
+  --bevel: var(--glint-26) 0px 1px 0px inset, var(--c01-relief-shadow) 0px 0px 0px 2px inset,
+    var(--bevel-40) 1px 1.25px 1px 2.6px inset, var(--shade-80) -1px -1.25px 1.5px 2.6px inset,
+    var(--shade-59) 0px 0px 8px 3px inset, var(--glow-33) 0px 0px 4px;
+  --bevel-hover: var(--glint-33) 0px 1px 0px inset, var(--c01-relief-shadow) 0px 0px 0px 2px inset,
+    var(--bevel-4d) 1px 1.25px 1px 2.6px inset, var(--shade-80) -1px -1.25px 1.5px 2.6px inset,
+    var(--shade-40) 0px 0px 8px 3px inset, var(--glow-4d) 0px 0px 5px;
+  --sunk: var(--c01-relief-shadow) 0px 0px 0px 3.4px inset, var(--glow-a6) 0px 0px 0px 4.7px inset,
+    var(--shade-e6) 0px 5.2px 11.7px 6.5px inset;
+
+  --label: var(--c01-hero-label);
+  --type: var(--c01-type-hero-legend);
+  --track: var(--c01-track-hero-legend);
+
+  min-width: 297.9px;
+
+  & > [data-kit="button-face"] {
+    padding: 0 16px 2.5px 21.7px;
+  }
+
+  &:active:not([data-disabled], [data-pending]) > [data-kit="button-face"] {
+    border-width: var(--c01-line-key);
+  }
+}

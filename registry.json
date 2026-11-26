@@ -210,6 +210,77 @@
       ]
     },
     {
+      "name": "cobalt",
+      "type": "registry:item",
+      "title": "COBALT-01",
+      "description": "Sets a project up for COBALT-01: the <Cobalt> root, its token sheet and control stylesheets, IBM Plex Mono, and the page-wide behaviors the components rely on (haptics, interaction sounds, a block caret and Safari's Tab order).",
+      "author": "Shu Ding <https://x.com/shuding>",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@5.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/hardware/ui/cobalt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cobalt.tsx"
+        },
+        {
+          "path": "registry/hardware/ui/hardware/tokens.css",
+          "type": "registry:file",
+          "target": "@ui/hardware/tokens.css"
+        },
+        {
+          "path": "registry/hardware/ui/hardware/cobalt-button.css",
+          "type": "registry:file",
+          "target": "@ui/hardware/cobalt-button.css"
+        },
+        {
+          "path": "registry/hardware/ui/hardware/cobalt.css",
+          "type": "registry:file",
+          "target": "@ui/hardware/cobalt.css"
+        },
+        {
+          "path": "registry/hardware/lib/block-caret.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-caret.ts"
+        },
+        {
+          "path": "registry/hardware/lib/chosen-item.ts",
+          "type": "registry:lib",
+          "target": "@lib/chosen-item.ts"
+        },
+        {
+          "path": "registry/hardware/lib/haptics.ts",
+          "type": "registry:lib",
+          "target": "@lib/haptics.ts"
+        },
+        {
+          "path": "registry/hardware/lib/input-modality.ts",
+          "type": "registry:lib",
+          "target": "@lib/input-modality.ts"
+        },
+        {
+          "path": "registry/hardware/lib/install.ts",
+          "type": "registry:lib",
+          "target": "@lib/install.ts"
+        },
+        {
+          "path": "registry/hardware/lib/safari-tabbing.ts",
+          "type": "registry:lib",
+          "target": "@lib/safari-tabbing.ts"
+        },
+        {
+          "path": "registry/hardware/lib/sound.ts",
+          "type": "registry:lib",
+          "target": "@lib/sound.ts"
+        }
+      ],
+      "docs": "Wrap your app (or any part of it) in <Cobalt> from @/components/ui/cobalt; everything inside is styled by the COBALT-01 skin, in its holographic theme. IBM Plex Mono 400, 500 and 600 come from @fontsource/ibm-plex-mono, imported by the root.",
+      "categories": [
+        "theme"
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -369,7 +440,7 @@
         "@ui-sdk/react@0.1.0-beta.13"
       ],
       "registryDependencies": [
-        "https://spec-01.vercel.app/r/hardware.json"
+        "https://spec-01.vercel.app/r/cobalt.json"
       ],
       "files": [
         {

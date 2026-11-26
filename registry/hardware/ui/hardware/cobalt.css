@@ -1,0 +1,5 @@
+/* The COBALT-01 skin: the token sheet, then one file per control. Each
+   control's file holds its own geometry and state rules and paints only
+   with --c01-* roles (pnpm check). */
+@import "./tokens.css";
+@import "./cobalt-button.css";

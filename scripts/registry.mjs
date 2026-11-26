@@ -121,7 +121,9 @@ function dependenciesOf(files, self) {
           : rest.startsWith("blocks/") ? rest.split("/")[1]
           : null
         if (!name) throw new Error(`${file}: unexpected import ${spec}`)
-        if (name !== self) items.add(name)
+        // The COBALT-01 root ships its own copy of the behaviors, so it
+        // never pulls in SPEC-01's skin.
+        if (name !== self && !(self === "cobalt" && name === "hardware")) items.add(name)
       } else if (!spec.startsWith(".") && !spec.startsWith("@/")) {
         const name = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]
         if (name === "react" || name === "react-dom") continue
@@ -163,7 +165,7 @@ const file = (path, type) => ({ path, type, target: target(path) })
 const items = []
 
 // The root: the skin, its utilities and the <Hardware> component.
-const styles = list(`${reg}/ui/hardware`, (f) => f.endsWith(".css") && f !== "devices.css")
+const styles = list(`${reg}/ui/hardware`, (f) => f.endsWith(".css") && f !== "devices.css" && !f.startsWith("cobalt"))
 items.push(
   item(
     "hardware",
@@ -182,14 +184,37 @@ items.push(
   ),
 )
 
+// The COBALT-01 root: its token sheet, one stylesheet per control, the
+// <Cobalt> component and the same page-wide behaviors.
+const cobaltStyles = list(`${reg}/ui/hardware`, (f) => f.startsWith("cobalt") && f.endsWith(".css"))
+items.push(
+  item(
+    "cobalt",
+    "registry:item",
+    "COBALT-01",
+    "Sets a project up for COBALT-01: the <Cobalt> root, its token sheet and control stylesheets, IBM Plex Mono, and the page-wide behaviors the components rely on (haptics, interaction sounds, a block caret and Safari's Tab order).",
+    [
+      file(`${reg}/ui/cobalt.tsx`, "registry:ui"),
+      file(`${reg}/ui/hardware/tokens.css`, "registry:file"),
+      ...cobaltStyles.map((f) => file(`${reg}/ui/hardware/${f}`, "registry:file")),
+      ...list(`${reg}/lib`, (f) => f.endsWith(".ts")).map((f) => file(`${reg}/lib/${f}`, "registry:lib")),
+    ],
+    {
+      docs: "Wrap your app (or any part of it) in <Cobalt> from @/components/ui/cobalt; everything inside is styled by the COBALT-01 skin, in its holographic theme. IBM Plex Mono 400, 500 and 600 come from @fontsource/ibm-plex-mono, imported by the root.",
+      categories: ["theme"],
+    },
+  ),
+)
+
 // Components.
-for (const f of list(`${reg}/ui`, (f) => f.endsWith(".tsx") && f !== "hardware.tsx")) {
+const cobaltControls = new Set(["button"])
+for (const f of list(`${reg}/ui`, (f) => f.endsWith(".tsx") && f !== "hardware.tsx" && f !== "cobalt.tsx")) {
   const name = f.replace(/\.tsx$/, "")
   const meta = components[name]
   if (!meta) throw new Error(`no title and description for ui/${f}`)
   const files = [file(`${reg}/ui/${f}`, "registry:ui")]
   if (name === "device") files.push(file(`${reg}/ui/hardware/devices.css`, "registry:file"))
-  items.push(item(name, "registry:ui", meta[0], meta[1], files, { after: ["hardware"] }))
+  items.push(item(name, "registry:ui", meta[0], meta[1], files, { after: [cobaltControls.has(name) ? "cobalt" : "hardware"] }))
 }
 
 // Examples, named after the component they show.

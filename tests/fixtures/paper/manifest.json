@@ -537,6 +537,60 @@
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
       "jsxBodySha256": "9226d4949c42228bde73ee3b9fede61515e44608e39622b1776a9f3d9500388d"
+    },
+    {
+      "file": "states/button-hero-hover.jsx",
+      "layerName": "Panel · Button",
+      "nodeId": "5M8-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 400,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "bc7e690547295c9b97e6dd2b38461636f04fed958b009280d2b9c42d6b65cf58"
+    },
+    {
+      "file": "states/button-hero-pressed.jsx",
+      "layerName": "Panel · Button",
+      "nodeId": "5NA-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 400,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "jsxBodySha256": "eac04bb401e36b8d988d99618bb085228ad74f06fde2f5dc0883eb9db1338799"
+    },
+    {
+      "file": "states/mute-key-on.jsx",
+      "layerName": "Header",
+      "nodeId": "5OH-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 672,
+      "height": 48,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "containingBlock": {
+        "layerName": "SOUND ON",
+        "nodeId": "5OG-0",
+        "width": 672
+      },
+      "jsxBodySha256": "718670b9ae3c42f14170d6c4f608f62b911c6432d5694a4360f20a6f514bd717"
+    },
+    {
+      "file": "states/mute-key-off.jsx",
+      "layerName": "Header",
+      "nodeId": "5OU-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 672,
+      "height": 48,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "containingBlock": {
+        "layerName": "SOUND OFF",
+        "nodeId": "5OT-0",
+        "width": 672
+      },
+      "jsxBodySha256": "365340e30c00fa062ba1fc17e2d252f10ac2a51ca2741fcebaa4f3da130e89be"
     }
   ]
 }
