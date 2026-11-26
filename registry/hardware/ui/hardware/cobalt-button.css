@@ -211,3 +211,9 @@
     border-width: var(--c01-line-key);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="cobalt-01"] [data-kit="button-face"] {
+    transition: none;
+  }
+}

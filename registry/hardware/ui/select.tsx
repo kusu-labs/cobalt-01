@@ -56,6 +56,10 @@ const scalePath = (side: string, shift: number) =>
 
 // Halves round up, as Paper's values do; the epsilon absorbs binary and pointer
 // fractions like 0.38049999 for 0.3805.
+// With reduced motion, the drum jumps to a row instead of rolling there.
+const glide = (): ScrollBehavior =>
+  typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+
 const round = (n: number, places: number) => Number((n + Math.sign(n) * 1e-6).toFixed(places))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
@@ -165,7 +169,7 @@ function Select({
       return paint()
     }
     target.current = index * wheelRow
-    el.scrollTo({ top: target.current, behavior: ready.current ? "smooth" : "instant" })
+    el.scrollTo({ top: target.current, behavior: ready.current ? glide() : "instant" })
     ready.current = true
     paint()
   }, [index])
@@ -285,7 +289,7 @@ function Select({
             const el = event.currentTarget
             delete el.dataset.dragging
             const option = options[Math.max(0, Math.min(options.length - 1, Math.round(el.scrollTop / wheelRow)))]
-            el.scrollTo({ top: options.indexOf(option) * wheelRow, behavior: "smooth" })
+            el.scrollTo({ top: options.indexOf(option) * wheelRow, behavior: glide() })
             setValue(option.value)
             dragged.current = true
           }}

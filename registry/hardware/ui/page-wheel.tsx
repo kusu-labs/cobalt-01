@@ -222,7 +222,8 @@ function PageWheel({
       const dt = Math.max(0, Math.min(64, now - m.last))
       m.last = now
       // Held, the drum stays under the finger; let go, it eases to its page.
-      if (drag.current) m.pos = m.target
+      // Held, or with reduced motion, the drum is where it's going at once.
+      if (drag.current || matchMedia("(prefers-reduced-motion: reduce)").matches) m.pos = m.target
       else m.pos += (m.target - m.pos) * (1 - Math.exp(-0.014 * dt))
       if (Math.abs(m.target - m.pos) < 0.001) m.pos = m.target
       paint()
