@@ -250,7 +250,7 @@
       "height": 193,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "jsxBodySha256": "cd0ea4d3cb9a765b285bbdea6dc7ed31d24858e0d03b6e0f901cbc61bf3fb355"
+      "note": "Incoming page 24 added in Paper and here 2026-11-26 (fade 0.126 at slot 4.58), so numbers fade in as they fade out; rulers moved from 128.7 to 128.304 px (one tick per page, 0.42 of a page)"
     },
     {
       "file": "states/pagination-keyboard-focus-wheel.jsx",

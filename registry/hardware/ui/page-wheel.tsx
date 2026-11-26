@@ -1,7 +1,6 @@
 import * as React from "react"
 import { bindRepeat } from "@ui-sdk/core"
 import { Pagination, PaginationNext, PaginationPrevious } from "@ui-sdk/react/pagination"
-import { Icon } from "@/registry/hardware/ui/icon"
 import { haptic } from "@/registry/hardware/lib/haptics"
 
 // The step parts mark an end with aria-disabled and keep it focusable; these
@@ -51,38 +50,116 @@ function useHoldToStep(key: React.RefObject<HTMLElement | null>, step: React.Ref
   }, [key, step])
 }
 
+// One page is 46 px of drag along the drum (SPEC-01's spacing).
 const spacing = 46
-const step = 16
-const radius = spacing / ((step * Math.PI) / 180)
-const pitch = 4
-// Teeth around the visible half of the drum, at a fixed pitch along its rim.
-const teeth = Array.from({ length: Math.ceil((Math.PI * radius) / pitch) + 2 }, (_, i) => i)
 
-// Pagination as a thumbwheel: page numbers on a drum turned on its side,
-// fine cog teeth along its edges, the current page between two index marks,
-// and previous and next keys either side. Drag it, flick it, scroll it,
-// click a number, or use the arrow keys; past either end it gives a little
-// and springs back. It reads as a slider of pages.
-//
-// Input only moves a target; one animation loop eases the drum toward it
-// and paints it directly, so motion stays smooth whatever the input does.
-//
-// The page itself is UI SDK's pagination: its root holds the page (the
-// wheel controls it), and its previous and next parts are the keys, whose
-// presses come back through its clamped page change. The drum is the
-// custom part: a slider of pages with its own drag, spring and keys.
+// COBALT-01's B-03, drawn in Paper: the numbers lie flat in nine slots,
+// four either side of the current page, each with its own place, size,
+// tracking and fade; while the drum turns, each number blends between two
+// slots, taking the weight and tracking of the nearer one. One more slot
+// each side, at fade 0, is where numbers leave. Places are the left of a
+// 60 px box, from the wheel's left minus 68 px (see cobalt-pagination.css).
+type Slot = { left: number; size: number; track: number; fade: number }
+const slots: Record<number, Slot> = {
+  [-5]: { left: 11.2, size: 16, track: -0.12, fade: 0 },
+  [-4]: { left: 48.2, size: 16, track: -0.12, fade: 0.3 },
+  [-3]: { left: 89.25, size: 18, track: -0.1, fade: 0.5 },
+  [-2]: { left: 134.25, size: 19.5, track: -0.06, fade: 0.85 },
+  [-1]: { left: 182.4, size: 22, track: -0.06, fade: 1 },
+  [0]: { left: 228.6, size: 27, track: -0.04, fade: 1 },
+  [1]: { left: 275.9, size: 22, track: -0.06, fade: 1 },
+  [2]: { left: 322.4, size: 19.5, track: -0.06, fade: 0.85 },
+  [3]: { left: 367.2, size: 18, track: -0.1, fade: 0.5 },
+  [4]: { left: 407.8, size: 16, track: -0.12, fade: 0.3 },
+  [5]: { left: 444.8, size: 16, track: -0.12, fade: 0 },
+}
+const round = (n: number, places: number) => Number((n + Math.sign(n) * 1e-6).toFixed(places))
+const mix = (a: number, b: number, t: number) => a + (b - a) * t
+function numberAt(d: number) {
+  if (d <= -5 || d >= 5) return null
+  const from = Math.floor(d)
+  const t = d - from
+  const a = slots[from]
+  const b = slots[from + 1]
+  const near = slots[Math.round(d)]
+  return {
+    left: round(mix(a.left, b.left, t), 3),
+    size: round(mix(a.size, b.size, t), 3),
+    track: near.track,
+    fade: Math.max(0, round(mix(a.fade, b.fade, t), 3)),
+    current: Math.round(d) === 0,
+  }
+}
+
+// The cog rulers along the drum's edges: Paper's ticks, which slide one
+// tick per page as the drum turns, so every page rests on the same picture.
+const rulerPath = "M2.71 0V4.6M6.75 0V4.6M10.79 0V4.6M14.83 0V4.6M18.86 0V4.6M22.90 0V4.6M26.94 0V4.6M30.98 0V4.6M35.02 0V4.6M39.06 0V4.6M43.10 0V4.6M47.14 0V4.6M51.18 0V4.6M55.22 0V4.6M59.25 0V4.6M63.29 0V4.6M67.33 0V4.6M71.37 0V4.6M75.41 0V4.6M79.45 0V4.6M83.49 0V4.6M87.53 0V4.6M91.57 0V4.6M95.60 0V4.6M99.64 0V4.6M103.68 0V4.6M107.72 0V4.6M111.76 0V4.6M115.80 0V4.6M119.84 0V4.6M123.88 0V4.6M127.92 0V4.6M131.96 0V4.6M135.99 0V4.6M140.03 0V4.6M144.07 0V4.6M148.11 0V4.6M152.15 0V4.6M156.19 0V4.6M160.23 0V4.6M164.27 0V4.6M168.31 0V4.6M172.35 0V4.6M176.38 0V4.6M180.42 0V4.6M184.46 0V4.6M188.50 0V4.6M192.54 0V4.6M196.58 0V4.6M200.62 0V4.6M204.66 0V4.6M208.70 0V4.6M212.74 0V4.6M216.77 0V4.6M220.81 0V4.6M224.85 0V4.6M228.89 0V4.6M232.93 0V4.6M236.97 0V4.6M241.01 0V4.6M245.05 0V4.6M249.09 0V4.6M253.12 0V4.6M257.16 0V4.6M261.20 0V4.6M265.24 0V4.6M269.28 0V4.6M273.32 0V4.6M277.36 0V4.6M281.40 0V4.6M285.44 0V4.6M289.48 0V4.6M293.51 0V4.6M297.55 0V4.6M301.59 0V4.6M305.63 0V4.6M309.67 0V4.6M313.71 0V4.6M317.75 0V4.6M321.79 0V4.6M325.83 0V4.6M329.87 0V4.6M333.90 0V4.6M337.94 0V4.6M341.98 0V4.6M346.02 0V4.6M350.06 0V4.6M354.10 0V4.6M358.14 0V4.6M362.18 0V4.6M366.22 0V4.6M370.26 0V4.6M374.29 0V4.6M378.33 0V4.6"
+const tickPitch = 4.0389
+const rulerShift = (turned: number) => {
+  const shift = turned * tickPitch
+  return shift - tickPitch * Math.round(shift / tickPitch)
+}
+
+// The step keys' chevron: a dark stroke, then a lit relief clipped in two
+// halves and a soft highlight, as Paper draws it. Its paints are roles,
+// set on the stops in cobalt-pagination.css.
+function Chevron({ side }: { side: "prev" | "next" }) {
+  const id = React.useId().replace(/:/g, "")
+  const d = side === "prev" ? "M10.25 3.15 L3.4 10 L10.25 16.85" : "M3.75 3.15 L10.6 10 L3.75 16.85"
+  const [a, b] = side === "prev" ? [[2.22, 4.58], [4.58, 2.22]] : [[11.78, 9.42], [9.42, 11.78]]
+  return (
+    <svg data-kit="page-arrow-glyph" xmlns="http://www.w3.org/2000/svg" width="14" height="20" viewBox="0 0 14 20" aria-hidden>
+      <defs>
+        <clipPath id={`${id}u`}>
+          <rect x="-1" y="-1" width="16" height="11" />
+        </clipPath>
+        <linearGradient id={`${id}a`} gradientUnits="userSpaceOnUse" x1={a[0]} y1="8.82" x2={a[1]} y2="11.18">
+          <stop data-paint="shade" offset="0" stopOpacity=".9" />
+          <stop data-paint="shade" offset=".24" stopOpacity=".85" />
+          <stop data-paint="light" offset=".44" stopOpacity={side === "prev" ? "0.38" : "0.46"} />
+          <stop data-paint="bevel" offset=".57" stopOpacity={side === "prev" ? "0.82" : "0.77"} />
+          <stop data-paint="bevel" offset="1" stopOpacity={side === "prev" ? "0.94" : "0.89"} />
+        </linearGradient>
+        <clipPath id={`${id}l`}>
+          <rect x="-1" y="10" width="16" height="12" />
+        </clipPath>
+        <linearGradient id={`${id}b`} gradientUnits="userSpaceOnUse" x1={b[0]} y1="8.82" x2={b[1]} y2="11.18">
+          <stop data-paint="shade" offset="0" stopOpacity=".9" />
+          <stop data-paint="shade" offset=".24" stopOpacity=".85" />
+          <stop data-paint="light" offset=".44" stopOpacity={side === "prev" ? "0.46" : "0.38"} />
+          <stop data-paint="bevel" offset=".57" stopOpacity={side === "prev" ? "0.77" : "0.82"} />
+          <stop data-paint="bevel" offset="1" stopOpacity={side === "prev" ? "0.89" : "0.94"} />
+        </linearGradient>
+        <radialGradient id={`${id}r`} gradientUnits="userSpaceOnUse" cx={side === "prev" ? "3.4" : "10.6"} cy="10" r="5.5">
+          <stop data-paint="bevel" offset="0" stopOpacity=".91" />
+          <stop data-paint="bevel" offset=".42" stopOpacity=".72" />
+          <stop data-paint="bevel" offset="1" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <path data-glyph="" d={d} fill="none" strokeWidth="3.9" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(.14 .34)">
+        <path d={d} clipPath={`url(#${id}u)`} fill="none" stroke={`url(#${id}a)`} strokeWidth="3.35" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} clipPath={`url(#${id}l)`} fill="none" stroke={`url(#${id}b)`} strokeWidth="3.35" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <path d={d} transform="translate(.15 .62)" fill="none" stroke={`url(#${id}r)`} strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 function PageWheel({
   pageCount,
   page: controlled,
   defaultPage = 1,
   onPageChange,
   label = "Page",
+  disabled,
 }: {
   pageCount: number
   page?: number
   defaultPage?: number
   onPageChange?: (page: number) => void
   label?: string
+  disabled?: boolean
 }) {
   const [stored, setStored] = React.useState(defaultPage)
   const page = controlled ?? stored
@@ -110,33 +187,28 @@ function PageWheel({
   }
   latest.current = { page, commit }
 
-  // The teeth never change, so they're found once rather than queried every
-  // frame. The numbers are re-rendered as the drum turns, so they're found
-  // fresh each time.
-  const teethEls = React.useRef<HTMLElement[] | null>(null)
+  // The page the rulers rest on, so they sit where Paper draws them for the
+  // page the wheel first shows.
+  const firstPage = React.useRef(page)
   const paint = () => {
     const el = wheel.current
     if (!el) return
-    teethEls.current ??= [...el.querySelectorAll<HTMLElement>("[data-tooth]")]
     const { pos } = motion.current
-    // The teeth sit around the drum's curve, so they crowd and narrow toward
-    // its ends as the surface turns away.
-    const phase = (((pos * spacing) % pitch) + pitch) % pitch
-    const half = teeth.length / 2
-    for (const tooth of teethEls.current) {
-      const angle = ((Number(tooth.dataset.tooth) - half) * pitch - phase) / radius
-      const visible = Math.abs(angle) < Math.PI / 2
-      tooth.style.transform = visible
-        ? `translateX(${(radius * Math.sin(angle)).toFixed(2)}px) scaleX(${Math.cos(angle).toFixed(3)})`
-        : "scaleX(0)"
-      tooth.style.opacity = visible ? (0.25 + 0.75 * Math.cos(angle)).toFixed(2) : "0"
+    for (const ruler of el.querySelectorAll<SVGSVGElement>('[data-kit="page-wheel-teeth"]')) {
+      ruler.style.left = `${round(rulerShift(firstPage.current - pos), 3)}px`
     }
-    for (const span of el.querySelectorAll<HTMLElement>("[data-n]")) {
-      const d = Number(span.dataset.n) - pos
-      const angle = Math.max(-90, Math.min(90, d * step))
-      const rad = (angle * Math.PI) / 180
-      span.style.transform = `translateX(${(radius * Math.sin(rad)).toFixed(2)}px) perspective(600px) rotateY(${angle.toFixed(2)}deg)`
-      span.style.opacity = String(Math.max(0, 1 - Math.abs(d) * 0.2))
+    for (const span of el.parentElement!.querySelectorAll<HTMLElement>("[data-n]")) {
+      const n = numberAt(Number(span.dataset.n) - pos)
+      if (!n) {
+        span.hidden = true
+        continue
+      }
+      span.hidden = false
+      span.style.left = `${n.left}px`
+      span.style.fontSize = `${n.size}px`
+      span.style.letterSpacing = `${n.track}em`
+      span.style.opacity = n.fade === 1 ? "" : String(n.fade)
+      span.toggleAttribute("data-current", n.current)
     }
   }
 
@@ -227,26 +299,28 @@ function PageWheel({
     }
   }, [])
 
-  const first = Math.max(1, center - 6)
-  const last = Math.min(pageCount, center + 6)
+  const first = Math.max(1, center - 5)
+  const last = Math.min(pageCount, center + 5)
   const numbers = Array.from({ length: last - first + 1 }, (_, i) => first + i)
 
   return (
     <Pagination data-kit="page-wheel-row" aria-label={label} page={page} pageCount={pageCount} onPageChange={(next: number) => goTo(next)}>
-      <PaginationPrevious ref={keyRef(previousKey)} data-kit="button" data-tone="secondary" data-shape="round" aria-label="Previous page" {...nativeDisabled(page <= 1)}>
-        <Icon name="prev" />
+      <PaginationPrevious ref={keyRef(previousKey)} data-kit="button" data-arrow="prev" aria-label="Previous page" {...nativeDisabled(disabled || page <= 1)}>
+        <Chevron side="prev" />
       </PaginationPrevious>
       <div
         ref={wheel}
         data-kit="page-wheel"
         role="slider"
-        tabIndex={0}
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
         aria-label={label}
         aria-valuemin={1}
         aria-valuemax={pageCount}
         aria-valuenow={page}
         aria-valuetext={`Page ${page} of ${pageCount}`}
         onKeyDown={(event) => {
+          if (disabled) return
           const to = {
             ArrowRight: page + 1,
             ArrowUp: page + 1,
@@ -262,7 +336,7 @@ function PageWheel({
           goTo(to)
         }}
         onPointerDown={(event) => {
-          if (event.button !== 0) return
+          if (event.button !== 0 || disabled) return
           event.currentTarget.setPointerCapture(event.pointerId)
           drag.current = { x: event.clientX, target: motion.current.target, samples: [], moved: false }
         }}
@@ -298,24 +372,29 @@ function PageWheel({
           goTo(Math.round(motion.current.target))
         }}
       >
-        {["top", "bottom"].map((edge) => (
-          <div key={edge} data-kit="page-wheel-teeth" data-edge={edge} aria-hidden>
-            {teeth.map((i) => (
-              <i key={i} data-tooth={i} />
-            ))}
-          </div>
-        ))}
-        <div data-kit="page-wheel-drum" aria-hidden>
-          {numbers.map((n) => (
-            <span key={n} data-n={n} data-kit="page-wheel-number" data-current={n === center || undefined}>
-              {n}
-            </span>
-          ))}
-        </div>
+        <span data-kit="page-wheel-well" aria-hidden />
+        {/* In Paper's order: the top ruler, both marks, then the bottom ruler
+            over the lower mark. */}
+        <svg data-kit="page-wheel-teeth" data-edge="top" width="381" height="5" viewBox="0 0 381 4.6" aria-hidden>
+          <path d={rulerPath} />
+        </svg>
+        <i data-kit="page-wheel-mark" data-edge="top" aria-hidden />
+        <i data-kit="page-wheel-mark" data-edge="bottom" aria-hidden />
+        <svg data-kit="page-wheel-teeth" data-edge="bottom" width="381" height="5" viewBox="0 0 381 4.6" aria-hidden>
+          <path d={rulerPath} />
+        </svg>
       </div>
-      <PaginationNext ref={keyRef(nextKey)} data-kit="button" data-tone="secondary" data-shape="round" aria-label="Next page" {...nativeDisabled(page >= pageCount)}>
-        <Icon name="next" />
+      <PaginationNext ref={keyRef(nextKey)} data-kit="button" data-arrow="next" aria-label="Next page" {...nativeDisabled(disabled || page >= pageCount)}>
+        <Chevron side="next" />
       </PaginationNext>
+      {/* The numbers paint over the keys, as in Paper. */}
+      <div data-kit="page-wheel-drum" aria-hidden>
+        {numbers.map((n) => (
+          <span key={n} data-n={n} data-kit="page-wheel-number">
+            {n}
+          </span>
+        ))}
+      </div>
     </Pagination>
   )
 }

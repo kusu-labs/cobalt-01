@@ -108,7 +108,7 @@ const blocks = {
 
 // The controls already moved to the COBALT-01 skin. Their shared files
 // (lib/, the skin) come from the cobalt root item, not SPEC-01's hardware.
-const cobaltControls = new Set(["button", "select", "flat-knob", "slider", "switch", "slide-switch", "segmented-control"])
+const cobaltControls = new Set(["button", "select", "flat-knob", "slider", "switch", "slide-switch", "segmented-control", "page-wheel"])
 
 // npm packages and registry items a set of files imports.
 function dependenciesOf(files, self) {

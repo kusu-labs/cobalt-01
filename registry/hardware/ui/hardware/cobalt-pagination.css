@@ -1,0 +1,174 @@
+/* B-03 pagination: a thumbwheel of page numbers in a recessed well, cog
+   rulers along its edges, two index marks and a round step key each side.
+   Everything sits where Paper draws it, from a whole-pixel origin at the
+   left of the previous key and the top of the marks (`Core · Holo pilot ·
+   v5 · 3D`, panel B-03; press, drag and the end pages on `Core · States ·
+   v1`). page-wheel.tsx paints the numbers and slides the rulers. Hover,
+   keyboard focus and disabled change nothing; a pressed key sinks 2 px. */
+
+[data-skin="cobalt-01"] [data-kit="page-wheel-row"] {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 515.9px;
+  height: 65.25px;
+}
+
+[data-skin="cobalt-01"] [data-kit="button"][data-arrow] {
+  position: absolute;
+  top: 8.5px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49.6px;
+  height: 49.6px;
+  margin: 0;
+  padding: 0;
+  border: var(--c01-line-key) solid var(--c01-rim);
+  border-radius: 50%;
+  background-color: var(--c01-arrow-face);
+  background-image: var(--c01-arrow-film), var(--c01-face-sheen);
+  background-origin: border-box;
+  box-shadow:
+    var(--c01-relief-shadow) 0px 0px 0px 2px inset,
+    rgb(from var(--c01-relief-light) r g b / calc(alpha * 115 / 255)) 0px 0px 0px 2.8px inset,
+    rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 153 / 255)) 1px 1.25px 1px 2.3px inset,
+    rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 217 / 255)) -1px -1.25px 1.25px 2.3px inset,
+    rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 166 / 255)) 0px 0px 9px 2px inset,
+    rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255)) 0px 0px 3px,
+    var(--c01-fx-cast-small);
+  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  cursor: pointer;
+
+  &[data-arrow="prev"] {
+    left: 0.1px;
+  }
+  &[data-arrow="next"] {
+    left: 466.3px;
+  }
+
+  &:active:not(:disabled) {
+    top: 10.5px;
+    background-image: var(--c01-arrow-film-pressed), var(--c01-face-sheen);
+    box-shadow:
+      var(--c01-relief-shadow) 0px 0px 0px 2px inset,
+      rgb(from var(--c01-relief-light) r g b / calc(alpha * 115 / 255)) 0px 0px 0px 2.8px inset,
+      rgb(from var(--c01-bevel-highlight) r g b / calc(alpha * 140 / 255)) 0px 1px 0px inset,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 14 / 255)) 0px 1px 3px inset,
+      var(--c01-press-lip) 0px 1px 0px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 30 / 255)) 0px 1.5px 1px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 16 / 255)) 0px 2.5px 3px,
+      rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 21 / 255)) 0.5px 4px 8px -3px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  & > [data-kit="page-arrow-glyph"] {
+    flex-shrink: 0;
+    display: inline-block;
+
+    & [data-glyph] {
+      stroke: var(--c01-arrow-glyph);
+    }
+    & [data-paint="shade"] {
+      stop-color: var(--c01-relief-shadow);
+    }
+    & [data-paint="light"] {
+      stop-color: var(--c01-relief-light);
+    }
+    & [data-paint="bevel"] {
+      stop-color: var(--c01-bevel-highlight);
+    }
+  }
+}
+
+[data-skin="cobalt-01"] [data-kit="page-wheel"] {
+  position: absolute;
+  left: 68px;
+  top: 0;
+  width: 381px;
+  height: 65.25px;
+  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  touch-action: none;
+  cursor: grab;
+
+  &[data-dragging] {
+    cursor: grabbing;
+  }
+
+  & > [data-kit="page-wheel-well"] {
+    position: absolute;
+    left: 0;
+    top: 4.4px;
+    width: 381px;
+    height: 56.2px;
+    background-image: var(--c01-wheel-depth);
+    box-shadow: var(--c01-fx-well-deep);
+  }
+
+  & > [data-kit="page-wheel-teeth"] {
+    position: absolute;
+    left: 0;
+    display: inline-block;
+    width: 381px;
+    height: 4.6px;
+    fill: none;
+    stroke: var(--c01-idle-mark);
+    stroke-width: 1.1;
+    filter: drop-shadow(rgb(from var(--c01-relief-light) r g b / calc(alpha * 102 / 255)) 0px 0px 2px);
+
+    &[data-edge="top"] {
+      top: 4.4px;
+    }
+    &[data-edge="bottom"] {
+      top: 56px;
+    }
+  }
+
+  & > [data-kit="page-wheel-mark"] {
+    position: absolute;
+    left: 188.9px;
+    width: 2.2px;
+    height: 11.5px;
+    background-color: var(--c01-lit-mark);
+    box-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 128 / 255)) 0px 0px 4px;
+
+    &[data-edge="top"] {
+      top: 0;
+    }
+    &[data-edge="bottom"] {
+      top: 53.75px;
+    }
+  }
+
+}
+
+/* The numbers' layer covers the row from its origin, so their places stay
+   positive and round as Paper's do. */
+[data-skin="cobalt-01"] [data-kit="page-wheel-drum"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 65.25px;
+  pointer-events: none;
+
+  & > [data-kit="page-wheel-number"] {
+    position: absolute;
+    top: 11.5px;
+    width: 60px;
+    color: var(--c01-idle-mark);
+    font-family: var(--c01-font-ui);
+    line-height: 40px;
+    text-align: center;
+
+    &[data-current] {
+      color: var(--c01-content);
+      font-weight: 600;
+      text-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 153 / 255)) 0px 0px 8px;
+    }
+  }
+}
