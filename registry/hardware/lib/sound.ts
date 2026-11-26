@@ -40,7 +40,7 @@ type Voice =
   | "warning"
   | "error"
 
-const storageKey = "spec01:sound"
+const storageKey = "cobalt01:sound"
 let enabled = typeof localStorage === "undefined" || localStorage.getItem(storageKey) !== "off"
 const listeners = new Set<(on: boolean) => void>()
 

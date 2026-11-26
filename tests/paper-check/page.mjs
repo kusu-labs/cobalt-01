@@ -25,7 +25,7 @@ async function page(name, entry, htmlAttrs) {
   return pathToFileURL(join(out, `${name}.html`)).href
 }
 
-const ref = await page("reference", `import * as React from "react"; import { createRoot } from "react-dom/client"; import Page from "./tests/paper-check/page.reference.tsx"; createRoot(document.getElementById("root")).render(React.createElement(Page))`, `style="background:#030B12"`)
+const ref = await page("reference", `import * as React from "react"; import { createRoot } from "react-dom/client"; import Page from "./tests/paper-check/page.reference.jsx"; createRoot(document.getElementById("root")).render(React.createElement(Page))`, `style="background:#030B12"`)
 const live = await page("live", `import * as React from "react"; import { createRoot } from "react-dom/client"; import { Catalog } from "./src/cobalt/Catalog"; import "./src/cobalt/catalog.css"; createRoot(document.getElementById("root")).render(React.createElement(Catalog))`, `data-skin="cobalt-01" data-theme="holo"`)
 
 const browser = await chromium.launch()

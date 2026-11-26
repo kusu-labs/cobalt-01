@@ -3,11 +3,8 @@
 packages:
   - '.'
 
-# Build scripts dependencies may run. Carbon's icons ship only an IBM
-# telemetry postinstall, so it's denied.
+# Build scripts dependencies may run.
 allowBuilds:
-  '@carbon/icons-react': false
-  '@carbon/icon-helpers': false
   # esbuild's postinstall only verifies its binary; the platform package
   # ships the binary itself.
   esbuild: false
