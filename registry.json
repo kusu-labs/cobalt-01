@@ -69,6 +69,11 @@
           "target": "@ui/hardware/hardware-item-list.css"
         },
         {
+          "path": "registry/hardware/ui/hardware/hardware-key-color.css",
+          "type": "registry:file",
+          "target": "@ui/hardware/hardware-key-color.css"
+        },
+        {
           "path": "registry/hardware/ui/hardware/hardware-lcd.css",
           "type": "registry:file",
           "target": "@ui/hardware/hardware-lcd.css"

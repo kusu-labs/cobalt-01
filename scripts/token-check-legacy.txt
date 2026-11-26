@@ -30,7 +30,7 @@ registry/hardware/ui/hardware/hardware-tabs.css
 registry/hardware/ui/hardware/hardware-touch.css
 registry/hardware/ui/hardware/hardware-wheel.css
 registry/hardware/ui/hardware/hardware.css
-registry/hardware/ui/hardware/tokens.css
+registry/hardware/ui/hardware/hardware-key-color.css
 src/LabPanel.tsx
 src/base.css
 src/site.css

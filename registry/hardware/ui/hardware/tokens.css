@@ -1,48 +1,178 @@
-/* The theme: a lightness, a chroma and a hue, turned into an OKLCH color,
-   which reaches into P3 on displays that show it. The skin uses it in three
-   roles, each worked out from the one color with relative color syntax:
+/* COBALT-01 tokens: the one place the kit's values are written.
 
-   - --key-color, the theme itself: key caps, wedges, fills, anything large.
-   - --key-ink: text and thin marks on the light panels. Its lightness is
-     capped at 0.62, so a light key still reads. A light key (above 0.68,
-     like yellow or a bright green) can't be darkened into a readable ink
-     and still look like itself (a yellow turns ochre or olive, a green
-     muddy), so its ink is near-black, and the key color comes back as a
-     marker behind the text.
-   - --key-highlight: that marker. The key color for a light key, and
-     transparent for every other, so rules can lay it behind selected text
-     unconditionally: a highlighter stripe, a label behind a number.
-   - --key-lamp: lit lamps on the panels. The key color, except that a very
-     light key lights at 0.86 so a lit lamp still stands out from an unlit
-     one on white.
-   - --key-cap: a fill carrying a small white legend, never lighter than
-     0.55 so the legend reads (light keys, with black legends, keep their
-     color). Used by the mode dial's chosen chip.
-   - --key-glow: lit things on dark screens. Never darker than 0.72, and a
-     key with no chroma (black) lights near-white instead.
+   Two layers. A primitive (--p-*) is a raw value, named for what it is, and
+   only this file uses it. A role (--c01-*) says where a value is used, and
+   components paint only with roles; `pnpm check` enforces both. The flat map
+   on [data-skin="cobalt-01"] is the default; [data-theme="holo"] points the
+   same roles at v5's values. States pick roles; they never pick a theme.
 
-   `clamp(0, (l - 0.68) * 1000, 1)` is a switch: 0 for a key at or below
-   0.68 lightness, 1 above. --key-tone is the same switch on --theme-l, for
-   use outside a color. (Legends on key caps switch at 0.8, below.)
+   Every value is copied from Paper's `Core · Holo pilot · v5 · 3D` through
+   the token plan (docs/briefs/2026-11-23-tokens-plan.md in the project);
+   none is retyped by eye or rounded. Roles are added control by control:
+   this first set covers B-04, the button, and its panel. The flat column is
+   a proposal (DECISIONS 0016: the site ships holographic only). */
 
-   Text on a key cap (--on-accent) is white below a lightness of 0.8 and ink
-   above, by the same switch. contrast-color() would also do this, but by
-   the WCAG 2 formula, which puts black legends on the orange-red keys. */
+[data-skin="cobalt-01"] {
+  /* Paint. An alpha suffix is the exact hex alpha byte. */
+  --p-ink-1000: #030B12;
+  --p-ink-950: #02111D;
+  --p-ink-850: #081929;
+  --p-slate-800: #1D2C38;
+  --p-slate-500: #8C8C8C;
+  --p-slate-500-66: #8C8C8C66;
+  --p-slate-400: #9FAAB3;
+  --p-chalk-100: #F5F5F5;
+  --p-chalk-150: #F1F1F6;
+  --p-ice-100: #E4F1FC;
+  --p-ice-100-ea: #E4F1FCEA;
+  --p-ice-150: #BFE0FA;
+  --p-ice-200-e6: #C4E0F8E6;
+  --p-ice-300: #A9D4F8;
+  --p-cobalt-500: #3D9BEA;
+  --p-cobalt-500-33: #3D9BEA33;
+  --p-cobalt-500-40: #3D9BEA40;
+  --p-cobalt-500-4d: #3D9BEA4D;
+  --p-cobalt-500-59: #3D9BEA59;
+  --p-cobalt-500-99: #3D9BEA99;
+  --p-cobalt-500-cc: #3D9BEACC;
+  --p-clear: #00000000;
+
+  /* Materials. Interpolation space, stop order and positions are Paper's. */
+  --p-image-none: none;
+  --p-image-01: conic-gradient(in oklab from 0deg at 50% 50%, #3E7DB8 0%, #2C5E8D 2.78%, #20496F 5.56%, #245079 8.33%, #316799 11.11%, #3F80BC 13.89%, #3D7DB8 16.67%, #2F6394 19.44%, #224C74 22.22%, #1C4266 25%, #1F486F 27.78%, #245079 30.56%, #1D4469 33.33%, #102E4B 36.11%, #0A2540 38.89%, #0E2C48 41.67%, #20486F 44.44%, #346DA2 47.22%, #3E7DB8 50%, #2C5E8D 52.78%, #20496F 55.56%, #245079 58.33%, #316799 61.11%, #3F80BC 63.89%, #3D7DB8 66.67%, #2F6394 69.44%, #224C74 72.22%, #1C4266 75%, #1F486F 77.78%, #245079 80.56%, #1D4469 83.33%, #102E4B 86.11%, #0A2540 88.89%, #0E2C48 91.67%, #20486F 94.44%, #346DA2 97.22%, #3E7DB8 100%);
+  --p-image-02: linear-gradient(in oklab 180deg, #143A5E 0%, #10324F 60%, #0B2640 100%);
+  --p-image-03: linear-gradient(#030B1233);
+  --p-image-04: linear-gradient(in oklab 180deg, #1A4A78 0%, #143C62 60%, #0E2E4C 100%);
+  --p-image-05: linear-gradient(#6DB4F02E);
+  --p-image-06: linear-gradient(#030B12B8);
+
+  /* Type. */
+  --p-family-plex: "IBM Plex Mono", system-ui, sans-serif;
+  --p-family-kode: "Kode Mono", system-ui, sans-serif;
+  --p-font-run-02: 400 12px/16px;
+  --p-font-run-04: 400 15.5px/20px;
+  --p-font-run-05: 400 11px/16px;
+  --p-font-run-08: 600 21px/26px;
+  --p-font-run-09: 600 12px/16px;
+  --p-track-0p12: 0.12em;
+  --p-track-0p14: 0.14em;
+  --p-track-0p168: 0.168em;
+  --p-track-0p2: 0.2em;
+  --p-track-0p29: 0.29em;
+
+  /* Shape. */
+  --p-px-0: 0px;
+  --p-px-1: 1px;
+  --p-px-1p25: 1.25px;
+  --p-px-1p5: 1.5px;
+  --p-px-5: 5px;
+  --p-px-7: 7px;
+  --p-opacity-0p4: 0.4;
+  --p-opacity-0p45: 0.45;
+
+  /* Roles, flat. */
+  --c01-surface: var(--p-ink-950);
+  --c01-key-face: var(--p-chalk-100);
+  --c01-key-face-hover: var(--p-ink-950);
+  --c01-key-face-pressed: var(--p-slate-500);
+  --c01-disabled-face: var(--p-ink-950);
+  --c01-divider: var(--p-slate-500-66);
+  --c01-content: var(--p-chalk-100);
+  --c01-content-muted: var(--p-slate-500);
+  --c01-hero-label: var(--p-ink-950);
+  --c01-key-label: var(--p-ink-950);
+  --c01-key-label-hover: var(--p-chalk-100);
+  --c01-key-label-pressed: var(--p-ink-950);
+  --c01-disabled-label: var(--p-slate-500);
+  --c01-rim-soft: var(--p-chalk-100);
+  --c01-rim-strong: var(--p-chalk-100);
+  --c01-rim-pressed: var(--p-slate-500);
+  --c01-rim-disabled: var(--p-slate-500);
+  --c01-wall-edge: var(--p-clear);
+  --c01-wall-edge-hover: var(--p-clear);
+  --c01-relief-shadow: var(--p-clear);
+  --c01-relief-light: var(--p-clear);
+  --c01-bevel-highlight: var(--p-clear);
+  --c01-edge-glint: var(--p-clear);
+
+  --c01-face-sheen: var(--p-image-none);
+  --c01-wall-depth: var(--p-image-none);
+  --c01-face-film: var(--p-image-none);
+  --c01-wall-depth-hover: var(--p-image-none);
+  --c01-face-film-hover: var(--p-image-none);
+  --c01-face-film-pressed: var(--p-image-none);
+
+  --c01-font-ui: var(--p-family-kode);
+  --c01-type-panel-title: var(--p-font-run-02);
+  --c01-type-caption: var(--p-font-run-02);
+  --c01-type-hero-legend: var(--p-font-run-02);
+  --c01-type-key-legend: var(--p-font-run-02);
+  --c01-track-panel-title: var(--p-track-0p12);
+  --c01-track-caption: var(--p-track-0p12);
+  --c01-track-hero-legend: var(--p-track-0p12);
+  --c01-track-key-legend: var(--p-track-0p12);
+
+  --c01-radius-key: var(--p-px-0);
+  --c01-radius-hero: var(--p-px-0);
+  --c01-line-hair: var(--p-px-1);
+  --c01-line-bezel: var(--p-px-1);
+  --c01-line-key: var(--p-px-1);
+  --c01-fade-disabled: var(--p-opacity-0p4);
+}
+
+[data-skin="cobalt-01"][data-theme="holo"] {
+  --c01-surface: var(--p-ink-1000);
+  --c01-key-face: var(--p-clear);
+  --c01-key-face-hover: var(--p-clear);
+  --c01-key-face-pressed: var(--p-clear);
+  --c01-disabled-face: var(--p-ink-850);
+  --c01-divider: var(--p-slate-800);
+  --c01-content: var(--p-chalk-150);
+  --c01-content-muted: var(--p-slate-400);
+  --c01-hero-label: var(--p-ice-100-ea);
+  --c01-key-label: var(--p-ice-200-e6);
+  --c01-key-label-hover: var(--p-ice-100);
+  --c01-key-label-pressed: var(--p-chalk-150);
+  --c01-disabled-label: var(--p-cobalt-500);
+  --c01-rim-soft: var(--p-cobalt-500-99);
+  --c01-rim-strong: var(--p-cobalt-500-cc);
+  --c01-rim-pressed: var(--p-cobalt-500-59);
+  --c01-rim-disabled: var(--p-cobalt-500-40);
+  --c01-wall-edge: var(--p-cobalt-500-33);
+  --c01-wall-edge-hover: var(--p-cobalt-500-4d);
+  --c01-relief-shadow: var(--p-ink-1000);
+  --c01-relief-light: var(--p-cobalt-500);
+  --c01-bevel-highlight: var(--p-ice-300);
+  --c01-edge-glint: var(--p-ice-150);
+
+  --c01-face-sheen: var(--p-image-01);
+  --c01-wall-depth: var(--p-image-02);
+  --c01-face-film: var(--p-image-03);
+  --c01-wall-depth-hover: var(--p-image-04);
+  --c01-face-film-hover: var(--p-image-05);
+  --c01-face-film-pressed: var(--p-image-06);
+
+  --c01-font-ui: var(--p-family-plex);
+  --c01-type-panel-title: var(--p-font-run-04);
+  --c01-type-caption: var(--p-font-run-05);
+  --c01-type-hero-legend: var(--p-font-run-08);
+  --c01-type-key-legend: var(--p-font-run-09);
+  --c01-track-panel-title: var(--p-track-0p168);
+  --c01-track-caption: var(--p-track-0p14);
+  --c01-track-hero-legend: var(--p-track-0p29);
+  --c01-track-key-legend: var(--p-track-0p2);
+
+  --c01-radius-key: var(--p-px-5);
+  --c01-radius-hero: var(--p-px-7);
+  --c01-line-hair: var(--p-px-1);
+  --c01-line-bezel: var(--p-px-1p5);
+  --c01-line-key: var(--p-px-1p25);
+  --c01-fade-disabled: var(--p-opacity-0p45);
+}
+
+/* What follows is SPEC-01's, kept: motion curves and page-wide behaviours,
+   no colour. */
 [data-skin] {
-  --theme: oklch(var(--theme-l, 0.24) var(--theme-c, 0) var(--theme-h, 0));
-  --key-tone: clamp(0, (var(--theme-l, 0.24) - 0.68) * 1000, 1);
-  --key-ink: oklch(
-    from var(--theme)
-      calc(min(l, 0.62) * (1 - clamp(0, (l - 0.68) * 1000, 1)) + 0.22 * clamp(0, (l - 0.68) * 1000, 1))
-      calc(c * (1 - clamp(0, (l - 0.68) * 1000, 1)) + 0.01 * clamp(0, (l - 0.68) * 1000, 1))
-      h
-  );
-  --key-highlight: color-mix(in oklab, var(--theme) calc(var(--key-tone) * 100%), transparent);
-  --key-cap: oklch(from var(--theme) calc(l - max(0, l - 0.55) * (1 - clamp(0, (l - 0.8) * 1000, 1))) c h);
-  --key-lamp: oklch(from var(--theme) min(l, 0.86) c h);
-  --key-glow: oklch(from var(--theme) max(l, calc(0.95 - 0.23 * clamp(0, c * 20, 1))) c h);
-  --on-accent: oklch(clamp(0.18, (0.8 - var(--theme-l, 0.24)) * 1000, 1) 0 0);
-
   /* Motion, as mechanisms move rather than springs. --ease-detent is for
      anything that snaps to a position, like a lever, a latch, a dial's
      pointer or an indicator: a moment's resistance, then a quick travel

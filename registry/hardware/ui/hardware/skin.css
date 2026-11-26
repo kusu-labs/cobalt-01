@@ -1,6 +1,7 @@
 /* The hardware skin. Everything is scoped to [data-skin="hardware"], so it
    styles only what's inside the <Hardware> root. The order matters: later
    files refine earlier ones. */
+@import "./hardware-key-color.css";
 @import "./tokens.css";
 @import "./layout.css";
 @import "./hardware-textures.css";
