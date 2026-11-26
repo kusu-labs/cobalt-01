@@ -591,6 +591,22 @@
         "width": 672
       },
       "jsxBodySha256": "365340e30c00fa062ba1fc17e2d252f10ac2a51ca2741fcebaa4f3da130e89be"
+    },
+    {
+      "file": "states/button-hero-disabled.jsx",
+      "layerName": "Panel · Button",
+      "nodeId": "5PB-0",
+      "parentArtboard": "Core · States · v1",
+      "width": 720,
+      "height": 400,
+      "parentArtboardId": "4BI-0",
+      "captureDate": "2026-11-26",
+      "containingBlock": {
+        "layerName": "HERO · DISABLED",
+        "nodeId": "5PA-0",
+        "width": 720
+      },
+      "note": "Built by Opus from button-hero-hover.jsx plus the hero lines of get_jsx(5PB-0); Codex was out of quota"
     }
   ]
 }

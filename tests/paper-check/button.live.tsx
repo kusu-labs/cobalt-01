@@ -23,7 +23,7 @@ export function mount(panel: HTMLElement, slot: keyof typeof slots, q: URLSearch
         <Button
           id="live"
           tone={hero ? "primary" : "secondary"}
-          disabled={slot === "disabled"}
+          disabled={slot === "disabled" || q.has("disabled")}
           style={{ position: "absolute", left: drawn.style.left, top: `${top}px` }}
           onClick={() => (window as unknown as { clicks: number }).clicks++}
         >

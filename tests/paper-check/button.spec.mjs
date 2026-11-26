@@ -43,5 +43,6 @@ export default {
     { name: "hero-rest", fixture: v5, slot: "hero" },
     { name: "hero-hover", fixture: "states/button-hero-hover.jsx", slot: "hero", drive: hover },
     { name: "hero-pressed", fixture: "states/button-hero-pressed.jsx", slot: "hero", drive: pressAt("center") },
+    { name: "hero-disabled", fixture: "states/button-hero-disabled.jsx", slot: "hero", params: { disabled: "1" } },
   ],
 }
