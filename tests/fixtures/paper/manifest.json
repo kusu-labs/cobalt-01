@@ -371,7 +371,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+      "jsxBodySha256": "84a3349b7df9d41ca9be2774889d05bc144baa727b0970427d9c8f1eba26d185"
     },
     {
       "file": "states/segmented-press-unselected.jsx",
@@ -382,7 +382,7 @@
       "height": 344,
       "parentArtboardId": "4BI-0",
       "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+      "jsxBodySha256": "cc8705e7dafa634d6ddfa676b44a5375d955b30c900566e87246a8d06869d67e"
     },
     {
       "file": "states/segmented-drag.jsx",
