@@ -31,6 +31,11 @@ export default {
         await page.waitForTimeout(900)
         await next(page).focus()
         await page.keyboard.down(" ")
+        // Holding Space puts the page in keyboard mode, so the code rightly draws
+        // the focus ring too. Paper's pressed state is a pointer press with no ring,
+        // and the ring has its own keyboard-focus states, so it is hidden here,
+        // page-wide because the arrows sit outside #live.
+        await page.addStyleTag({ content: "* { outline: none !important }" })
         return async () => {
           await page.keyboard.up(" ")
         }

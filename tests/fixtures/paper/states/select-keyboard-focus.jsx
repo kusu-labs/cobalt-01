@@ -4,7 +4,7 @@ export default function Panel() {
       <div style={{ borderBottomColor: '#1D2C38', borderBottomStyle: 'solid', borderBottomWidth: '1px', borderRightColor: '#1D2C38', borderRightStyle: 'solid', borderRightWidth: '1px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: 'fit-content', overflow: 'clip', paddingBlock: '20px', paddingInline: '24px', width: '440px' }}>
         <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '20px', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '15.5px', letterSpacing: '0.168em', lineHeight: '20px', whiteSpace: 'pre' }}>
-            keyboard focus · no ring
+            keyboard focus
           </div>
           <div style={{ boxSizing: 'border-box', color: '#9FAAB3', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', letterSpacing: '0.14em', lineHeight: '16px', whiteSpace: 'pre' }}>
             7 OPT
@@ -12,7 +12,7 @@ export default function Panel() {
         </div>
         <div style={{ boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '350px', position: 'relative', width: '100%' }}>
           <div style={{ boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '480px', left: '-124px', position: 'absolute', top: '-49px', width: '640px' }}>
-            <div style={{ backgroundImage: 'linear-gradient(in oklab 90deg, #030B12 0%, #030B1200 20%, #030B1200 80%, #030B12 100%), linear-gradient(in oklab 180deg, #030B12 0%, #06172A 23%, #0A2239 51%, #06172A 79%, #030B12 100%)', boxShadow: '#030B12 4px 7px 12px inset, #030B12B3 6px 9px 26px inset', boxSizing: 'border-box', height: '293.2px', left: '123.33px', position: 'absolute', top: '90.5px', width: '393.53px' }} />
+            <div style={{ backgroundImage: 'linear-gradient(in oklab 90deg, #030B12 0%, #030B1200 20%, #030B1200 80%, #030B12 100%), linear-gradient(in oklab 180deg, #030B12 0%, #06172A 23%, #0A2239 51%, #06172A 79%, #030B12 100%)', boxShadow: '#030B12 4px 7px 12px inset, #030B12B3 6px 9px 26px inset', boxSizing: 'border-box', height: '293.2px', left: '123.33px', outline: '2px solid #E4F1FC', outlineOffset: '3px', position: 'absolute', top: '90.5px', width: '393.53px' }} />
             <div style={{ boxSizing: 'border-box', color: '#F1F1F6', fontFamily: '"IBM Plex Mono", system-ui, sans-serif', fontSize: '11px', left: '124px', letterSpacing: '0.14em', lineHeight: '16px', position: 'absolute', top: '63.2px', whiteSpace: 'pre' }}>
               SAMPLE RATE
             </div>

@@ -62,8 +62,8 @@
       "width": 720,
       "height": 400,
       "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "d48652a88102b51ba34cd051ad6e0f06709464828631541b95eed8a5f035678a"
+      "captureDate": "2026-11-27",
+      "note": "FOCUS key given border-radius 5px and the ring at 3 px, 2026-11-27, in Paper and here"
     },
     {
       "file": "v5/select.jsx",
@@ -139,8 +139,8 @@
       "width": 640,
       "height": 599,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "94e61988251e6d5ef565c63659f5f9496533f610cd8d7806037285074449bfee"
+      "captureDate": "2026-11-27",
+      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/knob-drag.jsx",
@@ -183,8 +183,8 @@
       "width": 720,
       "height": 199,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
+      "captureDate": "2026-11-27",
+      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/slider-drag.jsx",
@@ -227,8 +227,8 @@
       "width": 760,
       "height": 193,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "8d305b2fde1461b73517b9911078404aed3bccb556fb1654a2acc60b3c0ab014"
+      "captureDate": "2026-11-27",
+      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/pagination-press-next.jsx",
@@ -260,8 +260,8 @@
       "width": 760,
       "height": 193,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "da370cf2013c7f72498967e69f32ffd9bef8e3947805c63b365a956be4391646"
+      "captureDate": "2026-11-27",
+      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped; ring drawn by a 381 x 65.25 px frame (the code's page-wheel box) placed just above the well"
     },
     {
       "file": "states/pagination-disabled.jsx",
@@ -315,8 +315,8 @@
       "width": 600,
       "height": 276,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
+      "captureDate": "2026-11-27",
+      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/slide-switch-drag.jsx",
@@ -359,8 +359,8 @@
       "width": 600,
       "height": 344,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+      "captureDate": "2026-11-27",
+      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/segmented-press-selected.jsx",
@@ -436,8 +436,8 @@
       "width": 440,
       "height": 427,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+      "captureDate": "2026-11-27",
+      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/select-pressed.jsx",
@@ -513,8 +513,8 @@
       "width": 320,
       "height": 427,
       "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "1fa5e6e3e8a5b025b55aa41e3894386daf3c6bd383d91ff913afd868cc0ef982"
+      "captureDate": "2026-11-27",
+      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
     },
     {
       "file": "states/switch-drag.jsx",

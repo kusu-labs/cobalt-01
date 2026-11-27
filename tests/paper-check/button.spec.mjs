@@ -21,6 +21,10 @@ const pressAt = (where) => async (page, live) => {
 const spaceHeld = async (page, live) => {
   await live.focus()
   await page.keyboard.down(" ")
+  // Holding Space puts the page in keyboard mode, so the code rightly draws
+  // the focus ring too. Paper's pressed state is a pointer press with no ring,
+  // and the ring has its own keyboard-focus states, so it is hidden here.
+  await page.addStyleTag({ content: "#live, #live * { outline: none !important }" })
   return async () => {
     await page.keyboard.up(" ")
     return { clicks: await page.evaluate(() => window.clicks) }
