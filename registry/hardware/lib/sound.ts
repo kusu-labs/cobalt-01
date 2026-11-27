@@ -1,44 +1,31 @@
-// The kit's interaction sounds, like a mechanical keyboard app: every sound
-// is synthesized with the Web Audio API on the spot, so there are no audio
-// files. Each play varies its pitch and level a little, as no two presses of
-// a real switch sound alike.
+// The kit's interaction sounds: machined steel, with a faint glass tone
+// when a value settles. Every sound is synthesized with the Web Audio API on
+// the spot, so there are no audio files. Each play varies its pitch and level
+// a little, as no two presses of a real part sound alike.
 //
-// - Keys sound in two parts, as a switch does: a thock as the key goes down
-//   (on the press, so nothing lags) and a lighter click as it comes back up
-//   (on the click). A primary key is deeper. Latches are quieter: one soft
-//   catch going down, where the key stays; going up, a light push and a
-//   faint spring as it releases.
-// - Detents, wheel rows and switch positions tick: short and bright.
-// - Anything on a screen (a list row, a screen tab, an LCD) blips like a
-//   piezo instead, since it's electronics rather than mechanics.
-// - Typing in a text field sounds like a keyboard: a switch's click as each
-//   key goes down and a lighter return as it comes up, deeper for the space
-//   bar and heavier for Enter and Backspace; a held key's repeats only tick.
-// - A popup opening (a menu, a list, a calendar, a context menu) flips open
-//   with a soft pop, unless the press that opened it already clicked.
-// - Outcomes chime: copied, done, or an error.
+// Metal is built from three pieces: a burst of filtered noise for the
+// contact, a short falling tone for the body, and a few sine partials at
+// inharmonic ratios for the ring of struck steel.
+//
+// The controls sound by mechanism, in three families:
+// - Keys (a button, a segment, the mute key) sound in two parts: a thock as
+//   the key goes down (on the press, so nothing lags) and a lighter tick as
+//   it comes back up (on the click). A primary key is deeper.
+// - Rotary parts (the knob, the select drum, the page wheel) tick at each
+//   detent: short, bright, with a small ring.
+// - Linear parts (the slider, the slide switch) tick lower and drier.
+// - The switch throws with a snap and a spring; on is brighter than off.
+//
+// The glass tone plays only when a value settles: a key comes up, the switch
+// is thrown, a drag is let go, or 150 ms after the last step from the
+// keyboard or a wheel. Detents during a drag stay pure metal.
 //
 // Sound follows the haptics: `haptic(kind)` plays the matching sound, so
-// every press, tick and drag that buzzes also clicks. It can be muted, and
+// every press, tick and drag that buzzes also sounds. It can be muted, and
 // the choice is remembered.
 import { type Haptic } from "@/registry/hardware/lib/haptics"
 
-type Voice =
-  | "down"
-  | "down-primary"
-  | "up"
-  | "latch-down"
-  | "latch-up"
-  | "tick"
-  | "blip"
-  | "type"
-  | "type-space"
-  | "type-big"
-  | "type-up"
-  | "open"
-  | "success"
-  | "warning"
-  | "error"
+type Voice = "down" | "down-primary" | "up" | "rotary" | "linear" | "throw-on" | "throw-off" | "light"
 
 const storageKey = "cobalt01:sound"
 let enabled = typeof localStorage === "undefined" || localStorage.getItem(storageKey) !== "off"
@@ -54,6 +41,14 @@ function setSoundEnabled(on: boolean) {
     localStorage.setItem(storageKey, on ? "on" : "off")
   } catch {}
   listeners.forEach((listener) => listener(on))
+  // Turned back on, the mute key's own click is the first thing heard: its
+  // press came while sound was still off, and the haptic that follows the
+  // change falls inside the press's 30 ms window.
+  if (on && typeof window !== "undefined") {
+    downKey = null
+    play("up")
+    play("light", 0.03)
+  }
 }
 
 function onSoundChange(listener: (on: boolean) => void) {
@@ -77,7 +72,7 @@ function audio() {
     master = ctx.createGain()
     master.gain.value = 0.55
     master.connect(ctx.destination)
-    // Half a second of white noise, the raw material of every click.
+    // Half a second of white noise, the raw material of every contact.
     noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate)
     const data = noise.getChannelData(0)
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
@@ -99,7 +94,7 @@ function unlock() {
 
 const vary = (amount: number) => 1 + (Math.random() * 2 - 1) * amount
 
-// A burst of filtered noise: the contact of plastic on plastic.
+// A burst of filtered noise: the contact of metal on metal.
 function burst(at: number, { type = "bandpass", freq, q = 1, level, decay }: { type?: BiquadFilterType; freq: number; q?: number; level: number; decay: number }) {
   const c = ctx!
   const source = c.createBufferSource()
@@ -118,12 +113,12 @@ function burst(at: number, { type = "bandpass", freq, q = 1, level, decay }: { t
   source.stop(at + decay + 0.02)
 }
 
-// A tone with a pitch drop and a fast decay: a key's body or a piezo beep.
-function tone(at: number, { type = "sine", freq, to = freq, level, decay, attack = 0.001 }: { type?: OscillatorType; freq: number; to?: number; level: number; decay: number; attack?: number }) {
+// A tone with a pitch drop and a fast decay: a part's body, one partial of
+// a ring, or the glass tone.
+function tone(at: number, { freq, to = freq, level, decay, attack = 0.001 }: { freq: number; to?: number; level: number; decay: number; attack?: number }) {
   const c = ctx!
   const osc = c.createOscillator()
-  osc.type = type
-  const f = freq * vary(0.04)
+  const f = freq * vary(0.03)
   osc.frequency.setValueAtTime(f, at)
   osc.frequency.exponentialRampToValueAtTime(Math.max(20, (to / freq) * f), at + decay)
   const gain = c.createGain()
@@ -135,187 +130,152 @@ function tone(at: number, { type = "sine", freq, to = freq, level, decay, attack
   osc.stop(at + decay + 0.02)
 }
 
+// Struck steel: partials at inharmonic ratios to `freq`, each [ratio,
+// level, decay].
+function ring(at: number, freq: number, parts: [number, number, number][]) {
+  for (const [ratio, level, decay] of parts) tone(at, { freq: freq * ratio, level, decay, attack: 0.0006 })
+}
+
 const voices: Record<Voice, (at: number) => void> = {
-  // A key bottoming out: a click on top of a short, falling body.
+  // A key bottoming out: a contact, a short body and a steel ring.
   down: (at) => {
-    burst(at, { freq: 2600, q: 0.9, level: 0.32, decay: 0.022 })
-    tone(at, { freq: 210, to: 130, level: 0.4, decay: 0.05 })
+    burst(at, { freq: 2300, q: 0.9, level: 0.24, decay: 0.014 })
+    tone(at, { freq: 170, to: 110, level: 0.36, decay: 0.045 })
+    ring(at, 2900, [[1, 0.035, 0.09], [1.35, 0.022, 0.07], [2.21, 0.014, 0.05], [2.95, 0.008, 0.04]])
   },
   // A primary key is bigger and lower.
   "down-primary": (at) => {
-    burst(at, { freq: 2100, q: 0.8, level: 0.36, decay: 0.026 })
-    tone(at, { freq: 165, to: 100, level: 0.55, decay: 0.07 })
+    burst(at, { freq: 1800, q: 0.8, level: 0.28, decay: 0.018 })
+    tone(at, { freq: 135, to: 85, level: 0.5, decay: 0.06 })
+    ring(at, 2200, [[1, 0.035, 0.1], [1.35, 0.022, 0.08], [2.21, 0.014, 0.06], [2.95, 0.008, 0.045]])
   },
-  // The key returning: lighter and higher.
+  // The key returning: a light, high tick.
   up: (at) => {
-    burst(at, { freq: 3900, q: 1.2, level: 0.16, decay: 0.012 })
-    tone(at, { freq: 300, to: 240, level: 0.1, decay: 0.018 })
+    burst(at, { type: "highpass", freq: 4500, level: 0.18, decay: 0.006 })
+    ring(at, 4100, [[1, 0.027, 0.03]])
   },
-  // A latch catching: a soft, low clack with a faint spring behind it.
-  "latch-down": (at) => {
-    burst(at, { freq: 2000, q: 0.8, level: 0.18, decay: 0.018 })
-    tone(at, { freq: 160, to: 110, level: 0.2, decay: 0.045 })
-    burst(at + 0.004, { freq: 1150, q: 14, level: 0.035, decay: 0.05 })
+  // A rotary detent: a tiny bright click with a small ring.
+  rotary: (at) => {
+    burst(at, { type: "highpass", freq: 5200, level: 0.14, decay: 0.003 })
+    ring(at, 3800, [[1, 0.03, 0.04], [1.47, 0.018, 0.03], [2.09, 0.01, 0.02]])
   },
-  // A latch releasing: a light snap and a fainter, brighter ring.
-  "latch-up": (at) => {
-    burst(at, { freq: 3200, q: 1, level: 0.11, decay: 0.012 })
-    burst(at + 0.003, { freq: 1600, q: 12, level: 0.03, decay: 0.04 })
+  // A linear detent: lower and drier than the rotary one.
+  linear: (at) => {
+    burst(at, { freq: 3000, q: 3, level: 0.18, decay: 0.005 })
+    ring(at, 2900, [[1, 0.036, 0.03], [1.52, 0.018, 0.02]])
   },
-  // A detent: a tiny, bright click.
-  tick: (at) => {
-    burst(at, { type: "highpass", freq: 3200, q: 0.7, level: 0.2, decay: 0.006 })
-    tone(at, { freq: 4300, level: 0.035, decay: 0.01 })
+  // The switch thrown on: a snap, a body, a bright ring and a spring.
+  "throw-on": (at) => {
+    burst(at, { type: "highpass", freq: 3800, level: 0.42, decay: 0.005 })
+    tone(at, { freq: 240, to: 160, level: 0.54, decay: 0.03 })
+    ring(at, 3400, [[1, 0.054, 0.12], [1.41, 0.032, 0.09], [2.6, 0.018, 0.06]])
+    burst(at + 0.004, { freq: 1500, q: 35, level: 0.07, decay: 0.1 })
   },
-  // A piezo beep: a soft square tone through a low-pass.
-  blip: (at) => {
-    tone(at, { type: "square", freq: 2350, level: 0.035, decay: 0.045, attack: 0.002 })
+  // Thrown off: the same throw, lower and duller.
+  "throw-off": (at) => {
+    burst(at, { type: "highpass", freq: 3000, level: 0.4, decay: 0.006 })
+    tone(at, { freq: 200, to: 130, level: 0.54, decay: 0.035 })
+    ring(at, 2600, [[1, 0.047, 0.1], [1.41, 0.027, 0.07]])
+    burst(at + 0.004, { freq: 1100, q: 35, level: 0.063, decay: 0.09 })
   },
-  // A keyboard switch: crisper and shorter than a device key.
-  type: (at) => {
-    burst(at, { freq: 3300, q: 1.1, level: 0.22, decay: 0.014 })
-    tone(at, { freq: 260, to: 190, level: 0.18, decay: 0.03 })
-  },
-  // The space bar: a longer, lower clack with a little rattle.
-  "type-space": (at) => {
-    burst(at, { freq: 2200, q: 0.8, level: 0.26, decay: 0.022 })
-    tone(at, { freq: 170, to: 120, level: 0.26, decay: 0.05 })
-    burst(at + 0.006, { freq: 900, q: 6, level: 0.05, decay: 0.03 })
-  },
-  // Enter and Backspace: bigger keys, a heavier thock.
-  "type-big": (at) => {
-    burst(at, { freq: 2600, q: 0.9, level: 0.26, decay: 0.018 })
-    tone(at, { freq: 200, to: 140, level: 0.28, decay: 0.045 })
-  },
-  // A key coming back up.
-  "type-up": (at) => {
-    burst(at, { freq: 4400, q: 1.3, level: 0.08, decay: 0.008 })
-  },
-  // A popup flipping open: a light tap and a short rising note.
-  open: (at) => {
-    burst(at, { freq: 2600, q: 1, level: 0.1, decay: 0.012 })
-    tone(at, { freq: 520, to: 820, level: 0.045, decay: 0.06, attack: 0.003 })
-  },
-  success: (at) => {
-    tone(at, { freq: 1318, level: 0.07, decay: 0.09, attack: 0.004 })
-    tone(at + 0.075, { freq: 1760, level: 0.07, decay: 0.16, attack: 0.004 })
-  },
-  warning: (at) => {
-    tone(at, { type: "triangle", freq: 880, level: 0.08, decay: 0.08 })
-    tone(at + 0.11, { type: "triangle", freq: 880, level: 0.08, decay: 0.08 })
-  },
-  error: (at) => {
-    tone(at, { type: "square", freq: 220, level: 0.04, decay: 0.09 })
-    tone(at + 0.12, { type: "square", freq: 196, level: 0.04, decay: 0.14 })
+  // The glass tone, about 18 dB under a key.
+  light: (at) => {
+    tone(at, { freq: 3136, level: 0.018, decay: 0.2, attack: 0.004 })
+    tone(at, { freq: 3136 * 2.76, level: 0.004, decay: 0.09, attack: 0.004 })
   },
 }
 
-let lastPlayed = 0
+let lastLight = 0
 
-function play(voice: Voice) {
+function play(voice: Voice, delay = 0) {
   if (!enabled || typeof window === "undefined") return
   const c = audio()
   if (!c || !master) return
-  lastPlayed = performance.now()
-  voices[voice](c.currentTime + 0.002)
+  // One settling sounds once: a click that follows a drag's release, or
+  // the page drum still turning after its arrow key came up.
+  if (voice === "light") {
+    const now = performance.now()
+    if (now - lastLight < 300) return
+    lastLight = now
+  }
+  voices[voice](c.currentTime + 0.002 + delay)
 }
 
-// Popups that make a sound as they open: their content parts, marked open
-// by UI SDK with data-open. Hover cards and tooltips open on hover and stay
-// silent.
-const sounding = /-(content|popup|positioner)$/
-const silent = /^(hover-card|tooltip)-/
+// The glass tone after a value settles. Steps taken while a pointer is down
+// settle when it lets go; other steps (keys, wheels, taps) 150 ms after the
+// last one.
+let unsettled = false
+let held = false
+let settleTimer: ReturnType<typeof setTimeout> | undefined
 
-function watchPopups() {
-  // A popup can open two ways: added to the page already marked open, or
-  // marked open in place. Each opening sounds once.
-  const heard = new WeakSet<Element>()
-  const opened = (el: Element) => {
-    const slot = el.getAttribute("data-slot") ?? ""
-    if (!el.hasAttribute("data-open") || !sounding.test(slot) || silent.test(slot) || heard.has(el)) return false
-    heard.add(el)
-    return true
-  }
-  new MutationObserver((records) => {
-    let open = false
-    for (const record of records) {
-      if (record.type === "attributes") {
-        const el = record.target as Element
-        // Closing clears the mark, so the next opening sounds again.
-        if (!el.hasAttribute("data-open")) heard.delete(el)
-        else if (opened(el)) open = true
-      } else {
-        for (const node of record.addedNodes) {
-          if (!(node instanceof Element)) continue
-          if (opened(node)) open = true
-          for (const el of node.querySelectorAll("[data-open][data-slot]")) if (opened(el)) open = true
-        }
-      }
-    }
-    // The press that opened it may have clicked already.
-    if (open && performance.now() - lastPlayed >= 150) play("open")
-  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-open"] })
+function stepped() {
+  unsettled = true
+  clearTimeout(settleTimer)
+  if (!held) settleTimer = setTimeout(settle, 150)
+}
+
+function settle() {
+  clearTimeout(settleTimer)
+  if (!unsettled) return
+  unsettled = false
+  play("light")
 }
 
 // Where the interaction is happening: the pressed element, or the focused
-// one for the keyboard. Selections on a screen blip instead of ticking.
-const screen = '[data-kit="lcd"]'
+// one for the keyboard.
 let pointerTarget: Element | null = null
 let pointerAt = 0
 // The key whose down-stroke already sounded, so its click plays the
 // up-stroke rather than a second thock.
 let downKey: Element | null = null
 
-const keyLike = '[data-kit="button"], [data-kit="sound-key"]'
+const keyLike = '[data-kit="button"], [data-kit="segment"], [data-kit="sound-key"]'
+const rotary = '[data-kit="knob"], [data-kit="wheel-frame"], [data-kit="page-wheel-row"]'
+const linear = '[data-kit="slider"], [data-kit="slide-switch-frame"]'
 
 function context() {
   return performance.now() - pointerAt < 1500 ? pointerTarget : document.activeElement
 }
 
+// A key coming up, or pressed from the keyboard (no down-stroke yet).
+function keyUp(key: Element, kind: "down" | "down-primary") {
+  if (key === downKey) {
+    downKey = null
+    play("up")
+  } else play(kind)
+  play("light", 0.03)
+}
+
 // The sound for a haptic, as `haptic()` plays it.
 function soundFor(kind: Haptic) {
   const el = context()
-  switch (kind) {
-    case "selection":
-      return play(el?.closest(screen) ? "blip" : "tick")
-    case "light":
-    case "medium":
-    case "heavy": {
-      const key = el?.closest(keyLike)
-      if (key && key === downKey) {
-        downKey = null
-        return play("up")
-      }
-      return play(kind === "light" ? "down" : "down-primary")
-    }
-    case "rigid":
-    case "soft": {
-      const key = el?.closest(keyLike)
-      if (key && key === downKey) {
-        downKey = null
-        // Latching, the press already caught and the key stays down, so
-        // there's nothing more; releasing, its spring lets go now.
-        return kind === "rigid" ? undefined : play("latch-up")
-      }
-      return play(kind === "rigid" ? "latch-down" : "latch-up")
-    }
-    default:
-      return play(kind)
+  // The switch: its haptic comes before it moves, so it shows the old side.
+  const toggle = el?.closest('[data-kit="switch"]')
+  if (toggle) {
+    const wasOn = toggle.getAttribute("aria-checked") === "true" || toggle.hasAttribute("data-checked")
+    play(wasOn ? "throw-off" : "throw-on")
+    play("light", 0.03)
+    return
   }
+  if (kind !== "selection") {
+    const key = el?.closest(keyLike)
+    const voice = kind === "light" ? "down" : "down-primary"
+    return key ? keyUp(key, voice) : play(voice)
+  }
+  // Steps sound by mechanism. The page wheel's arrow keys sit inside its
+  // row, so the drum turning after a press ticks as a wheel.
+  if (el?.closest(rotary)) return play("rotary"), stepped()
+  if (el?.closest(linear)) return play("linear"), stepped()
+  const key = el?.closest(keyLike)
+  if (!key) return play("rotary"), stepped()
+  // A segment chosen by its click, or the mute key turned on: the key
+  // comes up.
+  if (!held) return keyUp(key, "down")
+  // Dragged across the segments, each one the key lands on goes down; the
+  // press's own choice already sounded on the press.
+  if (performance.now() - pointerAt > 60) play("down"), stepped()
 }
 
-// Text fields that sound like a keyboard as you type in them.
-const typing = 'textarea, [contenteditable="true"], input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="password"], input[type="number"]'
-
-function keyVoice(key: string): Voice | null {
-  if (key === " ") return "type-space"
-  if (key === "Enter" || key === "Backspace" || key === "Delete" || key === "Tab") return "type-big"
-  // Printable keys, and the virtual keyboards that report none.
-  if (key.length === 1 || key === "Unidentified" || key === "Process") return "type"
-  return null
-}
-
-// The down-stroke, on the press itself.
 function installSound() {
   for (const type of ["pointerdown", "pointerup", "touchend", "keydown", "click"])
     document.addEventListener(type, unlock, { capture: true, passive: true })
@@ -324,48 +284,46 @@ function installSound() {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && ctx && ctx.state !== "running") ctx.resume().catch(() => {})
   })
-  watchPopups()
+  // A key press is judged by the focused control, a wheel scroll by the
+  // one under the pointer.
+  document.addEventListener("keydown", () => void (pointerAt = 0), true)
   document.addEventListener(
-    "keydown",
+    "wheel",
     (event) => {
-      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return
-      if (!(event.target as Element | null)?.closest?.(typing)) return
-      const voice = keyVoice(event.key)
-      if (!voice) return
-      // A held key auto-repeating ticks softly instead of clacking.
-      play(event.repeat ? "tick" : voice)
+      pointerTarget = event.target as Element
+      pointerAt = performance.now()
     },
-    true,
+    { capture: true, passive: true },
   )
-  document.addEventListener(
-    "keyup",
-    (event) => {
-      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return
-      if (!(event.target as Element | null)?.closest?.(typing)) return
-      if (keyVoice(event.key)) play("type-up")
-    },
-    true,
-  )
+  // The down-stroke, on the press itself.
   document.addEventListener(
     "pointerdown",
     (event) => {
       pointerTarget = event.target as Element
       pointerAt = performance.now()
       if (event.button !== 0) return
+      held = true
       const key = (event.target as Element | null)?.closest?.(keyLike)
       if (!key || key.matches(':disabled, [aria-disabled="true"], [data-disabled]')) return
       downKey = key
-      const latch = key.matches('[data-kit="check"], [data-kit="checkbox"]') || key.querySelector('[data-kit="checkbox"]')
-      if (latch) {
-        const box = key.matches('[data-kit="checkbox"]') ? key : key.querySelector('[data-kit="checkbox"]')
-        // Going down catches; coming up, the press is just a light push.
-        play(box?.hasAttribute("data-checked") ? "up" : "latch-down")
-      } else {
-        play(key.matches('[data-tone="primary"]') ? "down-primary" : "down")
-      }
+      play(key.matches('[data-tone="primary"]') ? "down-primary" : "down")
     },
     true,
   )
+  // Letting go settles whatever the drag moved.
+  const release = () => {
+    if (!held) return
+    held = false
+    // A key held to repeat, or dragged across the segments, gets no click
+    // afterwards, so it comes up here.
+    if (unsettled && downKey) {
+      downKey = null
+      play("up")
+    }
+    settle()
+  }
+  document.addEventListener("pointerup", release, true)
+  document.addEventListener("pointercancel", release, true)
 }
 
 export { installSound, onSoundChange, setSoundEnabled, soundEnabled, soundFor }

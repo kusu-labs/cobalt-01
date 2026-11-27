@@ -16,22 +16,19 @@
 // Presses map to taps by weight: a key is `light`, a primary key `medium`, a
 // latch going down `rigid` and coming up `soft`. Anything that steps through
 // values, like a detent, a wheel row or a switch position, is `selection`.
-// Outcomes are `success`, `warning` and `error`. Weight shows only where the
-// Vibration API plays durations; on iOS every tap is the switch's one tick.
+// Weight shows only where the Vibration API plays durations; on iOS every
+// tap is the switch's one tick.
 import { soundFor } from "@/registry/hardware/lib/sound"
 
-type Haptic = "selection" | "light" | "medium" | "heavy" | "soft" | "rigid" | "success" | "warning" | "error"
+type Haptic = "selection" | "light" | "medium" | "heavy" | "soft" | "rigid"
 
-const patterns: Record<Haptic, number | number[]> = {
+const patterns: Record<Haptic, number> = {
   selection: 8,
   light: 12,
   rigid: 14,
   soft: 18,
   medium: 22,
   heavy: 36,
-  success: [14, 70, 22],
-  warning: [24, 90, 24],
-  error: [28, 60, 28, 60, 28],
 }
 
 const canVibrate = () => typeof navigator !== "undefined" && typeof navigator.vibrate === "function"
