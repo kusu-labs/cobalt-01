@@ -1,612 +1,612 @@
 {
-  "fileName": "HUD Kit · Core",
-  "fileId": "01M7ER6M19ZD0DSQ3YSXZD1CQR",
-  "pageId": "p-1-0",
-  "contentHash": {
-    "tokens": "b491fea8"
+ "fileName": "HUD Kit · Core",
+ "fileId": "01M7ER6M19ZD0DSQ3YSXZD1CQR",
+ "pageId": "p-1-0",
+ "contentHash": {
+  "tokens": "b491fea8"
+ },
+ "jsxOptions": {
+  "format": "inline-styles",
+  "includeNodeIds": false
+ },
+ "stateComparison": {
+  "appliesTo": "states/*.jsx",
+  "captionSelector": ":scope > :first-child > :first-child > :first-child",
+  "captionVisibility": "hidden",
+  "frameBoxShadow": "none",
+  "usage": "For pixel comparisons only: hide the left heading on both renders without reflow. Suppress only the sheet frame's inset on the reference. Keep panel borders, right-hand readouts and footers. Raw exports retain embedded annotations."
+ },
+ "tokenExports": [
+  {
+   "file": "tokens.css",
+   "sha256": "1d566cce053b0b2a12aefbbb341acb9e6613130315d9d34b8d26c84abb887aed"
   },
-  "jsxOptions": {
-    "format": "inline-styles",
-    "includeNodeIds": false
+  {
+   "file": "tokens.json",
+   "sha256": "282ca8ac0583c2310cd5c28ebbc069ab260b0a6a8313211e9682bbcb8f332334"
+  }
+ ],
+ "fixtures": [
+  {
+   "file": "v5/knob.jsx",
+   "layerName": "Panel · Knob",
+   "nodeId": "47C-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 640,
+   "height": 599,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "0395637833ee9d263e9991cb524f1b0fea42d3482a6fe76586e319973d3bcb1f"
   },
-  "stateComparison": {
-    "appliesTo": "states/*.jsx",
-    "captionSelector": ":scope > :first-child > :first-child > :first-child",
-    "captionVisibility": "hidden",
-    "frameBoxShadow": "none",
-    "usage": "For pixel comparisons only: hide the left heading on both renders without reflow. Suppress only the sheet frame's inset on the reference. Keep panel borders, right-hand readouts and footers. Raw exports retain embedded annotations."
+  {
+   "file": "v5/slider.jsx",
+   "layerName": "Panel · Slider",
+   "nodeId": "45X-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 720,
+   "height": 199,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "containingBlock": {
+    "layerName": "Slider and button",
+    "nodeId": "44U-0",
+    "width": 720
+   },
+   "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
   },
-  "tokenExports": [
-    {
-      "file": "tokens.css",
-      "sha256": "1d566cce053b0b2a12aefbbb341acb9e6613130315d9d34b8d26c84abb887aed"
-    },
-    {
-      "file": "tokens.json",
-      "sha256": "282ca8ac0583c2310cd5c28ebbc069ab260b0a6a8313211e9682bbcb8f332334"
-    }
-  ],
-  "fixtures": [
-    {
-      "file": "v5/knob.jsx",
-      "layerName": "Panel · Knob",
-      "nodeId": "47C-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 640,
-      "height": 599,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "0395637833ee9d263e9991cb524f1b0fea42d3482a6fe76586e319973d3bcb1f"
-    },
-    {
-      "file": "v5/slider.jsx",
-      "layerName": "Panel · Slider",
-      "nodeId": "45X-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 720,
-      "height": 199,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "containingBlock": {
-        "layerName": "Slider and button",
-        "nodeId": "44U-0",
-        "width": 720
-      },
-      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "v5/button.jsx",
-      "layerName": "Panel · Button",
-      "nodeId": "44V-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 720,
-      "height": 400,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-27",
-      "note": "FOCUS key given border-radius 5px and the ring at 3 px, 2026-11-27, in Paper and here"
-    },
-    {
-      "file": "v5/select.jsx",
-      "layerName": "Panel · Select",
-      "nodeId": "446-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
-    },
-    {
-      "file": "v5/switch.jsx",
-      "layerName": "Panel · Switch",
-      "nodeId": "43Q-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "8fb0706f1a048fb3f5c2c62290c822300a3d49d3e5b4939078cbd8b059467ee5"
-    },
-    {
-      "file": "v5/pagination.jsx",
-      "layerName": "Panel · Pagination",
-      "nodeId": "42V-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "7580b6b1baeec9d5b2f286e62006ffe7650778711b39be895b5516304e45e06b"
-    },
-    {
-      "file": "v5/slide-switch.jsx",
-      "layerName": "Panel · Slide switch",
-      "nodeId": "41P-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 600,
-      "height": 276,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "v5/segmented.jsx",
-      "layerName": "Panel · Segmented",
-      "nodeId": "413-0",
-      "parentArtboard": "Core · Holo pilot · v5 · 3D",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "410-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/knob-hover.jsx",
-      "layerName": "HOVER / SPEED",
-      "nodeId": "4BQ-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 640,
-      "height": 599,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "d0caafe82da431a1092619846cbb992b2fb0389ff9d11a08640025c8e5323ebd"
-    },
-    {
-      "file": "states/knob-keyboard-focus.jsx",
-      "layerName": "KEYBOARD FOCUS / SPEED",
-      "nodeId": "4BR-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 640,
-      "height": 599,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/knob-drag.jsx",
-      "layerName": "DRAG / SPEED",
-      "nodeId": "4F6-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 640,
-      "height": 599,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "372ec200c966965a9be8a3a6b92afcb9273e8b64e7d91ec5ef069b8650b442e8"
-    },
-    {
-      "file": "states/knob-disabled.jsx",
-      "layerName": "DISABLED / SPEED",
-      "nodeId": "4F7-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 640,
-      "height": 599,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "04ce110413e72ebe660295f97cbee09a525789d4b53d545f19934e979966492a"
-    },
-    {
-      "file": "states/slider-hover.jsx",
-      "layerName": "HOVER",
-      "nodeId": "4IY-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 199,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/slider-keyboard-focus.jsx",
-      "layerName": "KEYBOARD FOCUS",
-      "nodeId": "4IZ-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 199,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/slider-drag.jsx",
-      "layerName": "DRAG",
-      "nodeId": "4LY-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 199,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "64d48e51da1834c6bde85d4f3c65b6501ebd6fbd2c5548f9d539e931ef9aa26f"
-    },
-    {
-      "file": "states/slider-disabled.jsx",
-      "layerName": "DISABLED",
-      "nodeId": "4LZ-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 199,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/pagination-hover-next.jsx",
-      "layerName": "HOVER / NEXT",
-      "nodeId": "4P1-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "75a9658e654abca56db5dd309e5ff12388940745d4d64f267ed52cec318cb66e"
-    },
-    {
-      "file": "states/pagination-keyboard-focus-next.jsx",
-      "layerName": "KEYBOARD FOCUS / NEXT",
-      "nodeId": "4P2-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/pagination-press-next.jsx",
-      "layerName": "PRESS / NEXT",
-      "nodeId": "4RB-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "23dc4d59855938702e6d08406b125b76c6efa0e5e4f667b4f03fb14f27152be9"
-    },
-    {
-      "file": "states/pagination-drag-wheel.jsx",
-      "layerName": "DRAG / WHEEL",
-      "nodeId": "4RC-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Incoming page 24 added in Paper and here 2026-11-26 (fade 0.126 at slot 4.58), so numbers fade in as they fade out; rulers moved from 128.7 to 128.304 px (one tick per page, 0.42 of a page)"
-    },
-    {
-      "file": "states/pagination-keyboard-focus-wheel.jsx",
-      "layerName": "KEYBOARD FOCUS / WHEEL",
-      "nodeId": "4TL-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped; ring drawn by a 381 x 65.25 px frame (the code's page-wheel box) placed just above the well"
-    },
-    {
-      "file": "states/pagination-disabled.jsx",
-      "layerName": "DISABLED",
-      "nodeId": "4TM-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "3a69baf2308d42db3fa9c93693a0a661927e079cc0de989c104f818b4adedf1f"
-    },
-    {
-      "file": "states/pagination-first-page.jsx",
-      "layerName": "FIRST PAGE",
-      "nodeId": "4VV-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "ea6d030ebdf6854a937076b894d3a4ebac6934277080509f7e7e5b0fc910db49"
-    },
-    {
-      "file": "states/pagination-last-page.jsx",
-      "layerName": "LAST PAGE",
-      "nodeId": "4VW-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 760,
-      "height": 193,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "88a180dec2fe7603d45ed06d5c00d1bb5bb988c6804b33be99f7bc7d84f50ad9"
-    },
-    {
-      "file": "states/slide-switch-hover.jsx",
-      "layerName": "HOVER / QUALITY",
-      "nodeId": "4Y8-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 276,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/slide-switch-keyboard-focus.jsx",
-      "layerName": "KEYBOARD FOCUS / QUALITY",
-      "nodeId": "4Y9-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 276,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/slide-switch-drag.jsx",
-      "layerName": "DRAG / QUALITY",
-      "nodeId": "50M-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 276,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/slide-switch-disabled.jsx",
-      "layerName": "DISABLED / QUALITY",
-      "nodeId": "50N-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 276,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/segmented-hover.jsx",
-      "layerName": "HOVER",
-      "nodeId": "533-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/segmented-keyboard-focus.jsx",
-      "layerName": "KEYBOARD FOCUS",
-      "nodeId": "534-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/segmented-press-selected.jsx",
-      "layerName": "PRESS / SELECTED",
-      "nodeId": "54F-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/segmented-press-unselected.jsx",
-      "layerName": "PRESS / UNSELECTED",
-      "nodeId": "54G-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/segmented-drag.jsx",
-      "layerName": "DRAG",
-      "nodeId": "55R-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/segmented-disabled.jsx",
-      "layerName": "DISABLED",
-      "nodeId": "55S-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 600,
-      "height": 344,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
-    },
-    {
-      "file": "states/select-rest.jsx",
-      "layerName": "REST",
-      "nodeId": "578-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
-    },
-    {
-      "file": "states/select-hover.jsx",
-      "layerName": "HOVER",
-      "nodeId": "579-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
-    },
-    {
-      "file": "states/select-keyboard-focus.jsx",
-      "layerName": "KEYBOARD FOCUS",
-      "nodeId": "58O-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/select-pressed.jsx",
-      "layerName": "PRESSED",
-      "nodeId": "58P-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
-    },
-    {
-      "file": "states/select-drag-mid-turn.jsx",
-      "layerName": "DRAG / MID-TURN",
-      "nodeId": "5A4-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
-    },
-    {
-      "file": "states/select-disabled.jsx",
-      "layerName": "DISABLED",
-      "nodeId": "5A5-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 440,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
-    },
-    {
-      "file": "states/switch-rest-on.jsx",
-      "layerName": "REST / ON",
-      "nodeId": "5BN-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "4d1684b4ee298f1956c9f1c646f0df5a24902e9000b7b0b61b5116269953eb2a"
-    },
-    {
-      "file": "states/switch-rest-off.jsx",
-      "layerName": "REST / OFF",
-      "nodeId": "5BO-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "c50909deb91ad1f49e0f50bfcce6dd48ed359cba0240d64b99af668259ea666a"
-    },
-    {
-      "file": "states/switch-hover.jsx",
-      "layerName": "HOVER",
-      "nodeId": "5CN-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "9b224d164b4ae908f41e84995f1a793dbba0052c7f3d42476aec1ac5a785a570"
-    },
-    {
-      "file": "states/switch-keyboard-focus.jsx",
-      "layerName": "KEYBOARD FOCUS",
-      "nodeId": "5CO-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-27",
-      "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
-    },
-    {
-      "file": "states/switch-drag.jsx",
-      "layerName": "DRAG",
-      "nodeId": "5DN-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "96fd5c265574788af3b47becfc6eef1484c994d6c639a364450dbb47536a0acb"
-    },
-    {
-      "file": "states/switch-disabled.jsx",
-      "layerName": "DISABLED",
-      "nodeId": "5DO-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 320,
-      "height": 427,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "9226d4949c42228bde73ee3b9fede61515e44608e39622b1776a9f3d9500388d"
-    },
-    {
-      "file": "states/button-hero-hover.jsx",
-      "layerName": "Panel · Button",
-      "nodeId": "5M8-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 400,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "bc7e690547295c9b97e6dd2b38461636f04fed958b009280d2b9c42d6b65cf58"
-    },
-    {
-      "file": "states/button-hero-pressed.jsx",
-      "layerName": "Panel · Button",
-      "nodeId": "5NA-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 400,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "jsxBodySha256": "eac04bb401e36b8d988d99618bb085228ad74f06fde2f5dc0883eb9db1338799"
-    },
-    {
-      "file": "states/mute-key-on.jsx",
-      "layerName": "Header",
-      "nodeId": "5OH-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 672,
-      "height": 48,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "containingBlock": {
-        "layerName": "SOUND ON",
-        "nodeId": "5OG-0",
-        "width": 672
-      },
-      "jsxBodySha256": "718670b9ae3c42f14170d6c4f608f62b911c6432d5694a4360f20a6f514bd717"
-    },
-    {
-      "file": "states/mute-key-off.jsx",
-      "layerName": "Header",
-      "nodeId": "5OU-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 672,
-      "height": 48,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "containingBlock": {
-        "layerName": "SOUND OFF",
-        "nodeId": "5OT-0",
-        "width": 672
-      },
-      "jsxBodySha256": "365340e30c00fa062ba1fc17e2d252f10ac2a51ca2741fcebaa4f3da130e89be"
-    },
-    {
-      "file": "states/button-hero-disabled.jsx",
-      "layerName": "Panel · Button",
-      "nodeId": "5PB-0",
-      "parentArtboard": "Core · States · v1",
-      "width": 720,
-      "height": 400,
-      "parentArtboardId": "4BI-0",
-      "captureDate": "2026-11-26",
-      "containingBlock": {
-        "layerName": "HERO · DISABLED",
-        "nodeId": "5PA-0",
-        "width": 720
-      },
-      "note": "Built by Opus from button-hero-hover.jsx plus the hero lines of get_jsx(5PB-0); Codex was out of quota"
-    }
-  ]
+  {
+   "file": "v5/button.jsx",
+   "layerName": "Panel · Button",
+   "nodeId": "44V-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 720,
+   "height": 400,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-27",
+   "note": "FOCUS key given border-radius 5px and the ring at 3 px, 2026-11-27, in Paper and here"
+  },
+  {
+   "file": "v5/select.jsx",
+   "layerName": "Panel · Select",
+   "nodeId": "446-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+  },
+  {
+   "file": "v5/switch.jsx",
+   "layerName": "Panel · Switch",
+   "nodeId": "43Q-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "8fb0706f1a048fb3f5c2c62290c822300a3d49d3e5b4939078cbd8b059467ee5"
+  },
+  {
+   "file": "v5/pagination.jsx",
+   "layerName": "Panel · Pagination",
+   "nodeId": "42V-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "7580b6b1baeec9d5b2f286e62006ffe7650778711b39be895b5516304e45e06b"
+  },
+  {
+   "file": "v5/slide-switch.jsx",
+   "layerName": "Panel · Slide switch",
+   "nodeId": "41P-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 600,
+   "height": 276,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "v5/segmented.jsx",
+   "layerName": "Panel · Segmented",
+   "nodeId": "413-0",
+   "parentArtboard": "Core · Holo pilot · v5 · 3D",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "410-0",
+   "captureDate": "2026-11-26",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/knob-hover.jsx",
+   "layerName": "HOVER / SPEED",
+   "nodeId": "4BQ-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 640,
+   "height": 599,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "d0caafe82da431a1092619846cbb992b2fb0389ff9d11a08640025c8e5323ebd"
+  },
+  {
+   "file": "states/knob-keyboard-focus.jsx",
+   "layerName": "KEYBOARD FOCUS / SPEED",
+   "nodeId": "4BR-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 640,
+   "height": 599,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/knob-drag.jsx",
+   "layerName": "DRAG / SPEED",
+   "nodeId": "4F6-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 640,
+   "height": 599,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "372ec200c966965a9be8a3a6b92afcb9273e8b64e7d91ec5ef069b8650b442e8"
+  },
+  {
+   "file": "states/knob-disabled.jsx",
+   "layerName": "DISABLED / SPEED",
+   "nodeId": "4F7-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 640,
+   "height": 599,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "04ce110413e72ebe660295f97cbee09a525789d4b53d545f19934e979966492a"
+  },
+  {
+   "file": "states/slider-hover.jsx",
+   "layerName": "HOVER",
+   "nodeId": "4IY-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 199,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/slider-keyboard-focus.jsx",
+   "layerName": "KEYBOARD FOCUS",
+   "nodeId": "4IZ-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 199,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/slider-drag.jsx",
+   "layerName": "DRAG",
+   "nodeId": "4LY-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 199,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "64d48e51da1834c6bde85d4f3c65b6501ebd6fbd2c5548f9d539e931ef9aa26f"
+  },
+  {
+   "file": "states/slider-disabled.jsx",
+   "layerName": "DISABLED",
+   "nodeId": "4LZ-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 199,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Thumb left 406.4 set to 406.36 (value 67 exactly) in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/pagination-hover-next.jsx",
+   "layerName": "HOVER / NEXT",
+   "nodeId": "4P1-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "75a9658e654abca56db5dd309e5ff12388940745d4d64f267ed52cec318cb66e"
+  },
+  {
+   "file": "states/pagination-keyboard-focus-next.jsx",
+   "layerName": "KEYBOARD FOCUS / NEXT",
+   "nodeId": "4P2-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/pagination-press-next.jsx",
+   "layerName": "PRESS / NEXT",
+   "nodeId": "4RB-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "23dc4d59855938702e6d08406b125b76c6efa0e5e4f667b4f03fb14f27152be9"
+  },
+  {
+   "file": "states/pagination-drag-wheel.jsx",
+   "layerName": "DRAG / WHEEL",
+   "nodeId": "4RC-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Incoming page 24 added in Paper and here 2026-11-26 (fade 0.126 at slot 4.58), so numbers fade in as they fade out; rulers moved from 128.7 to 128.304 px (one tick per page, 0.42 of a page)"
+  },
+  {
+   "file": "states/pagination-keyboard-focus-wheel.jsx",
+   "layerName": "KEYBOARD FOCUS / WHEEL",
+   "nodeId": "4TL-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped; ring drawn by a 381 x 65.25 px frame (the code's page-wheel box) placed just above the well"
+  },
+  {
+   "file": "states/pagination-disabled.jsx",
+   "layerName": "DISABLED",
+   "nodeId": "4TM-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "3a69baf2308d42db3fa9c93693a0a661927e079cc0de989c104f818b4adedf1f"
+  },
+  {
+   "file": "states/pagination-first-page.jsx",
+   "layerName": "FIRST PAGE",
+   "nodeId": "4VV-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "ea6d030ebdf6854a937076b894d3a4ebac6934277080509f7e7e5b0fc910db49"
+  },
+  {
+   "file": "states/pagination-last-page.jsx",
+   "layerName": "LAST PAGE",
+   "nodeId": "4VW-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 760,
+   "height": 193,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "88a180dec2fe7603d45ed06d5c00d1bb5bb988c6804b33be99f7bc7d84f50ad9"
+  },
+  {
+   "file": "states/slide-switch-hover.jsx",
+   "layerName": "HOVER / QUALITY",
+   "nodeId": "4Y8-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 276,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/slide-switch-keyboard-focus.jsx",
+   "layerName": "KEYBOARD FOCUS / QUALITY",
+   "nodeId": "4Y9-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 276,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/slide-switch-drag.jsx",
+   "layerName": "DRAG / QUALITY",
+   "nodeId": "50M-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 276,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/slide-switch-disabled.jsx",
+   "layerName": "DISABLED / QUALITY",
+   "nodeId": "50N-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 276,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "QUALITY LO and HI stops moved right 0.4 px to an even 102.4 px pitch, in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/segmented-hover.jsx",
+   "layerName": "HOVER",
+   "nodeId": "533-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/segmented-keyboard-focus.jsx",
+   "layerName": "KEYBOARD FOCUS",
+   "nodeId": "534-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/segmented-press-selected.jsx",
+   "layerName": "PRESS / SELECTED",
+   "nodeId": "54F-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/segmented-press-unselected.jsx",
+   "layerName": "PRESS / UNSELECTED",
+   "nodeId": "54G-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/segmented-drag.jsx",
+   "layerName": "DRAG",
+   "nodeId": "55R-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/segmented-disabled.jsx",
+   "layerName": "DISABLED",
+   "nodeId": "55S-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 600,
+   "height": 344,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "LEDs and labels 2-4 moved to an even 130 px pitch (0.2 to 0.5 px), in Paper and here, 2026-11-26"
+  },
+  {
+   "file": "states/select-rest.jsx",
+   "layerName": "REST",
+   "nodeId": "578-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+  },
+  {
+   "file": "states/select-hover.jsx",
+   "layerName": "HOVER",
+   "nodeId": "579-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+  },
+  {
+   "file": "states/select-keyboard-focus.jsx",
+   "layerName": "KEYBOARD FOCUS",
+   "nodeId": "58O-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles. Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/select-pressed.jsx",
+   "layerName": "PRESSED",
+   "nodeId": "58P-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+  },
+  {
+   "file": "states/select-drag-mid-turn.jsx",
+   "layerName": "DRAG / MID-TURN",
+   "nodeId": "5A4-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+  },
+  {
+   "file": "states/select-disabled.jsx",
+   "layerName": "DISABLED",
+   "nodeId": "5A5-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 440,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "note": "Label left offsets redrawn in Paper and patched here 2026-11-26 (docs/references/select-drum.md in the project); verified in Paper by computed styles"
+  },
+  {
+   "file": "states/switch-rest-on.jsx",
+   "layerName": "REST / ON",
+   "nodeId": "5BN-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "4d1684b4ee298f1956c9f1c646f0df5a24902e9000b7b0b61b5116269953eb2a"
+  },
+  {
+   "file": "states/switch-rest-off.jsx",
+   "layerName": "REST / OFF",
+   "nodeId": "5BO-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "c50909deb91ad1f49e0f50bfcce6dd48ed359cba0240d64b99af668259ea666a"
+  },
+  {
+   "file": "states/switch-hover.jsx",
+   "layerName": "HOVER",
+   "nodeId": "5CN-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "9b224d164b4ae908f41e84995f1a793dbba0052c7f3d42476aec1ac5a785a570"
+  },
+  {
+   "file": "states/switch-keyboard-focus.jsx",
+   "layerName": "KEYBOARD FOCUS",
+   "nodeId": "5CO-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "Keyboard focus ring added 2026-11-27 in Paper and here: 2 px solid #E4F1FC (ice-100), SPEC-01's offset; caption 'no ring' dropped"
+  },
+  {
+   "file": "states/switch-drag.jsx",
+   "layerName": "DRAG",
+   "nodeId": "5DN-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "96fd5c265574788af3b47becfc6eef1484c994d6c639a364450dbb47536a0acb"
+  },
+  {
+   "file": "states/switch-disabled.jsx",
+   "layerName": "DISABLED",
+   "nodeId": "5DO-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 320,
+   "height": 427,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "jsxBodySha256": "9226d4949c42228bde73ee3b9fede61515e44608e39622b1776a9f3d9500388d"
+  },
+  {
+   "file": "states/button-hero-hover.jsx",
+   "layerName": "Panel · Button",
+   "nodeId": "5M8-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 400,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "FOCUS key given border-radius 5px and the 2 px #E4F1FC ring at 3 px, 2026-11-27, in Paper and here"
+  },
+  {
+   "file": "states/button-hero-pressed.jsx",
+   "layerName": "Panel · Button",
+   "nodeId": "5NA-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 400,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "note": "FOCUS key given border-radius 5px and the 2 px #E4F1FC ring at 3 px, 2026-11-27, in Paper and here"
+  },
+  {
+   "file": "states/mute-key-on.jsx",
+   "layerName": "Header",
+   "nodeId": "5OH-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 672,
+   "height": 48,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "containingBlock": {
+    "layerName": "SOUND ON",
+    "nodeId": "5OG-0",
+    "width": 672
+   },
+   "jsxBodySha256": "718670b9ae3c42f14170d6c4f608f62b911c6432d5694a4360f20a6f514bd717"
+  },
+  {
+   "file": "states/mute-key-off.jsx",
+   "layerName": "Header",
+   "nodeId": "5OU-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 672,
+   "height": 48,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-26",
+   "containingBlock": {
+    "layerName": "SOUND OFF",
+    "nodeId": "5OT-0",
+    "width": 672
+   },
+   "jsxBodySha256": "365340e30c00fa062ba1fc17e2d252f10ac2a51ca2741fcebaa4f3da130e89be"
+  },
+  {
+   "file": "states/button-hero-disabled.jsx",
+   "layerName": "Panel · Button",
+   "nodeId": "5PB-0",
+   "parentArtboard": "Core · States · v1",
+   "width": 720,
+   "height": 400,
+   "parentArtboardId": "4BI-0",
+   "captureDate": "2026-11-27",
+   "containingBlock": {
+    "layerName": "HERO · DISABLED",
+    "nodeId": "5PA-0",
+    "width": 720
+   },
+   "note": "Built by Opus from button-hero-hover.jsx plus the hero lines of get_jsx(5PB-0); Codex was out of quota. FOCUS key given border-radius 5px and the 2 px #E4F1FC ring at 3 px, 2026-11-27, in Paper and here"
+  }
+ ]
 }
