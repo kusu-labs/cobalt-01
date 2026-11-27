@@ -9,3 +9,4 @@ __pycache__
 # Built by `pnpm registry:build` (scripts/registry.mjs)
 public/r
 tests/paper-check/out
+.env*
