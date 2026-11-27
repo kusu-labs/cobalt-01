@@ -126,3 +126,10 @@
   outline: 2px solid var(--c01-accent);
   outline-offset: 1px;
 }
+
+/* Compact phone geometry (`Core · Holo pilot · phone · v1`, 2x2 grid of 168 px dials). */
+@media (max-width: 767px) {
+  [data-skin="cobalt-01"] [data-kit="knob"] {
+    width: 168px;
+  }
+}

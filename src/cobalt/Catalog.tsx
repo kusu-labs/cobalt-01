@@ -64,8 +64,20 @@ function Panel({
 }
 
 // Places a control at Paper's coordinates inside a panel's field.
-const At = ({ left, top, children }: { left: number; top: number; children: React.ReactNode }) => (
-  <div data-at="" style={{ left, top }}>
+const At = ({
+  left,
+  top,
+  place,
+  index,
+  children,
+}: {
+  left: number
+  top: number
+  place?: string
+  index?: number
+  children: React.ReactNode
+}) => (
+  <div data-at="" data-place={place} data-index={index} style={{ left, top }}>
     {children}
   </div>
 )
@@ -140,14 +152,14 @@ function Catalog() {
             </div>
           </Panel>
           <Panel kind="button" title="B-04 BUTTON" meta="RDY" field={{ height: 340, box: { left: 7, top: -80, width: 640, height: 480 } }}>
-            <At left={180} top={111.25}>
+            <At left={180} top={111.25} place="button-hero">
               <Button tone="primary">EXECUTE</Button>
             </At>
             {states.map((state, i) => (
               <React.Fragment key={state}>
                 {/* Specimens of each state, for people to look at: named for
                     their state, and hidden from agents, which use the hero. */}
-                <At left={[44, 160.45, 276.9, 393.35, 509.8][i]} top={287.9}>
+                <At left={[44, 160.45, 276.9, 393.35, 509.8][i]} top={287.9} place="button-specimen" index={i}>
                   <Button
                     aria-label={`EXECUTE, ${state.toLowerCase()} state`}
                     data-agent-hidden=""
@@ -165,7 +177,7 @@ function Catalog() {
                     EXECUTE
                   </Button>
                 </At>
-                <span data-key-state="" style={{ left: 44.8 + i * 116.45 }}>
+                <span data-key-state="" data-index={i} style={{ left: 44.8 + i * 116.45 }}>
                   {state}
                 </span>
               </React.Fragment>
@@ -178,36 +190,36 @@ function Catalog() {
         <div data-column="760">
           <div data-row="">
             <Panel kind="select" title="B-08 SELECT" meta={`${rates.length} OPT`} foot={[`SEL ${rate} kHz`, "DRUM"]} field={{ height: 350, box: { left: -124, top: -49, width: 640, height: 480 } }}>
-              <At left={123.33} top={63.2}>
+              <At left={123.33} top={63.2} place="select-drum">
                 <Select label="SAMPLE RATE" options={rates} value={rate} onValueChange={setRate} />
               </At>
             </Panel>
             <Panel kind="switch" title="B-10 SWITCH" meta={power ? "ON" : "OFF"} foot={[`SEL ${power ? "ON" : "OFF"}`, "TOGGLE"]} field={{ height: 350, box: { left: -184, top: -42, width: 640, height: 480 } }}>
-              <At left={176} top={145}>
+              <At left={176} top={145} place="switch-power">
                 <Switch label="POWER" checked={power} onCheckedChange={setPower} />
               </At>
             </Panel>
           </div>
           <Panel kind="pagination" title="B-03 PAGINATION" meta={`PG ${page}`} foot={[`SEL PG ${page}`, "WHEEL"]} field={{ height: 117, box: { left: 36, top: -119, width: 640, height: 360 } }}>
-            <At left={62} top={145}>
+            <At left={62} top={145} place="pagination-wheel">
               <PageWheel pageCount={24} page={page} onPageChange={setPage} />
             </At>
           </Panel>
         </div>
         <div data-column="600">
           <Panel kind="slide-switch" title="B-06 SLIDE SWITCH" field={{ height: 215, box: { left: -55, top: -114, width: 640, height: 427 } }}>
-            <At left={68} top={134.4}>
+            <At left={68} top={134.4} place="slide-output">
               <SlideSwitch label="OUTPUT" options={["MAIN", "CUE", "BOTH"]} defaultValue="CUE" orientation="vertical" side="start" />
             </At>
-            <At left={180.4} top={177.2}>
+            <At left={180.4} top={177.2} place="slide-quality">
               <SlideSwitch label="QUALITY" options={["LO", "MID", "HI"]} defaultValue="MID" />
             </At>
-            <At left={491.2} top={134.4}>
+            <At left={491.2} top={134.4} place="slide-input">
               <SlideSwitch label="INPUT" options={["LINE", "MIC", "USB"]} defaultValue="LINE" orientation="vertical" side="end" />
             </At>
           </Panel>
           <Panel kind="segmented" title="B-07 SEGMENTED" field={{ height: 284, box: { left: -24, top: -115, width: 600, height: 480 } }}>
-            <At left={45} top={141}>
+            <At left={45} top={141} place="segmented-pattern">
               <Segmented label="PATTERN" options={["1", "2", "3", "4"]} defaultValue="1" />
             </At>
           </Panel>

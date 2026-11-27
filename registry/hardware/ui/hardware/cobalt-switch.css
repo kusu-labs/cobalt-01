@@ -35,6 +35,8 @@
   outline: none;
   cursor: pointer;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 
   &:is(:focus-visible, :has(:focus-visible)) > [data-kit="switch-capsule"] {
     outline: 2px solid var(--c01-accent);
@@ -141,5 +143,12 @@
   /* Dragged, the thumb follows the pointer from the off position. */
   &[data-dragging] > [data-kit="switch-thumb"] {
     left: calc(73px + var(--switch-drag-x, 0px));
+  }
+}
+
+@media (max-width: 767px) {
+  [data-skin="cobalt-01"] [data-kit="switch-row"] > [data-kit="label"] {
+    left: 0;
+    width: 100%;
   }
 }

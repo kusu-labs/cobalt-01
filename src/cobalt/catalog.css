@@ -3,6 +3,8 @@
 
 html {
   background: var(--c01-surface);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
@@ -218,6 +220,9 @@ body {
   background: none;
   outline: none;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 
   &:focus-visible {
     outline: 2px solid var(--c01-accent);
@@ -268,6 +273,307 @@ body {
       fill: none;
       stroke: var(--c01-key-label);
       stroke-width: 1.4;
+    }
+  }
+}
+
+/* Intermediate screens (768–1439 px): stack the full-size panels in one
+   centered column so tablets and narrow windows never scroll sideways. */
+@media (max-width: 1439px) and (min-width: 768px) {
+  [data-catalog] {
+    width: 100%;
+    max-width: 840px;
+  }
+
+  [data-bank],
+  [data-row] {
+    flex-direction: column;
+    border-bottom: 0;
+  }
+
+  [data-column="720"],
+  [data-column="760"],
+  [data-column="600"] {
+    width: 100%;
+  }
+
+  [data-panel] {
+    width: 100%;
+    border-right: 0;
+    border-bottom: var(--c01-line-hair) solid var(--c01-divider);
+  }
+
+  [data-panel="knob"] {
+    min-height: 0;
+    gap: 28px;
+  }
+
+  [data-panel="button"],
+  [data-panel="select"],
+  [data-panel="switch"],
+  [data-panel="pagination"],
+  [data-panel="slide-switch"],
+  [data-panel="segmented"] {
+    & [data-panel-field] {
+      justify-content: center;
+    }
+
+    & [data-panel-box] {
+      left: 50% !important;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Phone layout (<= 767 px): Paper's `Core · Holo pilot · phone · v1`
+   (390 × 2,720 px, node 5QD-0), centered on wider phones and clipped cleanly
+   on narrower ones with zero horizontal scroll. */
+@media (max-width: 767px) {
+  [data-catalog] {
+    width: min(390px, 100%);
+    overflow-x: clip;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+
+  [data-bank],
+  [data-row],
+  [data-column] {
+    display: contents;
+  }
+
+  [data-site-head] {
+    position: relative;
+    display: block;
+    width: 390px;
+    height: 84px;
+    padding: 0;
+    border-bottom: 0;
+    margin-left: calc((100% - 390px) / 2);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: 0;
+      width: 354px;
+      height: 1px;
+      background: var(--c01-divider);
+    }
+
+    & h1 {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+    }
+
+    & [data-site-head-end] {
+      display: contents;
+
+      & > span {
+        position: absolute;
+        left: 18px;
+        top: 43px;
+      }
+    }
+
+    & [data-kit="sound-key"] {
+      position: absolute;
+      left: 332px;
+      top: 23.5px;
+
+      /* Expand the 36 × 31 px key to a 44 × 44 px touch target without changing its look. */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -6.5px -4px;
+      }
+    }
+  }
+
+  [data-panel] {
+    position: relative;
+    display: block;
+    width: 390px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    margin-left: calc((100% - 390px) / 2);
+    overflow: clip;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: 0;
+      width: 354px;
+      height: 1px;
+      background: var(--c01-divider);
+    }
+
+    & [data-panel-head] {
+      position: absolute;
+      left: 18px;
+      top: 20px;
+      width: 354px;
+      height: 20px;
+    }
+
+    & [data-panel-foot] {
+      position: absolute;
+      left: 18px;
+      bottom: 20px;
+      width: 354px;
+      height: 16px;
+      align-items: center;
+    }
+
+    & [data-panel-field] {
+      position: static;
+      display: block;
+      height: auto !important;
+    }
+
+    & [data-panel-box] {
+      position: static;
+      display: block;
+      width: auto !important;
+      height: auto !important;
+      left: auto !important;
+      top: auto !important;
+    }
+  }
+
+  [data-panel="knob"] {
+    height: 548px;
+
+    & [data-knobs] {
+      position: absolute;
+      left: 18px;
+      top: 54px;
+      display: grid;
+      grid-template-columns: 168px 168px;
+      column-gap: 18px;
+      row-gap: 14px;
+      width: 354px;
+    }
+  }
+
+  [data-panel="slider"] {
+    height: 166px;
+
+    & [data-slider-body] {
+      position: absolute;
+      left: 17px;
+      top: 51px;
+      width: 356px;
+      align-items: flex-start;
+      gap: 0;
+    }
+  }
+
+  [data-panel="button"] {
+    height: 414px;
+
+    & [data-place="button-hero"] {
+      left: 46.05px !important;
+      top: 63px !important;
+    }
+    & [data-place="button-specimen"][data-index="0"] {
+      left: 20px !important;
+      top: 191px !important;
+    }
+    & [data-place="button-specimen"][data-index="1"] {
+      left: 142.9px !important;
+      top: 191px !important;
+    }
+    & [data-place="button-specimen"][data-index="2"] {
+      left: 265.8px !important;
+      top: 191px !important;
+    }
+    & [data-place="button-specimen"][data-index="3"] {
+      left: 81.45px !important;
+      top: 296px !important;
+    }
+    & [data-place="button-specimen"][data-index="4"] {
+      left: 204.35px !important;
+      top: 296px !important;
+    }
+    & [data-key-state][data-index="0"] {
+      left: 20.6px !important;
+      top: 264px;
+    }
+    & [data-key-state][data-index="1"] {
+      left: 143.5px !important;
+      top: 264px;
+    }
+    & [data-key-state][data-index="2"] {
+      left: 266.4px !important;
+      top: 264px;
+    }
+    & [data-key-state][data-index="3"] {
+      left: 82.05px !important;
+      top: 369px;
+    }
+    & [data-key-state][data-index="4"] {
+      left: 204.95px !important;
+      top: 369px;
+    }
+  }
+
+  [data-panel="select"] {
+    height: 431px;
+
+    & [data-place="select-drum"] {
+      left: 20px !important;
+      top: 56.2px !important;
+    }
+  }
+
+  [data-panel="switch"] {
+    height: 248px;
+
+    & [data-place="switch-power"] {
+      left: 53.25px !important;
+      top: 62px !important;
+    }
+  }
+
+  [data-panel="pagination"] {
+    height: 176px;
+
+    & [data-place="pagination-wheel"] {
+      left: 20px !important;
+      top: 63.6px !important;
+    }
+  }
+
+  [data-panel="slide-switch"] {
+    height: 388px;
+
+    & [data-place="slide-output"] {
+      left: 54px !important;
+      top: 62px !important;
+    }
+    & [data-place="slide-input"] {
+      left: 228px !important;
+      top: 62px !important;
+    }
+    & [data-place="slide-quality"] {
+      left: 42px !important;
+      top: 264px !important;
+
+      & [data-kit="slide-switch-frame"][data-orientation="horizontal"] > [data-kit="label"] {
+        left: 12px;
+      }
+    }
+  }
+
+  [data-panel="segmented"] {
+    height: 265px;
+
+    & [data-place="segmented-pattern"] {
+      left: 20px !important;
+      top: 59px !important;
     }
   }
 }

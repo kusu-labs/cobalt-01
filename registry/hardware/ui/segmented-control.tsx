@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useCompact } from "@/registry/hardware/lib/compact"
 import { haptic } from "@/registry/hardware/lib/haptics"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control"
@@ -9,11 +10,13 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 // and it snaps into place on release. A press without movement is left to
 // the position's own click (SPEC-01's segmented control).
 //
-// Geometry is Paper's (COBALT-01's B-07): positions 130 px apart; the key
-// rests 0.4 px into each. cobalt-segmented.css places the still parts.
-const pitch = 130
-const keyInset = 0.4
-const keyHalf = 118.5 / 2
+// Desktop geometry is Paper's `Core · Holo pilot · v5 · 3D` (130 px pitch);
+// compact geometry is `Core · Holo pilot · phone · v1` (89.8 px pitch, 76 px
+// key with 6.15 px clearance before the first divider).
+const geometry = {
+  desktop: { pitch: 130, keyInset: 0.4, keyHalf: 118.5 / 2, dividerFirst: 125 },
+  compact: { pitch: 89.8, keyInset: 2.3, keyHalf: 76 / 2, dividerFirst: 84.45 },
+} as const
 
 const px = (n: number) => `${Number(n.toFixed(3))}px`
 
@@ -24,6 +27,7 @@ function Segmented({
   defaultValue,
   onValueChange,
   disabled,
+  compact: compactProp,
 }: {
   label: string
   options: string[]
@@ -31,7 +35,10 @@ function Segmented({
   defaultValue?: string
   onValueChange?: (value: string) => void
   disabled?: boolean
+  compact?: boolean
 }) {
+  const compact = useCompact(compactProp)
+  const g = compact ? geometry.compact : geometry.desktop
   const [stored, setStored] = React.useState(defaultValue ?? options[0] ?? "")
   const value = controlled ?? stored
   const index = Math.max(0, options.indexOf(value))
@@ -52,16 +59,17 @@ function Segmented({
   const follow = (root: HTMLElement, clientX: number) => {
     const x = clientX - root.getBoundingClientRect().left
     const last = options.length - 1
-    setDrag(Math.min(last, Math.max(0, (x - keyInset - keyHalf) / pitch)))
-    select(options[Math.min(last, Math.max(0, Math.floor(x / pitch)))])
+    setDrag(Math.min(last, Math.max(0, (x - g.keyInset - g.keyHalf) / g.pitch)))
+    select(options[Math.min(last, Math.max(0, Math.floor(x / g.pitch)))])
   }
 
   return (
     <Field
       data-kit="field"
+      data-compact={compact || undefined}
       disabled={disabled}
       // Paper draws four positions; each more or fewer changes the track by one pitch.
-      style={{ "--extra": px((options.length - 4) * pitch) } as React.CSSProperties}
+      style={{ "--extra": px((options.length - 4) * g.pitch) } as React.CSSProperties}
     >
       <FieldLabel data-kit="label">{label}</FieldLabel>
       <SegmentedControl
@@ -104,13 +112,13 @@ function Segmented({
             data-kit="segmented-slot"
             data-pressed={(pressed === i && drag === null && i !== index) || undefined}
             aria-hidden
-            style={{ left: px(keyInset + i * pitch) }}
+            style={{ left: px(g.keyInset + i * g.pitch) }}
           />
         ))}
         {options.slice(1).map((option, i) => (
-          <i key={option} data-kit="segmented-divider" aria-hidden style={{ left: px(125 + i * pitch) }} />
+          <i key={option} data-kit="segmented-divider" aria-hidden style={{ left: px(g.dividerFirst + i * g.pitch) }} />
         ))}
-        <SegmentedControlIndicator data-kit="segmented-indicator" style={{ left: px(keyInset + (drag ?? index) * pitch) }}>
+        <SegmentedControlIndicator data-kit="segmented-indicator" style={{ left: px(g.keyInset + (drag ?? index) * g.pitch) }}>
           <i />
           <i />
           <i />
@@ -120,7 +128,7 @@ function Segmented({
             key={option}
             value={option}
             data-kit="segment"
-            style={{ left: px(i * pitch) }}
+            style={{ left: px(i * g.pitch) }}
             onPointerDown={(event) => event.button === 0 && !disabled && setPressed(i)}
             onPointerLeave={() => setPressed(null)}
           >

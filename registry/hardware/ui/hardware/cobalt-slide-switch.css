@@ -128,12 +128,18 @@
     letter-spacing: var(--c01-track-caption);
     white-space: pre;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
 
     &[data-checked] {
       color: var(--c01-content);
       font: var(--c01-type-caption-selected) var(--c01-font-ui);
     }
-    &:hover:not([data-checked], [data-disabled]) {
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & > [data-kit="slide-switch-stop"]:hover:not([data-checked], [data-disabled]) {
       color: var(--c01-content);
     }
   }

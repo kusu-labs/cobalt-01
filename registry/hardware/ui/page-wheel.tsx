@@ -1,6 +1,7 @@
 import * as React from "react"
 import { bindRepeat } from "@ui-sdk/core"
 import { Pagination, PaginationNext, PaginationPrevious } from "@ui-sdk/react/pagination"
+import { useCompact } from "@/registry/hardware/lib/compact"
 import { haptic } from "@/registry/hardware/lib/haptics"
 
 // The step parts mark an end with aria-disabled and keep it focusable; these
@@ -50,17 +51,15 @@ function useHoldToStep(key: React.RefObject<HTMLElement | null>, step: React.Ref
   }, [key, step])
 }
 
-// One page is 46 px of drag along the drum (SPEC-01's spacing).
-const spacing = 46
+// One page is 46 px of drag along the desktop drum, 36 px on compact phones.
+const desktopSpacing = 46
+const compactSpacing = 36
 
-// COBALT-01's B-03, drawn in Paper: the numbers lie flat in nine slots,
-// four either side of the current page, each with its own place, size,
-// tracking and fade; while the drum turns, each number blends between two
-// slots, taking the weight and tracking of the nearer one. One more slot
-// each side, at fade 0, is where numbers leave. Places are the left of a
-// 60 px box, from the wheel's left minus 68 px (see cobalt-pagination.css).
+// COBALT-01's B-03, drawn in Paper: desktop (`Core · Holo pilot · v5 · 3D`)
+// shows nine slots in a 381 px window; compact (`Core · Holo pilot · phone ·
+// v1`) shows seven slots in a 238 px window so both arrows stay 44 px wide.
 type Slot = { left: number; size: number; track: number; fade: number }
-const slots: Record<number, Slot> = {
+const desktopSlots: Record<number, Slot> = {
   [-5]: { left: 11.2, size: 16, track: -0.12, fade: 0 },
   [-4]: { left: 48.2, size: 16, track: -0.12, fade: 0.3 },
   [-3]: { left: 89.25, size: 18, track: -0.1, fade: 0.5 },
@@ -73,15 +72,28 @@ const slots: Record<number, Slot> = {
   [4]: { left: 407.8, size: 16, track: -0.12, fade: 0.3 },
   [5]: { left: 444.8, size: 16, track: -0.12, fade: 0 },
 }
+const compactSlots: Record<number, Slot> = {
+  [-4]: { left: 24, size: 18, track: -0.1, fade: 0 },
+  [-3]: { left: 54, size: 18, track: -0.1, fade: 0.3 },
+  [-2]: { left: 86, size: 19.5, track: -0.06, fade: 0.85 },
+  [-1]: { left: 120, size: 22, track: -0.06, fade: 1 },
+  [0]: { left: 159, size: 27, track: -0.04, fade: 1 },
+  [1]: { left: 198, size: 22, track: -0.06, fade: 1 },
+  [2]: { left: 232, size: 19.5, track: -0.06, fade: 0.85 },
+  [3]: { left: 264, size: 18, track: -0.1, fade: 0.3 },
+  [4]: { left: 294, size: 18, track: -0.1, fade: 0 },
+}
 const round = (n: number, places: number) => Number((n + Math.sign(n) * 1e-6).toFixed(places))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
-function numberAt(d: number) {
-  if (d <= -5 || d >= 5) return null
+function numberAt(d: number, compact: boolean) {
+  const limit = compact ? 4 : 5
+  const table = compact ? compactSlots : desktopSlots
+  if (d <= -limit || d >= limit) return null
   const from = Math.floor(d)
   const t = d - from
-  const a = slots[from]
-  const b = slots[from + 1]
-  const near = slots[Math.round(d)]
+  const a = table[from]
+  const b = table[from + 1]
+  const near = table[Math.round(d)]
   return {
     left: round(mix(a.left, b.left, t), 3),
     size: round(mix(a.size, b.size, t), 3),
@@ -93,7 +105,8 @@ function numberAt(d: number) {
 
 // The cog rulers along the drum's edges: Paper's ticks, which slide one
 // tick per page as the drum turns, so every page rests on the same picture.
-const rulerPath = "M2.71 0V4.6M6.75 0V4.6M10.79 0V4.6M14.83 0V4.6M18.86 0V4.6M22.90 0V4.6M26.94 0V4.6M30.98 0V4.6M35.02 0V4.6M39.06 0V4.6M43.10 0V4.6M47.14 0V4.6M51.18 0V4.6M55.22 0V4.6M59.25 0V4.6M63.29 0V4.6M67.33 0V4.6M71.37 0V4.6M75.41 0V4.6M79.45 0V4.6M83.49 0V4.6M87.53 0V4.6M91.57 0V4.6M95.60 0V4.6M99.64 0V4.6M103.68 0V4.6M107.72 0V4.6M111.76 0V4.6M115.80 0V4.6M119.84 0V4.6M123.88 0V4.6M127.92 0V4.6M131.96 0V4.6M135.99 0V4.6M140.03 0V4.6M144.07 0V4.6M148.11 0V4.6M152.15 0V4.6M156.19 0V4.6M160.23 0V4.6M164.27 0V4.6M168.31 0V4.6M172.35 0V4.6M176.38 0V4.6M180.42 0V4.6M184.46 0V4.6M188.50 0V4.6M192.54 0V4.6M196.58 0V4.6M200.62 0V4.6M204.66 0V4.6M208.70 0V4.6M212.74 0V4.6M216.77 0V4.6M220.81 0V4.6M224.85 0V4.6M228.89 0V4.6M232.93 0V4.6M236.97 0V4.6M241.01 0V4.6M245.05 0V4.6M249.09 0V4.6M253.12 0V4.6M257.16 0V4.6M261.20 0V4.6M265.24 0V4.6M269.28 0V4.6M273.32 0V4.6M277.36 0V4.6M281.40 0V4.6M285.44 0V4.6M289.48 0V4.6M293.51 0V4.6M297.55 0V4.6M301.59 0V4.6M305.63 0V4.6M309.67 0V4.6M313.71 0V4.6M317.75 0V4.6M321.79 0V4.6M325.83 0V4.6M329.87 0V4.6M333.90 0V4.6M337.94 0V4.6M341.98 0V4.6M346.02 0V4.6M350.06 0V4.6M354.10 0V4.6M358.14 0V4.6M362.18 0V4.6M366.22 0V4.6M370.26 0V4.6M374.29 0V4.6M378.33 0V4.6"
+const desktopRulerPath = "M2.71 0V4.6M6.75 0V4.6M10.79 0V4.6M14.83 0V4.6M18.86 0V4.6M22.90 0V4.6M26.94 0V4.6M30.98 0V4.6M35.02 0V4.6M39.06 0V4.6M43.10 0V4.6M47.14 0V4.6M51.18 0V4.6M55.22 0V4.6M59.25 0V4.6M63.29 0V4.6M67.33 0V4.6M71.37 0V4.6M75.41 0V4.6M79.45 0V4.6M83.49 0V4.6M87.53 0V4.6M91.57 0V4.6M95.60 0V4.6M99.64 0V4.6M103.68 0V4.6M107.72 0V4.6M111.76 0V4.6M115.80 0V4.6M119.84 0V4.6M123.88 0V4.6M127.92 0V4.6M131.96 0V4.6M135.99 0V4.6M140.03 0V4.6M144.07 0V4.6M148.11 0V4.6M152.15 0V4.6M156.19 0V4.6M160.23 0V4.6M164.27 0V4.6M168.31 0V4.6M172.35 0V4.6M176.38 0V4.6M180.42 0V4.6M184.46 0V4.6M188.50 0V4.6M192.54 0V4.6M196.58 0V4.6M200.62 0V4.6M204.66 0V4.6M208.70 0V4.6M212.74 0V4.6M216.77 0V4.6M220.81 0V4.6M224.85 0V4.6M228.89 0V4.6M232.93 0V4.6M236.97 0V4.6M241.01 0V4.6M245.05 0V4.6M249.09 0V4.6M253.12 0V4.6M257.16 0V4.6M261.20 0V4.6M265.24 0V4.6M269.28 0V4.6M273.32 0V4.6M277.36 0V4.6M281.40 0V4.6M285.44 0V4.6M289.48 0V4.6M293.51 0V4.6M297.55 0V4.6M301.59 0V4.6M305.63 0V4.6M309.67 0V4.6M313.71 0V4.6M317.75 0V4.6M321.79 0V4.6M325.83 0V4.6M329.87 0V4.6M333.90 0V4.6M337.94 0V4.6M341.98 0V4.6M346.02 0V4.6M350.06 0V4.6M354.10 0V4.6M358.14 0V4.6M362.18 0V4.6M366.22 0V4.6M370.26 0V4.6M374.29 0V4.6M378.33 0V4.6"
+const compactRulerPath = Array.from({ length: 59 }, (_, i) => `M${(119 + (i - 29) * 4.04).toFixed(2)} 0V4.6`).join("")
 const tickPitch = 4.0389
 const rulerShift = (turned: number) => {
   const shift = turned * tickPitch
@@ -153,6 +166,7 @@ function PageWheel({
   onPageChange,
   label = "Page",
   disabled,
+  compact: compactProp,
 }: {
   pageCount: number
   page?: number
@@ -160,7 +174,11 @@ function PageWheel({
   onPageChange?: (page: number) => void
   label?: string
   disabled?: boolean
+  compact?: boolean
 }) {
+  const compact = useCompact(compactProp)
+  const compactRef = React.useRef(compact)
+  compactRef.current = compact
   const [stored, setStored] = React.useState(defaultPage)
   const page = controlled ?? stored
   const [center, setCenter] = React.useState(page)
@@ -194,11 +212,12 @@ function PageWheel({
     const el = wheel.current
     if (!el) return
     const { pos } = motion.current
+    const isCompact = compactRef.current
     for (const ruler of el.querySelectorAll<SVGSVGElement>('[data-kit="page-wheel-teeth"]')) {
       ruler.style.left = `${round(rulerShift(firstPage.current - pos), 3)}px`
     }
     for (const span of el.parentElement!.querySelectorAll<HTMLElement>("[data-n]")) {
-      const n = numberAt(Number(span.dataset.n) - pos)
+      const n = numberAt(Number(span.dataset.n) - pos, isCompact)
       if (!n) {
         span.hidden = true
         continue
@@ -282,7 +301,8 @@ function PageWheel({
       if (!delta) return
       event.preventDefault()
       const m = motion.current
-      m.target = give(m.target + delta / spacing / 1.5)
+      const stepSpacing = compactRef.current ? compactSpacing : desktopSpacing
+      m.target = give(m.target + delta / stepSpacing / 1.5)
       run()
       clearTimeout(settle.current)
       settle.current = window.setTimeout(() => {
@@ -303,9 +323,19 @@ function PageWheel({
   const first = Math.max(1, center - 5)
   const last = Math.min(pageCount, center + 5)
   const numbers = Array.from({ length: last - first + 1 }, (_, i) => first + i)
+  const rulerWidth = compact ? 238 : 381
+  const rulerPath = compact ? compactRulerPath : desktopRulerPath
+  const dragSpacing = compact ? compactSpacing : desktopSpacing
 
   return (
-    <Pagination data-kit="page-wheel-row" aria-label={label} page={page} pageCount={pageCount} onPageChange={(next: number) => goTo(next)}>
+    <Pagination
+      data-kit="page-wheel-row"
+      data-compact={compact || undefined}
+      aria-label={label}
+      page={page}
+      pageCount={pageCount}
+      onPageChange={(next: number) => goTo(next)}
+    >
       <PaginationPrevious ref={keyRef(previousKey)} data-kit="button" data-arrow="prev" aria-label="Previous page" {...nativeDisabled(disabled || page <= 1)}>
         <Chevron side="prev" />
       </PaginationPrevious>
@@ -348,7 +378,7 @@ function PageWheel({
           if (!d.moved && Math.abs(dx) < 3) return
           if (!d.moved) event.currentTarget.dataset.dragging = ""
           d.moved = true
-          const target = give(d.target - dx / spacing)
+          const target = give(d.target - dx / dragSpacing)
           d.samples = [...d.samples.slice(-4), [performance.now(), target]]
           aim(target)
         }}
@@ -359,7 +389,7 @@ function PageWheel({
           if (!d) return
           if (!d.moved) {
             const box = event.currentTarget.getBoundingClientRect()
-            goTo(Math.round(motion.current.target + (event.clientX - box.left - box.width / 2) / spacing))
+            goTo(Math.round(motion.current.target + (event.clientX - box.left - box.width / 2) / dragSpacing))
             return
           }
           // A flick carries on in the direction it was going, by how fast.
@@ -376,12 +406,12 @@ function PageWheel({
         <span data-kit="page-wheel-well" aria-hidden />
         {/* In Paper's order: the top ruler, both marks, then the bottom ruler
             over the lower mark. */}
-        <svg data-kit="page-wheel-teeth" data-edge="top" width="381" height="5" viewBox="0 0 381 4.6" aria-hidden>
+        <svg data-kit="page-wheel-teeth" data-edge="top" width={rulerWidth} height="5" viewBox={`0 0 ${rulerWidth} 4.6`} aria-hidden>
           <path d={rulerPath} />
         </svg>
         <i data-kit="page-wheel-mark" data-edge="top" aria-hidden />
         <i data-kit="page-wheel-mark" data-edge="bottom" aria-hidden />
-        <svg data-kit="page-wheel-teeth" data-edge="bottom" width="381" height="5" viewBox="0 0 381 4.6" aria-hidden>
+        <svg data-kit="page-wheel-teeth" data-edge="bottom" width={rulerWidth} height="5" viewBox={`0 0 ${rulerWidth} 4.6`} aria-hidden>
           <path d={rulerPath} />
         </svg>
       </div>

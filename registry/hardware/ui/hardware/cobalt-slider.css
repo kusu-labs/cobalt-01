@@ -118,3 +118,24 @@
   outline: 2px solid var(--c01-accent);
   outline-offset: 3px;
 }
+
+/* Compact phone geometry (`Core · Holo pilot · phone · v1`, 356 px box, 316 px rail). */
+[data-skin="cobalt-01"] [data-kit="field"][data-compact]:has(> [data-kit="slider"]),
+[data-skin="cobalt-01"] [data-kit="slider"][data-compact] {
+  width: 356px;
+}
+[data-skin="cobalt-01"] [data-kit="slider"][data-compact] [data-kit="slider-recess"],
+[data-skin="cobalt-01"] [data-kit="slider"][data-compact] [data-kit="slider-track"] {
+  width: 316px;
+}
+
+@media (max-width: 767px) {
+  [data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="slider"]),
+  [data-skin="cobalt-01"] [data-kit="slider"] {
+    width: 356px;
+  }
+  [data-skin="cobalt-01"] [data-kit="slider-control"] > [data-kit="slider-recess"],
+  [data-skin="cobalt-01"] [data-kit="slider-track"] {
+    width: 316px;
+  }
+}

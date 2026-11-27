@@ -69,6 +69,11 @@
           "target": "@ui/hardware/tokens.css"
         },
         {
+          "path": "registry/hardware/lib/compact.ts",
+          "type": "registry:lib",
+          "target": "@lib/compact.ts"
+        },
+        {
           "path": "registry/hardware/lib/haptics.ts",
           "type": "registry:lib",
           "target": "@lib/haptics.ts"

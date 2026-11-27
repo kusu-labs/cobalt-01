@@ -41,6 +41,9 @@
     var(--c01-fx-cast-small);
   outline: none;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 
   &:focus-visible {
     outline: 2px solid var(--c01-accent);
@@ -180,6 +183,93 @@
       color: var(--c01-content);
       font-weight: 600;
       text-shadow: rgb(from var(--c01-relief-light) r g b / calc(alpha * 153 / 255)) 0px 0px 8px;
+    }
+  }
+}
+
+/* Compact phone geometry (`Core · Holo pilot · phone · v1`, 350 px row, 238 px wheel, 44 px arrows). */
+[data-skin="cobalt-01"] [data-kit="page-wheel-row"][data-compact] {
+  width: 350px;
+
+  & [data-kit="button"][data-arrow] {
+    top: 10.5px;
+    width: 44px;
+    height: 44px;
+
+    &[data-arrow="prev"] {
+      left: 0;
+    }
+    &[data-arrow="next"] {
+      left: 306px;
+    }
+    &:active:not(:disabled) {
+      top: 12.5px;
+    }
+  }
+
+  & [data-kit="page-wheel"] {
+    left: 56px;
+    width: 238px;
+
+    & > [data-kit="page-wheel-well"],
+    & > [data-kit="page-wheel-teeth"] {
+      width: 238px;
+    }
+
+    & > [data-kit="page-wheel-mark"] {
+      left: 117.9px;
+    }
+  }
+
+  & [data-kit="page-wheel-drum"] {
+    width: 350px;
+
+    & > [data-kit="page-wheel-number"] {
+      width: 32px;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  [data-skin="cobalt-01"] [data-kit="page-wheel-row"] {
+    width: 350px;
+
+    & [data-kit="button"][data-arrow] {
+      top: 10.5px;
+      width: 44px;
+      height: 44px;
+
+      &[data-arrow="prev"] {
+        left: 0;
+      }
+      &[data-arrow="next"] {
+        left: 306px;
+      }
+      &:active:not(:disabled) {
+        top: 12.5px;
+      }
+    }
+
+    & [data-kit="page-wheel"] {
+      left: 56px;
+      width: 238px;
+
+      & > [data-kit="page-wheel-well"],
+      & > [data-kit="page-wheel-teeth"] {
+        width: 238px;
+      }
+
+      & > [data-kit="page-wheel-mark"] {
+        left: 117.9px;
+      }
+    }
+
+    & [data-kit="page-wheel-drum"] {
+      width: 350px;
+
+      & > [data-kit="page-wheel-number"] {
+        width: 32px;
+      }
     }
   }
 }

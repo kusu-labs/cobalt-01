@@ -76,6 +76,7 @@
   letter-spacing: var(--track);
   text-shadow: var(--legend-engraving);
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
 
@@ -120,7 +121,7 @@
   }
 
   /* data-preview shows a state still, for a specimen such as the catalogue. */
-  &:is(:hover, [data-preview="hover"]):not(:active, [data-preview="pressed"], [data-disabled], [data-pending]) {
+  &[data-preview="hover"]:not(:active, [data-preview="pressed"], [data-disabled], [data-pending]) {
     color: var(--c01-key-label-hover);
     text-shadow: var(--legend-engraving-hover);
 
@@ -134,6 +135,26 @@
       background-color: var(--c01-key-face-hover);
       background-image: var(--c01-face-film-hover), var(--c01-face-sheen);
       box-shadow: var(--bevel-hover);
+    }
+  }
+
+  /* Gate pointer hover so touch taps never leave a sticky hover state. */
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:active, [data-preview="pressed"], [data-disabled], [data-pending]) {
+      color: var(--c01-key-label-hover);
+      text-shadow: var(--legend-engraving-hover);
+
+      &::before {
+        border-color: var(--c01-wall-edge-hover);
+        background-image: var(--c01-wall-depth-hover);
+      }
+
+      & > [data-kit="button-face"] {
+        border-color: var(--c01-rim-strong);
+        background-color: var(--c01-key-face-hover);
+        background-image: var(--c01-face-film-hover), var(--c01-face-sheen);
+        box-shadow: var(--bevel-hover);
+      }
     }
   }
 

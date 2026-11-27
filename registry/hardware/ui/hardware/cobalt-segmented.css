@@ -124,6 +124,9 @@
     background: none;
     outline: none;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
 
     & > [data-kit="led"] {
       position: absolute;
@@ -154,6 +157,117 @@
     &[data-checked] > [data-kit="segment-label"] {
       color: var(--c01-content);
       font: var(--c01-type-caption-selected) var(--c01-font-ui);
+    }
+  }
+}
+
+/* Compact phone geometry (`Core · Holo pilot · phone · v1`, 350 × 84 px well, 76 px thumb). */
+[data-skin="cobalt-01"] [data-kit="field"][data-compact]:has(> [data-kit="segmented"]) {
+  width: calc(350px + var(--extra, 0px));
+  height: 181px;
+
+  & > [data-kit="label"] {
+    left: 0;
+    top: 0;
+  }
+
+  & [data-kit="segmented"] {
+    & > [data-kit="segmented-track"] {
+      left: 0;
+      top: 33px;
+      width: calc(350px + var(--extra, 0px));
+      height: 84px;
+      border-radius: 20px;
+    }
+
+    & > [data-kit="segmented-slot"] {
+      top: 33px;
+      width: 76px;
+      height: 84px;
+      border-radius: 20px;
+    }
+
+    & > [data-kit="segmented-divider"] {
+      top: 53px;
+    }
+
+    & > [data-kit="segmented-indicator"] {
+      top: 33px;
+      width: 76px;
+      height: 84px;
+      border-radius: 20px;
+    }
+
+    & > [data-kit="segment"] {
+      top: 33px;
+      width: 80.6px;
+      height: 148px;
+
+      & > [data-kit="led"] {
+        left: 34px;
+        top: 102px;
+      }
+
+      & > [data-kit="segment-label"] {
+        left: 10.3px;
+        top: 129px;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  [data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="segmented"]) {
+    width: calc(350px + var(--extra, 0px));
+    height: 181px;
+
+    & > [data-kit="label"] {
+      left: 0;
+      top: 0;
+    }
+
+    & [data-kit="segmented"] {
+      & > [data-kit="segmented-track"] {
+        left: 0;
+        top: 33px;
+        width: calc(350px + var(--extra, 0px));
+        height: 84px;
+        border-radius: 20px;
+      }
+
+      & > [data-kit="segmented-slot"] {
+        top: 33px;
+        width: 76px;
+        height: 84px;
+        border-radius: 20px;
+      }
+
+      & > [data-kit="segmented-divider"] {
+        top: 53px;
+      }
+
+      & > [data-kit="segmented-indicator"] {
+        top: 33px;
+        width: 76px;
+        height: 84px;
+        border-radius: 20px;
+      }
+
+      & > [data-kit="segment"] {
+        top: 33px;
+        width: 80.6px;
+        height: 148px;
+
+        & > [data-kit="led"] {
+          left: 34px;
+          top: 102px;
+        }
+
+        & > [data-kit="segment-label"] {
+          left: 10.3px;
+          top: 129px;
+        }
+      }
     }
   }
 }
