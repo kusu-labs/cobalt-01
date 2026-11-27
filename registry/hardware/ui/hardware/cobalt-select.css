@@ -3,9 +3,9 @@
    The listbox scrolls invisible rows of one pitch on top; the painted rows,
    the side scales and the two marks sit underneath. select.tsx positions
    the painted rows and the scales from the scroll position. Values are
-   Paper's (`Core · Holo pilot · v5 · 3D`, panel B-08). Hover, press,
-   keyboard focus and disabled change nothing, as in SPEC-01 and on the
-   states sheet. */
+   Paper's (`Core · Holo pilot · v5 · 3D`, panel B-08). Hover, press and
+   disabled change nothing, as in SPEC-01; keyboard focus rings the frame
+   (3 px gap, suppressed on pointer click, DECISIONS 0017). */
 
 [data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="wheel-frame"]) {
   /* Paper sets the label at 63.2 px and the well at 90.5 px. Layout floors
@@ -119,7 +119,7 @@
     scroll-behavior: smooth;
     scrollbar-width: none;
     cursor: grab;
-    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+    outline: none;
 
     &::-webkit-scrollbar {
       display: none;
@@ -151,4 +151,15 @@
   [data-skin="cobalt-01"] [data-kit="wheel-frame"] > [data-kit="wheel"] {
     scroll-behavior: auto;
   }
+}
+
+/* Keyboard focus rings the drum frame; pointer clicks suppress it because
+   onMouseDown focuses the pressed option (SPEC-01, DECISIONS 0017). */
+[data-skin="cobalt-01"] [data-kit="wheel-frame"]:has(:focus-visible) {
+  outline: 2px solid var(--c01-accent);
+  outline-offset: 3px;
+}
+
+:root[data-modality="pointer"] [data-skin="cobalt-01"] [data-kit="wheel-frame"]:has(:focus-visible) {
+  outline: none;
 }

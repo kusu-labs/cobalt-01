@@ -1,8 +1,8 @@
 /* B-01 knob: a dashed arc, a bezel, a brushed cap and a notch, with the
    value and name below. flat-knob.tsx draws the arc and notch for the
    value; everything here is still. Values are Paper's (`Core · Holo pilot ·
-   v5 · 3D`, panel B-01). Hover, keyboard focus and disabled change nothing,
-   as in SPEC-01 and on the states sheet. */
+   v5 · 3D`, panel B-01). Hover and disabled change nothing, as in SPEC-01;
+   keyboard focus rings the cap (1 px gap, DECISIONS 0017). */
 
 [data-skin="cobalt-01"] [data-kit="knob"] {
   display: flex;
@@ -97,15 +97,15 @@
     margin: 0;
     padding: 0;
     border: 0;
-    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+    outline: none;
     background: none;
     color: var(--c01-content);
     font: var(--c01-type-knob-value) var(--c01-font-ui);
     letter-spacing: var(--c01-track-knob-value);
 
     /* Tabbing into a text field selects it, so typing replaces the value.
-       Focus shows nothing in this kit (DECISIONS 0015), and the states
-       sheet draws keyboard focus as rest, so the selection is not painted. */
+       The keyboard focus ring sits on the cap instead (DECISIONS 0017), so
+       the selection box stays transparent. */
     &::selection {
       background: transparent;
       color: inherit;
@@ -117,4 +117,12 @@
     font: var(--c01-type-caption) var(--c01-font-ui);
     letter-spacing: var(--c01-track-caption);
   }
+}
+
+/* Keyboard focus lands on the readout; the ring wraps the cap instead,
+   gated by input modality because Chromium matches :focus-visible on
+   clicked text inputs (SPEC-01, DECISIONS 0017). */
+:root[data-modality="keyboard"] [data-skin="cobalt-01"] [data-kit="knob"]:has([data-kit="knob-readout"]:focus-visible) [data-kit="knob-cap"] {
+  outline: 2px solid var(--c01-accent);
+  outline-offset: 1px;
 }

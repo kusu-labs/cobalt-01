@@ -68,7 +68,8 @@
   margin: 0;
   padding: 0;
   border: 0;
-  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  border-radius: var(--radius);
+  outline: none;
   background: none;
   color: var(--label);
   font: var(--type) var(--c01-font-ui);
@@ -77,6 +78,11 @@
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+
+  &:is(:focus-visible, [data-preview="focus"]) {
+    outline: 2px solid var(--c01-accent);
+    outline-offset: 3px;
+  }
 
   &::before {
     content: "";

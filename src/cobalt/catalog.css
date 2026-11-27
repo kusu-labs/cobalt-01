@@ -214,9 +214,15 @@ body {
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: var(--c01-radius-key);
   background: none;
-  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  outline: none;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--c01-accent);
+    outline-offset: 3px;
+  }
 
   &::before {
     content: "";

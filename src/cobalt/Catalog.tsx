@@ -151,7 +151,15 @@ function Catalog() {
                   <Button
                     aria-label={`EXECUTE, ${state.toLowerCase()} state`}
                     data-agent-hidden=""
-                    data-preview={state === "HOVER" ? "hover" : state === "PRESSED" ? "pressed" : undefined}
+                    data-preview={
+                      state === "HOVER"
+                        ? "hover"
+                        : state === "PRESSED"
+                          ? "pressed"
+                          : state === "FOCUS"
+                            ? "focus"
+                            : undefined
+                    }
                     disabled={state === "DISABLED"}
                   >
                     EXECUTE

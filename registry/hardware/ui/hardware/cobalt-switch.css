@@ -2,7 +2,8 @@
    name. The whole drawing is the switch button, so every part sits where
    Paper draws it, measured from the left of OFF and the top of the name
    (`Core · Holo pilot · v5 · 3D`, panel B-10; OFF and drag on `Core ·
-   States · v1`). Hover, keyboard focus and disabled change nothing. */
+   States · v1`). Hover and disabled change nothing; keyboard focus rings
+   the capsule (3 px gap, DECISIONS 0017). */
 
 [data-skin="cobalt-01"] [data-kit="switch-row"] {
   position: relative;
@@ -31,9 +32,14 @@
   padding: 0;
   border: 0;
   background: none;
-  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  outline: none;
   cursor: pointer;
   touch-action: none;
+
+  &:is(:focus-visible, :has(:focus-visible)) > [data-kit="switch-capsule"] {
+    outline: 2px solid var(--c01-accent);
+    outline-offset: 3px;
+  }
 
   &[data-disabled] {
     cursor: default;

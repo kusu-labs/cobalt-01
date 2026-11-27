@@ -1,6 +1,6 @@
 // Accessibility check of the catalogue: axe-core in Chromium, WCAG 2.2 A
-// and AA rules, on the built site. Reports every violation; focus-visible
-// (2.4.7) is not an axe rule, and is an accepted failure (DECISIONS 0015).
+// and AA rules, on the built site. Reports every violation; keyboard-only
+// focus rings are restored per DECISIONS 0017 (WCAG 2.4.7).
 //
 //   pnpm build && node tests/a11y.mjs
 import { AxeBuilder } from "@axe-core/playwright"

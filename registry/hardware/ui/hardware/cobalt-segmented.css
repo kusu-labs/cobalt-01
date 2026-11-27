@@ -3,8 +3,9 @@
    where Paper draws it, measured from a whole-pixel origin 1.6 px left of
    the name (`Core · Holo pilot · v5 · 3D`, panel B-07; press and drag on
    `Core · States · v1`). segmented-control.tsx places the key and the
-   positions. Pressing an unchosen position sinks its slot; hover, keyboard
-   focus and disabled change nothing. */
+   positions. Pressing an unchosen position sinks its slot; hover and
+   disabled change nothing; keyboard focus rings the key (2 px gap,
+   DECISIONS 0017). */
 
 [data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="segmented"]) {
   position: relative;
@@ -71,6 +72,11 @@
       rgb(from var(--c01-relief-light) r g b / calc(alpha * 31 / 255)) 1.25px 0px 0px;
   }
 
+  &:has([data-kit="segment"]:focus-visible) > [data-kit="segmented-indicator"] {
+    outline: 2px solid var(--c01-accent);
+    outline-offset: 2px;
+  }
+
   & > [data-kit="segmented-indicator"] {
     position: absolute;
     top: 45.6px;
@@ -116,7 +122,7 @@
     padding: 0;
     border: 0;
     background: none;
-    outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+    outline: none;
     cursor: pointer;
 
     & > [data-kit="led"] {

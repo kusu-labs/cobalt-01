@@ -3,8 +3,9 @@
    Everything sits where Paper draws it, from a whole-pixel origin at the
    left of the previous key and the top of the marks (`Core · Holo pilot ·
    v5 · 3D`, panel B-03; press, drag and the end pages on `Core · States ·
-   v1`). page-wheel.tsx paints the numbers and slides the rulers. Hover,
-   keyboard focus and disabled change nothing; a pressed key sinks 2 px. */
+   v1`). page-wheel.tsx paints the numbers and slides the rulers. Hover and
+   disabled change nothing; keyboard focus rings the key or wheel (3 px gap,
+   DECISIONS 0017); a pressed key sinks 2 px. */
 
 [data-skin="cobalt-01"] [data-kit="page-wheel-row"] {
   position: relative;
@@ -38,8 +39,13 @@
     rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 166 / 255)) 0px 0px 9px 2px inset,
     rgb(from var(--c01-relief-light) r g b / calc(alpha * 51 / 255)) 0px 0px 3px,
     var(--c01-fx-cast-small);
-  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  outline: none;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--c01-accent);
+    outline-offset: 3px;
+  }
 
   &[data-arrow="prev"] {
     left: 0.1px;
@@ -91,9 +97,14 @@
   top: 0;
   width: 381px;
   height: 65.25px;
-  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  outline: none;
   touch-action: none;
   cursor: grab;
+
+  &:focus-visible {
+    outline: 2px solid var(--c01-accent);
+    outline-offset: 3px;
+  }
 
   &[data-dragging] {
     cursor: grabbing;

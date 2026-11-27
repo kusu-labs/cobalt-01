@@ -1,8 +1,8 @@
 /* B-02 slider: a disc thumb on a recessed rail of dashes. slider.tsx draws
    the dashes for the value; UI SDK places the thumb along the track in
    percent. Values are Paper's (`Core · Holo pilot · v5 · 3D`, panel B-02,
-   and the drag state on `Core · States · v1`). Hover, keyboard focus and
-   disabled change nothing, as on the states sheet. */
+   and the drag state on `Core · States · v1`). Hover and disabled change
+   nothing; keyboard focus rings the thumb (3 px gap, DECISIONS 0017). */
 
 [data-skin="cobalt-01"] [data-kit="field"]:has(> [data-kit="slider"]) {
   display: block;
@@ -89,7 +89,7 @@
     rgb(from var(--c01-relief-light) r g b / calc(alpha * 38 / 255)) 0px 0px 6px inset,
     rgb(from var(--c01-relief-light) r g b / calc(alpha * 89 / 255)) 0px 0px 5px,
     var(--c01-fx-cast-small);
-  outline: none; /* No focus ring anywhere (DECISIONS 0015). */
+  outline: none;
 
   & input {
     outline: none;
@@ -109,4 +109,12 @@
       rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 23 / 255)) 0px 1px 0px 0.5px,
       rgb(from var(--c01-relief-shadow) r g b / calc(alpha * 32 / 255)) 0px 1.5px 1.5px;
   }
+}
+
+/* Keyboard focus lands on the range input inside the thumb; gated by input
+   modality because Chromium matches :focus-visible on clicked range inputs
+   (SPEC-01, DECISIONS 0017). */
+:root[data-modality="keyboard"] [data-skin="cobalt-01"] [data-kit="slider-thumb"]:is(:focus-visible, :has(:focus-visible)) {
+  outline: 2px solid var(--c01-accent);
+  outline-offset: 3px;
 }
