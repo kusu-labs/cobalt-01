@@ -135,6 +135,7 @@
   --c01-well: var(--p-ink-950);
   --c01-thumb-face: var(--p-chalk-100);
   --c01-accent: var(--p-cobalt-500);
+  --c01-focus-ring: var(--p-cobalt-500);
   --c01-rim: var(--p-chalk-100);
   --c01-press-lip: var(--p-clear);
   --c01-switch-on-fill: var(--p-cobalt-500);
@@ -239,6 +240,9 @@
   --c01-well: var(--p-ink-900);
   --c01-thumb-face: var(--p-ink-900);
   --c01-accent: var(--p-cobalt-500);
+  /* Not the accent: every holo rim is cobalt, so a cobalt ring reads as one
+     more rim. Ice is the only bright non-blue, so focus is what lights up. */
+  --c01-focus-ring: var(--p-ice-100);
   --c01-rim: var(--p-cobalt-500);
   --c01-press-lip: var(--p-cobalt-900);
   --c01-switch-on-fill: var(--p-cobalt-700);

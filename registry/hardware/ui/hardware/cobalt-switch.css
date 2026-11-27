@@ -39,7 +39,7 @@
   user-select: none;
 
   &:is(:focus-visible, :has(:focus-visible)) > [data-kit="switch-capsule"] {
-    outline: 2px solid var(--c01-accent);
+    outline: 2px solid var(--c01-focus-ring);
     outline-offset: 3px;
   }
 

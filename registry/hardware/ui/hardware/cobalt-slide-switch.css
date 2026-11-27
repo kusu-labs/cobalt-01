@@ -88,7 +88,7 @@
   cursor: pointer;
 
   &:has([data-kit="slide-switch-stop"]:focus-visible) > [data-kit="slide-switch-lever"] {
-    outline: 2px solid var(--c01-accent);
+    outline: 2px solid var(--c01-focus-ring);
     outline-offset: 2px;
   }
 

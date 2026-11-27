@@ -73,7 +73,7 @@
   }
 
   &:has([data-kit="segment"]:focus-visible) > [data-kit="segmented-indicator"] {
-    outline: 2px solid var(--c01-accent);
+    outline: 2px solid var(--c01-focus-ring);
     outline-offset: 2px;
   }
 

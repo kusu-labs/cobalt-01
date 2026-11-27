@@ -46,7 +46,7 @@
   user-select: none;
 
   &:focus-visible {
-    outline: 2px solid var(--c01-accent);
+    outline: 2px solid var(--c01-focus-ring);
     outline-offset: 3px;
   }
 
@@ -105,7 +105,7 @@
   cursor: grab;
 
   &:focus-visible {
-    outline: 2px solid var(--c01-accent);
+    outline: 2px solid var(--c01-focus-ring);
     outline-offset: 3px;
   }
 

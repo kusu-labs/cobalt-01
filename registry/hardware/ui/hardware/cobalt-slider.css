@@ -115,7 +115,7 @@
    modality because Chromium matches :focus-visible on clicked range inputs
    (SPEC-01, DECISIONS 0017). */
 :root[data-modality="keyboard"] [data-skin="cobalt-01"] [data-kit="slider-thumb"]:is(:focus-visible, :has(:focus-visible)) {
-  outline: 2px solid var(--c01-accent);
+  outline: 2px solid var(--c01-focus-ring);
   outline-offset: 3px;
 }
 

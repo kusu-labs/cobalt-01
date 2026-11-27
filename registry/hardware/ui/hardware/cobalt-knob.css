@@ -123,7 +123,7 @@
    gated by input modality because Chromium matches :focus-visible on
    clicked text inputs (SPEC-01, DECISIONS 0017). */
 :root[data-modality="keyboard"] [data-skin="cobalt-01"] [data-kit="knob"]:has([data-kit="knob-readout"]:focus-visible) [data-kit="knob-cap"] {
-  outline: 2px solid var(--c01-accent);
+  outline: 2px solid var(--c01-focus-ring);
   outline-offset: 1px;
 }
 

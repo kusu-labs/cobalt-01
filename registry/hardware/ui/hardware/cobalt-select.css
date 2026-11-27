@@ -156,7 +156,7 @@
 /* Keyboard focus rings the drum frame; pointer clicks suppress it because
    onMouseDown focuses the pressed option (SPEC-01, DECISIONS 0017). */
 [data-skin="cobalt-01"] [data-kit="wheel-frame"]:has(:focus-visible) {
-  outline: 2px solid var(--c01-accent);
+  outline: 2px solid var(--c01-focus-ring);
   outline-offset: 3px;
 }
 
