@@ -61,35 +61,118 @@ function onSoundChange(listener: (on: boolean) => void) {
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
 let noise: AudioBuffer | null = null
+let silentBuffer: AudioBuffer | null = null
+let resuming: Promise<void> | null = null
+
+type Pending = { voice: Voice; delay: number; queuedAt: number }
+let pending: Pending[] = []
+
+function makeContext() {
+  const Context = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  if (!Context) return null
+  const c = new Context({ latencyHint: "interactive" })
+  ctx = c
+  master = c.createGain()
+  master.gain.value = 0.55
+  master.connect(c.destination)
+  // Half a second of white noise, the raw material of every contact.
+  noise = c.createBuffer(1, c.sampleRate / 2, c.sampleRate)
+  const data = noise.getChannelData(0)
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+  // A one-sample silent buffer primes iOS Safari's audio graph on touchstart.
+  silentBuffer = c.createBuffer(1, 1, c.sampleRate)
+  return c
+}
+
+function flushPending() {
+  if (!ctx || !master || ctx.state !== "running" || pending.length === 0) return
+  const now = performance.now()
+  const items = pending
+  pending = []
+  for (const item of items) {
+    // Drop sounds from stale gestures so a later unlock never bursts old clicks.
+    if (now - item.queuedAt > 250) continue
+    voices[item.voice](ctx.currentTime + 0.002 + item.delay)
+  }
+}
+
+function recoverContext(broken: AudioContext) {
+  if (ctx !== broken) return
+  ctx = null
+  master = null
+  noise = null
+  silentBuffer = null
+  broken.close().catch(() => {})
+  const fresh = makeContext()
+  if (!fresh) return
+  if (fresh.state === "running") {
+    flushPending()
+    return
+  }
+  fresh
+    .resume()
+    .then(() => {
+      if (ctx === fresh && fresh.state === "running") flushPending()
+    })
+    .catch(() => {})
+}
+
+function wake(c: AudioContext) {
+  if (c.state === "running") {
+    flushPending()
+    return
+  }
+  if (resuming) return
+  const wasInterrupted = (c.state as string) === "interrupted"
+  resuming = c
+    .resume()
+    .then(() => {
+      resuming = null
+      if (ctx !== c) return
+      if (c.state === "running") {
+        flushPending()
+      } else if (wasInterrupted || (c.state as string) === "interrupted") {
+        // iOS Safari can leave an interrupted context stuck even after resume resolves.
+        recoverContext(c)
+      }
+    })
+    .catch(() => {
+      resuming = null
+      if (wasInterrupted || (c.state as string) === "interrupted") recoverContext(c)
+    })
+}
 
 function audio() {
   // A context the browser closed is replaced.
-  if (ctx?.state === "closed") ctx = null
-  if (!ctx) {
-    const Context = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-    if (!Context) return null
-    ctx = new Context({ latencyHint: "interactive" })
-    master = ctx.createGain()
-    master.gain.value = 0.55
-    master.connect(ctx.destination)
-    // Half a second of white noise, the raw material of every contact.
-    noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate)
-    const data = noise.getChannelData(0)
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+  if (ctx?.state === "closed") {
+    ctx = null
+    resuming = null
   }
+  const c = ctx ?? makeContext()
+  if (!c) return null
   // Not only "suspended": Safari parks a context as "interrupted" when the
   // tab goes to the background, the screen locks or other audio plays, and
   // never resumes it on its own, which left sounds missing until a reload.
-  if (ctx.state !== "running") ctx.resume().catch(() => {})
-  return ctx
+  if (c.state !== "running") wake(c)
+  return c
 }
 
 // Browsers only let audio start inside a gesture, and iOS only on some
-// (a touch's end, a click). So every gesture unlocks: it makes the context
-// on the first, and resumes it whenever it's stopped, so sounds that follow
-// outside a gesture, like a drag's ticks, still play.
+// (touchstart, touchend, click). Priming a one-sample silent buffer alongside
+// resume() wakes iOS Safari on first touch so drag ticks sound immediately.
 function unlock() {
-  if (enabled && typeof window !== "undefined") audio()
+  if (!enabled || typeof window === "undefined") return
+  const c = audio()
+  if (!c) return
+  if (c.state !== "running" && silentBuffer) {
+    try {
+      const source = c.createBufferSource()
+      source.buffer = silentBuffer
+      source.connect(c.destination)
+      source.start(0)
+    } catch {}
+    wake(c)
+  }
 }
 
 const vary = (amount: number) => 1 + (Math.random() * 2 - 1) * amount
@@ -198,6 +281,14 @@ function play(voice: Voice, delay = 0) {
     if (now - lastLight < 300) return
     lastLight = now
   }
+  if (c.state !== "running") {
+    // Queue until resume() brings the context to running; keep at most two
+    // recent entries so rapid drag ticks while waking don't burst together.
+    if (pending.length >= 2) pending.shift()
+    pending.push({ voice, delay, queuedAt: performance.now() })
+    wake(c)
+    return
+  }
   voices[voice](c.currentTime + 0.002 + delay)
 }
 
@@ -277,12 +368,12 @@ function soundFor(kind: Haptic) {
 }
 
 function installSound() {
-  for (const type of ["pointerdown", "pointerup", "touchend", "keydown", "click"])
+  for (const type of ["touchstart", "pointerdown", "pointerup", "touchend", "keydown", "click"])
     document.addEventListener(type, unlock, { capture: true, passive: true })
   // Back from another tab or app: try to resume straight away (the next
   // gesture will if the browser doesn't allow it yet).
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && ctx && ctx.state !== "running") ctx.resume().catch(() => {})
+    if (document.visibilityState === "visible" && ctx && ctx.state !== "running") wake(ctx)
   })
   // A key press is judged by the focused control, a wheel scroll by the
   // one under the pointer.
@@ -311,7 +402,8 @@ function installSound() {
     true,
   )
   // Letting go settles whatever the drag moved.
-  const release = () => {
+  const release = (event: PointerEvent) => {
+    if (event.type === "pointercancel") downKey = null
     if (!held) return
     held = false
     // A key held to repeat, or dragged across the segments, gets no click
