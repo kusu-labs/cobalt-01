@@ -47,8 +47,9 @@ export function App() {
 
 Components paint only through role variables (`--c01-*`) defined in
 `tokens.css`; change a role there to restyle every control that uses it.
-Keyboard focus shows no ring, by design: focus still moves by Tab and arrow
-keys, and every control keeps its name and state for assistive technology.
+Keyboard focus shows a 2 px ice ring (`--c01-focus-ring`) on keyboard
+navigation only, never on a click. Every control keeps its name and state for
+assistive technology.
 
 ## Develop
 
